@@ -1,7 +1,8 @@
 "use client";
 
 import { ThemeProvider } from "next-themes";
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
+import { FlashNotice } from "@/components/feedback/flash-notice";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Analytics } from "@/features/analytics/analytics";
@@ -15,6 +16,9 @@ export function Providers({ children }: { children: ReactNode }) {
         <TooltipProvider delayDuration={400}>
           {children}
           <Toaster />
+          <Suspense fallback={null}>
+            <FlashNotice />
+          </Suspense>
           <CookieBanner />
           <Analytics />
         </TooltipProvider>

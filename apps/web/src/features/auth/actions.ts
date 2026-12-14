@@ -202,9 +202,12 @@ export async function signInWithGoogleAction(formData: FormData): Promise<void> 
   redirect(data.url);
 }
 
-export async function signOutAction(): Promise<void> {
+/** Signs out; with a `next` field, sends the user to sign in again and continue there. */
+export async function signOutAction(formData?: FormData): Promise<void> {
   const supabase = await createClient();
   await supabase.auth.signOut({ scope: "local" });
+  const next = formData ? formString(formData, "next") : "";
+  if (next) redirect(`${routes.signIn}?next=${encodeURIComponent(resolveNextPath(next, site()))}`);
   redirect(routes.home);
 }
 

@@ -1,18 +1,10 @@
 import type { BusinessErrorKey } from "@repo/shared";
 import type { z } from "zod";
 
-/** Message keys an action may return (translated on the client). */
+/** Message keys an action may return (translated on the client with `useMessage`). */
 export type ActionMessageKey =
   | `errors.${BusinessErrorKey}`
-  | "auth.invalidCredentials"
-  | "auth.emailNotConfirmed"
-  | "auth.weakPassword"
-  | "auth.samePassword"
-  | "auth.linkInvalid"
-  | "auth.oauthError"
-  | "auth.resetDone"
-  | "settings.saved"
-  | "account.saved";
+  | `${"auth" | "settings" | "account" | "invitation" | "sidebar" | "trash" | "page"}.${string}`;
 
 export type FieldErrors = Partial<Record<string, string>>;
 
@@ -43,3 +35,7 @@ export function formString(formData: FormData, key: string): string {
   const value = formData.get(key);
   return typeof value === "string" ? value : "";
 }
+
+/** Result of an action called directly (not through a form). */
+export type ActionResult<T = undefined> =
+  { ok: true; data: T } | { ok: false; error: ActionMessageKey };

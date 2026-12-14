@@ -107,7 +107,9 @@
     "workspaceName": "Nombre del espacio de trabajo",
     "workspaceNamePlaceholder": "Mi equipo",
     "submit": "Crear espacio de trabajo",
-    "welcomePageTitle": "Bienvenida"
+    "welcomePageTitle": "Bienvenida",
+    "metaTitle": "Crear espacio de trabajo",
+    "backToApp": "Volver"
   },
   "workspace": {
     "switcherLabel": "Cambiar de espacio de trabajo",
@@ -126,7 +128,8 @@
       "owner": "Propietario",
       "admin": "Administrador",
       "member": "Miembro"
-    }
+    },
+    "metaTitle": "Inicio"
   },
   "sidebar": {
     "label": "Barra lateral",
@@ -228,7 +231,20 @@
     "usageMembersUnlimited": "{count} miembros",
     "usagePages": "{count} de {limit} páginas",
     "usagePagesUnlimited": "{count} páginas",
-    "onlyAdmins": "Solo los administradores pueden cambiar estos ajustes."
+    "onlyAdmins": "Solo los administradores pueden cambiar estos ajustes.",
+    "left": "Has salido del espacio de trabajo.",
+    "inviteLinkLabel": "Enlace de invitación",
+    "inviteLinkHint": "También puedes compartir este enlace. Solo funciona para {email} y caduca en 7 días.",
+    "copyLink": "Copiar enlace",
+    "copied": "Enlace copiado.",
+    "inviteNotEmailed": "Invitación creada, pero el correo no se ha podido enviar. Comparte el enlace manualmente.",
+    "memberYou": "{name} (tú)",
+    "memberActions": "Acciones para {name}",
+    "planUsage": "Uso del plan",
+    "pendingCount": "{count, plural, one {# invitación pendiente} other {# invitaciones pendientes}}",
+    "upgradeSoon": "Los planes de pago llegan en la Fase 6.",
+    "metaTitle": "Ajustes",
+    "pagesLabel": "Páginas"
   },
   "invitation": {
     "title": "Invitación a {workspace}",
@@ -245,7 +261,9 @@
     "emailBody": "{inviter} te ha invitado a colaborar en el espacio de trabajo «{workspace}». El enlace caduca en 7 días.",
     "emailCta": "Aceptar invitación",
     "emailFooter": "Si no esperabas esta invitación, puedes ignorar este correo.",
-    "someone": "Alguien"
+    "someone": "Alguien",
+    "metaTitle": "Invitación",
+    "goToApp": "Ir a mis espacios de trabajo"
   },
   "account": {
     "title": "Mi cuenta",
@@ -255,7 +273,14 @@
     "language": "Idioma",
     "saved": "Perfil actualizado.",
     "privacyTitle": "Tus datos",
-    "privacyBody": "Pronto podrás exportar todos tus datos o eliminar tu cuenta desde aquí. Mientras tanto, escríbenos y lo haremos por ti."
+    "privacyBody": "Pronto podrás exportar todos tus datos o eliminar tu cuenta desde aquí. Mientras tanto, escríbenos y lo haremos por ti.",
+    "metaTitle": "Mi cuenta",
+    "emailHint": "Para cambiar tu correo, escríbenos.",
+    "backToApp": "Volver a mis espacios de trabajo",
+    "security": "Seguridad",
+    "changePassword": "Cambiar contraseña",
+    "changePasswordBody": "Te enviaremos un enlace para elegir una contraseña nueva.",
+    "passwordEmailSent": "Te hemos enviado un enlace para cambiar la contraseña."
   },
   "cookies": {
     "title": "Usamos cookies",

@@ -1,3 +1,4 @@
+import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -15,7 +16,6 @@ function origin(url: string | undefined): string | null {
 const supabaseOrigin = origin(process.env.NEXT_PUBLIC_SUPABASE_URL);
 const supabaseWs = supabaseOrigin?.replace(/^http/, "ws") ?? null;
 const posthogOrigin = origin(process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com");
-const sentryOrigin = origin(process.env.NEXT_PUBLIC_SENTRY_DSN);
 
 const list = (...values: (string | null | false | undefined)[]) => values.filter(Boolean).join(" ");
 
@@ -30,7 +30,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   `img-src ${list("'self'", "data:", "blob:", "https:", supabaseOrigin)}`,
   "font-src 'self' data:",
-  `connect-src ${list("'self'", supabaseOrigin, supabaseWs, posthogOrigin, sentryOrigin)}`,
+  // Sentry goes through a same-origin tunnel.
+  `connect-src ${list("'self'", supabaseOrigin, supabaseWs, posthogOrigin)}`,
   "frame-src 'none'",
   "frame-ancestors 'none'",
   "object-src 'none'",
@@ -79,4 +80,18 @@ const nextConfig: NextConfig = {
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-export default withNextIntl(nextConfig);
+export default withSentryConfig(withNextIntl(nextConfig), {
+  // Source maps are uploaded only when these are set (CI / Vercel).
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN, deleteSourcemapsAfterUpload: true },
+  silent: !process.env.CI,
+  telemetry: false,
+  bundleSizeOptimizations: {
+    excludeDebugStatements: true,
+    excludeReplayIframe: true,
+    excludeReplayShadowDom: true,
+    excludeReplayWorker: true,
+  },
+});

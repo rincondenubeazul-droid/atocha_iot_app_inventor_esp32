@@ -74,7 +74,7 @@ export function SearchDialog({
         {t("workspace.search")}
         <kbd
           aria-hidden
-          className="ml-auto rounded border bg-background px-1.5 text-[10px] text-muted-foreground"
+          className="ml-auto rounded border bg-background px-1.5 text-[10px] text-muted-foreground max-md:hidden"
         >
           {t("search.shortcutHint")}
         </kbd>

@@ -1,15 +1,8 @@
 "use client";
 
-import {
-  createContext,
-  use,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
-import { type Consent, readConsent, writeConsent } from "./consent";
+import { createContext, use, useCallback, useMemo, useState, type ReactNode } from "react";
+import { syncedStorage, useLocalStorage } from "@/lib/use-local-storage";
+import { CONSENT_STORAGE_KEY, type Consent, readConsent, writeConsent } from "./consent";
 
 type ConsentContextValue = {
   /** undefined = not loaded yet (SSR / first render); null = no decision. */
@@ -22,16 +15,16 @@ type ConsentContextValue = {
 const ConsentContext = createContext<ConsentContextValue | null>(null);
 
 export function ConsentProvider({ children }: { children: ReactNode }) {
-  const [consent, setConsent] = useState<Consent | null | undefined>(undefined);
+  // undefined until hydrated: localStorage only exists in the browser.
+  const [raw] = useLocalStorage(CONSENT_STORAGE_KEY);
+  const consent = useMemo(
+    () => (raw === undefined ? undefined : readConsent({ getItem: () => raw })),
+    [raw],
+  );
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  useEffect(() => {
-    // localStorage only exists in the browser: read it after hydration.
-    setConsent(readConsent(window.localStorage));
-  }, []);
-
   const decide = useCallback((analytics: boolean) => {
-    setConsent(writeConsent(window.localStorage, analytics));
+    writeConsent(syncedStorage, analytics);
     setSettingsOpen(false);
   }, []);
 

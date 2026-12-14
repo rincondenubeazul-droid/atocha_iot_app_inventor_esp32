@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -25,13 +25,6 @@ export function CookieBanner() {
   const t = useTranslations("cookies");
   const c = useTranslations("common");
   const { consent, decide, settingsOpen, setSettingsOpen } = useConsent();
-  const [analytics, setAnalytics] = useState(false);
-  const analyticsId = useId();
-
-  useEffect(() => {
-    if (settingsOpen) setAnalytics(consent?.analytics ?? false);
-  }, [settingsOpen, consent]);
-
   const showBanner = consent === null && !settingsOpen;
 
   return (
@@ -68,45 +61,63 @@ export function CookieBanner() {
       ) : null}
       <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
         <DialogContent closeLabel={c("close")}>
-          <DialogHeader>
-            <DialogTitle>{t("settingsTitle")}</DialogTitle>
-            <DialogDescription>{t("necessaryBody")}</DialogDescription>
-          </DialogHeader>
-          <div className="grid gap-4">
-            <div className="flex items-start gap-3">
-              <Checkbox
-                id={`${analyticsId}-necessary`}
-                checked
-                disabled
-                aria-describedby={`${analyticsId}-necessary-desc`}
-              />
-              <div className="grid gap-1">
-                <Label htmlFor={`${analyticsId}-necessary`}>{t("necessary")}</Label>
-                <p id={`${analyticsId}-necessary-desc`} className="text-sm text-muted-foreground">
-                  {t("necessaryBody")}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <Checkbox
-                id={analyticsId}
-                checked={analytics}
-                onCheckedChange={(v) => setAnalytics(v === true)}
-                aria-describedby={`${analyticsId}-desc`}
-              />
-              <div className="grid gap-1">
-                <Label htmlFor={analyticsId}>{t("analytics")}</Label>
-                <p id={`${analyticsId}-desc`} className="text-sm text-muted-foreground">
-                  {t("analyticsBody")}
-                </p>
-              </div>
-            </div>
-          </div>
-          <DialogFooter>
-            <Button onClick={() => decide(analytics)}>{t("save")}</Button>
-          </DialogFooter>
+          {/* DialogContent unmounts when closed, so the form starts from the saved choice each time. */}
+          <ConsentSettingsForm initialAnalytics={consent?.analytics ?? false} onSave={decide} />
         </DialogContent>
       </Dialog>
+    </>
+  );
+}
+
+function ConsentSettingsForm({
+  initialAnalytics,
+  onSave,
+}: {
+  initialAnalytics: boolean;
+  onSave: (analytics: boolean) => void;
+}) {
+  const t = useTranslations("cookies");
+  const [analytics, setAnalytics] = useState(initialAnalytics);
+  const analyticsId = useId();
+  return (
+    <>
+      <DialogHeader>
+        <DialogTitle>{t("settingsTitle")}</DialogTitle>
+        <DialogDescription>{t("necessaryBody")}</DialogDescription>
+      </DialogHeader>
+      <div className="grid gap-4">
+        <div className="flex items-start gap-3">
+          <Checkbox
+            id={`${analyticsId}-necessary`}
+            checked
+            disabled
+            aria-describedby={`${analyticsId}-necessary-desc`}
+          />
+          <div className="grid gap-1">
+            <Label htmlFor={`${analyticsId}-necessary`}>{t("necessary")}</Label>
+            <p id={`${analyticsId}-necessary-desc`} className="text-sm text-muted-foreground">
+              {t("necessaryBody")}
+            </p>
+          </div>
+        </div>
+        <div className="flex items-start gap-3">
+          <Checkbox
+            id={analyticsId}
+            checked={analytics}
+            onCheckedChange={(v) => setAnalytics(v === true)}
+            aria-describedby={`${analyticsId}-desc`}
+          />
+          <div className="grid gap-1">
+            <Label htmlFor={analyticsId}>{t("analytics")}</Label>
+            <p id={`${analyticsId}-desc`} className="text-sm text-muted-foreground">
+              {t("analyticsBody")}
+            </p>
+          </div>
+        </div>
+      </div>
+      <DialogFooter>
+        <Button onClick={() => onSave(analytics)}>{t("save")}</Button>
+      </DialogFooter>
     </>
   );
 }

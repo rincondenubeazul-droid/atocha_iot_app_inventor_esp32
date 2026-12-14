@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+**/.next
+**/node_modules
+**/coverage
+**/playwright-report
+**/test-results
+supabase/.temp
+packages/db/src/database.types.ts
+docs/fase-0/*.sql

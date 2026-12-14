@@ -1,14 +1,14 @@
 /** Versions of the legal documents users accept. Bump when the texts change. */
 export const LEGAL_VERSIONS = {
-  terms: '2026-12',
-  privacy: '2026-12',
+  terms: "2026-12",
+  privacy: "2026-12",
 } as const;
 
-export const WORKSPACE_ROLES = ['owner', 'admin', 'member'] as const;
+export const WORKSPACE_ROLES = ["owner", "admin", "member"] as const;
 export type WorkspaceRole = (typeof WORKSPACE_ROLES)[number];
 
 /** Roles that can be granted by invitation or role change (ownership is transferred). */
-export const ASSIGNABLE_ROLES = ['admin', 'member'] as const;
+export const ASSIGNABLE_ROLES = ["admin", "member"] as const;
 export type AssignableRole = (typeof ASSIGNABLE_ROLES)[number];
 
 export const PAGE_TITLE_MAX = 2000;

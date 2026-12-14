@@ -1,4 +1,4 @@
-import { Skeleton } from '@/components/ui/skeleton';
+import { Skeleton } from "@/components/ui/skeleton";
 
 export function FormSkeleton({ fields = 2 }: { fields?: number }) {
   return (

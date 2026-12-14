@@ -1,5 +1,12 @@
-import type { ReactNode } from 'react';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import type { ReactNode } from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export function AuthCard({
   title,
@@ -19,7 +26,9 @@ export function AuthCard({
         {description ? <CardDescription>{description}</CardDescription> : null}
       </CardHeader>
       <CardContent>{children}</CardContent>
-      {footer ? <CardFooter className="justify-center text-sm text-muted-foreground">{footer}</CardFooter> : null}
+      {footer ? (
+        <CardFooter className="justify-center text-sm text-muted-foreground">{footer}</CardFooter>
+      ) : null}
     </Card>
   );
 }

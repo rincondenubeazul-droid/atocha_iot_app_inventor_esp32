@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useTranslations } from 'next-intl';
-import { useCallback } from 'react';
+import { useTranslations } from "next-intl";
+import { useCallback } from "react";
 
 /**
  * Translates message keys returned by Server Actions (`errors.*`, `validation.*`, …).
@@ -13,7 +13,7 @@ export function useMessage() {
     (key: string | null | undefined): string | undefined => {
       if (!key) return undefined;
       const known = key as Parameters<typeof t>[0];
-      return t.has(known) ? t(known) : t('errors.unexpected');
+      return t.has(known) ? t(known) : t("errors.unexpected");
     },
     [t],
   );

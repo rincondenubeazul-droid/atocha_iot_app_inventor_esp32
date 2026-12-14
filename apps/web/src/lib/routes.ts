@@ -1,28 +1,35 @@
 /** Public URL paths (Spanish first; see i18n/routing.ts). */
 export const routes = {
-  home: '/',
-  signIn: '/entrar',
-  signUp: '/registro',
-  checkEmail: '/revisa-tu-correo',
-  forgotPassword: '/recuperar-contrasena',
-  resetPassword: '/restablecer-contrasena',
-  onboarding: '/onboarding',
-  acceptLegal: '/aceptar-condiciones',
-  account: '/cuenta',
-  workspaces: '/w',
+  home: "/",
+  signIn: "/entrar",
+  signUp: "/registro",
+  checkEmail: "/revisa-tu-correo",
+  forgotPassword: "/recuperar-contrasena",
+  resetPassword: "/restablecer-contrasena",
+  onboarding: "/onboarding",
+  acceptLegal: "/aceptar-condiciones",
+  account: "/cuenta",
+  workspaces: "/w",
   workspace: (slug: string) => `/w/${slug}`,
   page: (slug: string, pageId: string) => `/w/${slug}/p/${pageId}`,
   settings: (slug: string) => `/w/${slug}/ajustes`,
   trash: (slug: string) => `/w/${slug}/papelera`,
   invitation: (token: string) => `/invitacion/${token}`,
-  legal: (doc: 'privacidad' | 'terminos' | 'cookies' | 'aviso-legal') => `/legal/${doc}`,
+  legal: (doc: "privacidad" | "terminos" | "cookies" | "aviso-legal") => `/legal/${doc}`,
 } as const;
 
 /** Paths that need a session (checked optimistically in the proxy, enforced on the server). */
-export const PROTECTED_PREFIXES = ['/w', '/onboarding', '/cuenta', '/invitacion', '/aceptar-condiciones', '/restablecer-contrasena'];
+export const PROTECTED_PREFIXES = [
+  "/w",
+  "/onboarding",
+  "/cuenta",
+  "/invitacion",
+  "/aceptar-condiciones",
+  "/restablecer-contrasena",
+];
 
 /** Paths only for signed-out visitors. */
-export const GUEST_ONLY_PREFIXES = ['/entrar', '/registro', '/recuperar-contrasena'];
+export const GUEST_ONLY_PREFIXES = ["/entrar", "/registro", "/recuperar-contrasena"];
 
 export function matchesPrefix(pathname: string, prefixes: readonly string[]): boolean {
   return prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));

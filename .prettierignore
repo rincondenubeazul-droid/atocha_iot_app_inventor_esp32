@@ -7,3 +7,7 @@ pnpm-lock.yaml
 supabase/.temp
 packages/db/src/database.types.ts
 docs/fase-0/*.sql
+# Prose and templates are formatted by hand
+**/*.md
+supabase/templates
+supabase/config.jsonc

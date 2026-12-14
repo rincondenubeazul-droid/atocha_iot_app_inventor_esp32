@@ -1,7 +1,15 @@
-'use client';
+"use client";
 
-import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { type Consent, readConsent, writeConsent } from './consent';
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import { type Consent, readConsent, writeConsent } from "./consent";
 
 type ConsentContextValue = {
   /** undefined = not loaded yet (SSR / first render); null = no decision. */
@@ -36,6 +44,6 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
 
 export function useConsent() {
   const value = use(ConsentContext);
-  if (!value) throw new Error('useConsent must be used inside <ConsentProvider>');
+  if (!value) throw new Error("useConsent must be used inside <ConsentProvider>");
   return value;
 }

@@ -1,24 +1,27 @@
-import 'server-only';
-import { Ratelimit } from '@upstash/ratelimit';
-import { Redis } from '@upstash/redis';
-import { headers } from 'next/headers';
-import { serverEnv } from '@/lib/env.server';
+import "server-only";
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
+import { headers } from "next/headers";
+import { serverEnv } from "@/lib/env.server";
 
-type Window = `${number} ${'s' | 'm' | 'h'}`;
+type Window = `${number} ${"s" | "m" | "h"}`;
 
 const POLICIES = {
-  signIn: { limit: 10, window: '5 m' },
-  signUp: { limit: 10, window: '1 h' },
-  passwordEmail: { limit: 5, window: '15 m' },
-  invite: { limit: 30, window: '1 h' },
-  mutation: { limit: 120, window: '1 m' },
+  signIn: { limit: 10, window: "5 m" },
+  signUp: { limit: 10, window: "1 h" },
+  passwordEmail: { limit: 5, window: "15 m" },
+  invite: { limit: 30, window: "1 h" },
+  mutation: { limit: 120, window: "1 m" },
 } as const satisfies Record<string, { limit: number; window: Window }>;
 
 export type RateLimitPolicy = keyof typeof POLICIES;
 
 const redis =
   serverEnv.UPSTASH_REDIS_REST_URL && serverEnv.UPSTASH_REDIS_REST_TOKEN
-    ? new Redis({ url: serverEnv.UPSTASH_REDIS_REST_URL, token: serverEnv.UPSTASH_REDIS_REST_TOKEN })
+    ? new Redis({
+        url: serverEnv.UPSTASH_REDIS_REST_URL,
+        token: serverEnv.UPSTASH_REDIS_REST_TOKEN,
+      })
     : null;
 
 const limiters = new Map<RateLimitPolicy, Ratelimit>();
@@ -40,7 +43,7 @@ function upstashLimiter(policy: RateLimitPolicy): Ratelimit {
 // Development fallback (single process). Production must configure Upstash.
 const memory = new Map<string, number[]>();
 function windowMs(window: Window): number {
-  const [amount, unit] = window.split(' ') as [string, 's' | 'm' | 'h'];
+  const [amount, unit] = window.split(" ") as [string, "s" | "m" | "h"];
   return Number(amount) * { s: 1_000, m: 60_000, h: 3_600_000 }[unit];
 }
 function memoryLimit(policy: RateLimitPolicy, key: string): boolean {
@@ -60,15 +63,16 @@ function memoryLimit(policy: RateLimitPolicy, key: string): boolean {
 /** Client IP as seen by the platform proxy (Vercel sets x-forwarded-for). */
 export async function clientIp(): Promise<string> {
   const h = await headers();
-  return h.get('x-forwarded-for')?.split(',')[0]?.trim() || h.get('x-real-ip') || 'unknown';
+  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
 }
 
 /** Returns true when the action may proceed. */
 export async function rateLimit(policy: RateLimitPolicy, key: string): Promise<boolean> {
-  if (process.env.RATE_LIMIT_DISABLED === 'true' && process.env.NODE_ENV !== 'production') return true;
+  if (process.env.RATE_LIMIT_DISABLED === "true" && process.env.NODE_ENV !== "production")
+    return true;
   if (!redis) {
-    if (process.env.NODE_ENV === 'production') {
-      console.warn('[ratelimit] Upstash is not configured: using the in-memory limiter.');
+    if (process.env.NODE_ENV === "production") {
+      console.warn("[ratelimit] Upstash is not configured: using the in-memory limiter.");
     }
     return memoryLimit(policy, key);
   }
@@ -77,7 +81,7 @@ export async function rateLimit(policy: RateLimitPolicy, key: string): Promise<b
     return success;
   } catch (error) {
     // Fail open: an unavailable limiter must not take the product down.
-    console.error('[ratelimit] limiter unavailable', error);
+    console.error("[ratelimit] limiter unavailable", error);
     return true;
   }
 }

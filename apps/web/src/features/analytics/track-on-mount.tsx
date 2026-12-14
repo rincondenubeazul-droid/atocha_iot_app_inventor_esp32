@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { type AnalyticsEvent, track } from '@/features/analytics/analytics';
+import { useEffect } from "react";
+import { type AnalyticsEvent, track } from "@/features/analytics/analytics";
 
 /** Sends one product event when mounted (no-op without analytics consent). */
 export function TrackOnMount({ event }: { event: AnalyticsEvent }) {

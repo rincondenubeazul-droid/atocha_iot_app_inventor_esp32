@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import type { PostHog } from 'posthog-js';
-import { useEffect, useRef } from 'react';
-import { useConsent } from '@/features/consent/consent-provider';
-import { env } from '@/lib/env';
+import type { PostHog } from "posthog-js";
+import { useEffect, useRef } from "react";
+import { useConsent } from "@/features/consent/consent-provider";
+import { env } from "@/lib/env";
 
 let instance: PostHog | null = null;
 
 /** Product events (never include user content in properties). */
 export type AnalyticsEvent =
-  | 'signup_completed'
-  | 'workspace_created'
-  | 'page_created'
-  | 'member_invited';
+  "signup_completed" | "workspace_created" | "page_created" | "member_invited";
 
-export function track(event: AnalyticsEvent, properties?: Record<string, string | number | boolean>) {
+export function track(
+  event: AnalyticsEvent,
+  properties?: Record<string, string | number | boolean>,
+) {
   instance?.capture(event, properties);
 }
 
@@ -37,12 +37,12 @@ export function Analytics() {
       }
       if (loading.current) return;
       loading.current = true;
-      void import('posthog-js').then(({ default: posthog }) => {
+      void import("posthog-js").then(({ default: posthog }) => {
         posthog.init(key, {
           api_host: env.NEXT_PUBLIC_POSTHOG_HOST,
-          defaults: '2025-05-24',
-          person_profiles: 'identified_only',
-          capture_pageview: 'history_change',
+          defaults: "2025-05-24",
+          person_profiles: "identified_only",
+          capture_pageview: "history_change",
           autocapture: false,
           disable_session_recording: true,
           mask_all_text: true,

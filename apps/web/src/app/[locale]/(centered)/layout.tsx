@@ -1,10 +1,10 @@
-import { useTranslations } from 'next-intl';
-import { Logo } from '@/components/layout/logo';
-import { Link } from '@/i18n/navigation';
-import { routes } from '@/lib/routes';
+import { useTranslations } from "next-intl";
+import { Logo } from "@/components/layout/logo";
+import { Link } from "@/i18n/navigation";
+import { routes } from "@/lib/routes";
 
-export default function AuthLayout({ children }: LayoutProps<'/[locale]'>) {
-  const t = useTranslations('footer');
+export default function AuthLayout({ children }: LayoutProps<"/[locale]">) {
+  const t = useTranslations("footer");
   return (
     <div className="flex min-h-dvh flex-col bg-muted/30">
       <header className="flex h-14 items-center px-6">
@@ -16,11 +16,11 @@ export default function AuthLayout({ children }: LayoutProps<'/[locale]'>) {
         {children}
       </main>
       <footer className="flex justify-center gap-4 px-6 py-6 text-xs text-muted-foreground">
-        <Link href={routes.legal('privacidad')} className="hover:underline">
-          {t('privacy')}
+        <Link href={routes.legal("privacidad")} className="hover:underline">
+          {t("privacy")}
         </Link>
-        <Link href={routes.legal('terminos')} className="hover:underline">
-          {t('terms')}
+        <Link href={routes.legal("terminos")} className="hover:underline">
+          {t("terms")}
         </Link>
       </footer>
     </div>

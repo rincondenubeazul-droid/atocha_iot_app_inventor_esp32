@@ -1,15 +1,15 @@
-import { createServerClient } from '@supabase/ssr';
-import createIntlMiddleware from 'next-intl/middleware';
-import { NextResponse, type NextRequest } from 'next/server';
-import { routing } from '@/i18n/routing';
-import { GUEST_ONLY_PREFIXES, matchesPrefix, PROTECTED_PREFIXES, routes } from '@/lib/routes';
+import { createServerClient } from "@supabase/ssr";
+import createIntlMiddleware from "next-intl/middleware";
+import { NextResponse, type NextRequest } from "next/server";
+import { routing } from "@/i18n/routing";
+import { GUEST_ONLY_PREFIXES, matchesPrefix, PROTECTED_PREFIXES, routes } from "@/lib/routes";
 
 const handleI18nRouting = createIntlMiddleware(routing);
 
 /** Removes a non-default locale prefix (/en/w → /w) to match route rules. */
 function stripLocale(pathname: string): string {
   for (const locale of routing.locales) {
-    if (pathname === `/${locale}`) return '/';
+    if (pathname === `/${locale}`) return "/";
     if (pathname.startsWith(`/${locale}/`)) return pathname.slice(locale.length + 1);
   }
   return pathname;
@@ -47,14 +47,14 @@ export async function proxy(request: NextRequest) {
   if (!signedIn && matchesPrefix(pathname, PROTECTED_PREFIXES)) {
     const url = request.nextUrl.clone();
     url.pathname = routes.signIn;
-    url.search = '';
-    url.searchParams.set('next', `${pathname}${request.nextUrl.search}`);
+    url.search = "";
+    url.searchParams.set("next", `${pathname}${request.nextUrl.search}`);
     return copyCookies(response, NextResponse.redirect(url));
   }
   if (signedIn && matchesPrefix(pathname, GUEST_ONLY_PREFIXES)) {
     const url = request.nextUrl.clone();
     url.pathname = routes.workspaces;
-    url.search = '';
+    url.search = "";
     return copyCookies(response, NextResponse.redirect(url));
   }
   return response;
@@ -69,5 +69,5 @@ function copyCookies(from: NextResponse, to: NextResponse): NextResponse {
 
 export const config = {
   // Everything except API, auth route handlers, Next internals, Sentry tunnel and files.
-  matcher: ['/((?!api|auth|_next|_vercel|monitoring|.*\\..*).*)'],
+  matcher: ["/((?!api|auth|_next|_vercel|monitoring|.*\\..*).*)"],
 };

@@ -1,6 +1,6 @@
-import { createBrowserClient } from '@supabase/ssr';
-import type { Database } from '@repo/db';
-import { env } from '@/lib/env';
+import { createBrowserClient } from "@supabase/ssr";
+import type { Database } from "@repo/db";
+import { env } from "@/lib/env";
 
 let client: ReturnType<typeof createBrowserClient<Database>> | undefined;
 

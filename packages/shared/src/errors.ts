@@ -3,37 +3,37 @@
  * The UI translates them with the `errors.<key>` messages.
  */
 export const BUSINESS_ERROR_KEYS = [
-  'plan_limit_pages',
-  'plan_limit_members',
-  'plan_limit_ai',
-  'invalid_workspace_name',
-  'invalid_email',
-  'invalid_role',
-  'already_member',
-  'invitation_invalid',
-  'invitation_email_mismatch',
-  'cannot_change_own_role',
-  'insufficient_role',
-  'member_not_found',
-  'use_leave_workspace',
-  'owner_cannot_leave',
-  'already_owner',
-  'confirmation_mismatch',
-  'workspace_has_active_subscription',
-  'page_not_found',
-  'restore_parent_first',
-  'slug_taken',
-  'forbidden',
-  'not_authenticated',
-  'rate_limited',
-  'validation',
-  'unexpected',
+  "plan_limit_pages",
+  "plan_limit_members",
+  "plan_limit_ai",
+  "invalid_workspace_name",
+  "invalid_email",
+  "invalid_role",
+  "already_member",
+  "invitation_invalid",
+  "invitation_email_mismatch",
+  "cannot_change_own_role",
+  "insufficient_role",
+  "member_not_found",
+  "use_leave_workspace",
+  "owner_cannot_leave",
+  "already_owner",
+  "confirmation_mismatch",
+  "workspace_has_active_subscription",
+  "page_not_found",
+  "restore_parent_first",
+  "slug_taken",
+  "forbidden",
+  "not_authenticated",
+  "rate_limited",
+  "validation",
+  "unexpected",
 ] as const;
 
 export type BusinessErrorKey = (typeof BUSINESS_ERROR_KEYS)[number];
 
 export function isBusinessErrorKey(value: unknown): value is BusinessErrorKey {
-  return typeof value === 'string' && (BUSINESS_ERROR_KEYS as readonly string[]).includes(value);
+  return typeof value === "string" && (BUSINESS_ERROR_KEYS as readonly string[]).includes(value);
 }
 
 type PostgrestLikeError = { code?: string | null; message?: string | null } | null | undefined;
@@ -43,11 +43,11 @@ type PostgrestLikeError = { code?: string | null; message?: string | null } | nu
  * `unexpected` so internal details never reach the UI.
  */
 export function toBusinessErrorKey(error: PostgrestLikeError): BusinessErrorKey {
-  if (!error) return 'unexpected';
+  if (!error) return "unexpected";
   const { code, message } = error;
-  if (code === 'P0001' && isBusinessErrorKey(message)) return message;
-  if (code === '22023' && isBusinessErrorKey(message)) return message;
-  if (code === '23505') return 'slug_taken';
-  if (code === '42501') return message === 'not authenticated' ? 'not_authenticated' : 'forbidden';
-  return 'unexpected';
+  if (code === "P0001" && isBusinessErrorKey(message)) return message;
+  if (code === "22023" && isBusinessErrorKey(message)) return message;
+  if (code === "23505") return "slug_taken";
+  if (code === "42501") return message === "not authenticated" ? "not_authenticated" : "forbidden";
+  return "unexpected";
 }

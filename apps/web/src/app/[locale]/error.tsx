@@ -1,20 +1,29 @@
-'use client';
+"use client";
 
-import * as Sentry from '@sentry/nextjs';
-import { useTranslations } from 'next-intl';
-import { useEffect } from 'react';
-import { Button } from '@/components/ui/button';
+import * as Sentry from "@sentry/nextjs";
+import { useTranslations } from "next-intl";
+import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
 
-export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
-  const t = useTranslations('errors');
+export default function ErrorPage({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  const t = useTranslations("errors");
   useEffect(() => {
     Sentry.captureException(error);
   }, [error]);
   return (
-    <main id="main" className="mx-auto flex min-h-[60dvh] max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
-      <h1 className="text-2xl font-semibold">{t('genericTitle')}</h1>
-      <p className="text-muted-foreground">{t('genericBody')}</p>
-      <Button onClick={reset}>{t('retry')}</Button>
+    <main
+      id="main"
+      className="mx-auto flex min-h-[60dvh] max-w-md flex-col items-center justify-center gap-4 p-6 text-center"
+    >
+      <h1 className="text-2xl font-semibold">{t("genericTitle")}</h1>
+      <p className="text-muted-foreground">{t("genericBody")}</p>
+      <Button onClick={reset}>{t("retry")}</Button>
     </main>
   );
 }

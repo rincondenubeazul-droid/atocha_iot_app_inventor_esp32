@@ -19,7 +19,7 @@
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
     "db:lint": "supabase db lint --level warning",
-    "db:types": "supabase gen types typescript --local --schema public > packages/db/src/database.types.ts && prettier --write packages/db/src/database.types.ts"
+    "db:types": "supabase gen types typescript --local --schema public > packages/db/src/database.types.ts && prettier --write --ignore-path /dev/null packages/db/src/database.types.ts"
   },
   "devDependencies": {
     "prettier": "3.10.3",

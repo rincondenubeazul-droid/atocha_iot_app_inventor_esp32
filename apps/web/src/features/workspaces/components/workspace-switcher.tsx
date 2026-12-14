@@ -25,17 +25,16 @@ export function WorkspaceSwitcher({
   const t = useTranslations("workspace");
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-semibold outline-none hover:bg-sidebar-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
-        aria-label={`${current.name} — ${t("switcherLabel")}`}
-      >
+      <DropdownMenuTrigger className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm font-semibold outline-none hover:bg-sidebar-accent focus-visible:ring-[3px] focus-visible:ring-ring/50">
         <span
           aria-hidden
           className="inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-xs text-primary-foreground"
         >
           {current.name.charAt(0).toUpperCase()}
         </span>
+        {/* Named by its content so the visible name is part of the accessible one (WCAG 2.5.3). */}
         <span className="truncate">{current.name}</span>
+        <span className="sr-only">, {t("switcherLabel")}</span>
         <ChevronsUpDownIcon aria-hidden className="ml-auto size-4 shrink-0 text-muted-foreground" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-60">

@@ -89,13 +89,9 @@ export function MembersList({
               {canManage(member) ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      disabled={pending}
-                      aria-label={t("settings.memberActions", { name })}
-                    >
+                    <Button variant="ghost" size="sm" disabled={pending}>
                       {t(`workspace.roles.${member.role}`)}
+                      <span className="sr-only">, {t("settings.memberActions", { name })}</span>
                       <MoreHorizontalIcon aria-hidden />
                     </Button>
                   </DropdownMenuTrigger>

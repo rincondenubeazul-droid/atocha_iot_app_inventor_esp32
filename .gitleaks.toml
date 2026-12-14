@@ -1,0 +1,7 @@
+# gitleaks: default rules plus a narrow allowlist.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Publishable key of the local Supabase stack: identical in every local install and public by design (apps/web/.env.example)."
+regexes = ['''sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH''']

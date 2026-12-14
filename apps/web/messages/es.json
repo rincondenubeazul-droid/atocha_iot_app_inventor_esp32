@@ -43,7 +43,8 @@
     "terms": "Términos",
     "cookies": "Cookies",
     "legalNotice": "Aviso legal",
-    "cookieSettings": "Configurar cookies"
+    "cookieSettings": "Configurar cookies",
+    "navLabel": "Enlaces legales"
   },
   "auth": {
     "signInTitle": "Entrar",
@@ -304,8 +305,236 @@
     "save": "Guardar preferencias"
   },
   "legal": {
-    "draftNotice": "Borrador provisional pendiente de revisión legal. No es el texto definitivo.",
-    "lastUpdated": "Última actualización: {date}"
+    "draftNotice": "Borrador provisional pendiente de revisión legal. Los datos entre corchetes se completarán antes del lanzamiento.",
+    "lastUpdated": "Última actualización: {date}",
+    "otherDocuments": "Otros documentos legales",
+    "docs": {
+      "privacidad": {
+        "title": "Política de privacidad",
+        "description": "Qué datos tratamos, para qué, con qué base jurídica, quién los trata y cómo ejercer tus derechos.",
+        "sections": [
+          {
+            "heading": "1. Responsable del tratamiento",
+            "paragraphs": [
+              "El responsable de tus datos es [TITULAR], con NIF [NIF] y domicilio en [DOMICILIO]. Puedes escribirnos a [EMAIL_PRIVACIDAD] para cualquier cuestión sobre privacidad."
+            ]
+          },
+          {
+            "heading": "2. Qué datos tratamos",
+            "items": [
+              "Datos de cuenta: nombre, correo electrónico y contraseña (guardada cifrada por nuestro proveedor de autenticación; nunca la vemos). Si entras con Google, recibimos tu nombre, correo y foto de perfil.",
+              "Contenido que creas: espacios de trabajo, páginas y su contenido, y las invitaciones que envías (incluido el correo de la persona invitada).",
+              "Datos técnicos y de seguridad: registros del servidor, dirección IP para limitar abusos y fecha de aceptación de estos documentos.",
+              "Analítica de producto, solo si la aceptas: uso agregado de funciones, sin el contenido de tus páginas.",
+              "Errores de la aplicación: información técnica del fallo, sin cookies, cabeceras de sesión, cuerpos de peticiones ni enlaces con tokens."
+            ]
+          },
+          {
+            "heading": "3. Finalidades y bases jurídicas",
+            "items": [
+              "Prestar el servicio (cuenta, espacios, páginas, colaboración e invitaciones): ejecución del contrato (art. 6.1.b RGPD).",
+              "Seguridad, prevención de abusos y diagnóstico de errores: interés legítimo en mantener el servicio seguro y funcionando (art. 6.1.f RGPD).",
+              "Analítica de producto: tu consentimiento (art. 6.1.a RGPD), que puedes retirar en cualquier momento desde «Configurar cookies».",
+              "Correos transaccionales (confirmación de cuenta, recuperación de contraseña, invitaciones): ejecución del contrato.",
+              "Facturación, cuando existan planes de pago: obligación legal (art. 6.1.c RGPD)."
+            ]
+          },
+          {
+            "heading": "4. Quién trata tus datos por nuestra cuenta",
+            "paragraphs": [
+              "Usamos proveedores que actúan como encargados del tratamiento, con contrato conforme al art. 28 RGPD. Siempre que el proveedor lo permite, elegimos centros de datos en la Unión Europea."
+            ],
+            "items": [
+              "Supabase: base de datos, autenticación y almacenamiento (región UE).",
+              "Vercel: alojamiento de la aplicación (funciones en Fráncfort).",
+              "Resend: envío de correos transaccionales.",
+              "Sentry: monitorización de errores.",
+              "PostHog: analítica de producto (servidores en la UE), solo con tu consentimiento.",
+              "Upstash: limitación de peticiones para prevenir abusos.",
+              "Las funciones de inteligencia artificial (Anthropic) y los pagos (Stripe) se añadirán más adelante; actualizaremos esta política antes de activarlos."
+            ]
+          },
+          {
+            "heading": "5. Transferencias internacionales",
+            "paragraphs": [
+              "Si algún proveedor trata datos fuera del Espacio Económico Europeo, la transferencia se ampara en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo aprobadas por la Comisión Europea. [Revisar con el contrato de cada proveedor]."
+            ]
+          },
+          {
+            "heading": "6. Cuánto tiempo conservamos los datos",
+            "items": [
+              "Los datos de tu cuenta y tu contenido, mientras la cuenta exista.",
+              "Las páginas de la papelera se eliminan definitivamente a los 30 días.",
+              "Al eliminar tu cuenta borramos tus datos, salvo los que debamos conservar por obligación legal. Las copias de seguridad se sobrescriben en un máximo de [N] días.",
+              "Los registros técnicos y de errores se conservan un máximo de [N] días."
+            ]
+          },
+          {
+            "heading": "7. Tus derechos",
+            "paragraphs": [
+              "Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento, escribiendo a [EMAIL_PRIVACIDAD]. La aplicación incluirá herramientas para exportar tus datos y eliminar tu cuenta antes del lanzamiento.",
+              "Si consideras que no hemos atendido correctamente tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es)."
+            ]
+          },
+          {
+            "heading": "8. Seguridad",
+            "paragraphs": [
+              "Ciframos las comunicaciones, aplicamos control de acceso por fila en la base de datos para que cada persona solo vea los espacios y páginas a los que pertenece, y limitamos los intentos de acceso."
+            ]
+          },
+          {
+            "heading": "9. Menores",
+            "paragraphs": ["El servicio no está dirigido a menores de 14 años."]
+          },
+          {
+            "heading": "10. Cambios",
+            "paragraphs": [
+              "Si cambiamos esta política de forma relevante te avisaremos y, cuando sea necesario, te pediremos que la aceptes de nuevo."
+            ]
+          }
+        ]
+      },
+      "terminos": {
+        "title": "Términos del servicio",
+        "description": "Condiciones de uso del servicio: cuenta, contenido, espacios de trabajo, planes y responsabilidades.",
+        "sections": [
+          {
+            "heading": "1. Objeto",
+            "paragraphs": [
+              "Estos términos regulan el uso de {appName}, un espacio de trabajo en línea para crear páginas, organizarlas y colaborar con otras personas, prestado por [TITULAR] (en adelante, «nosotros»). Al crear una cuenta los aceptas."
+            ]
+          },
+          {
+            "heading": "2. Cuenta",
+            "paragraphs": [
+              "Debes tener al menos 14 años, dar datos veraces y custodiar tu contraseña. Eres responsable de la actividad de tu cuenta. Puedes dejar de usar el servicio y eliminar tu cuenta cuando quieras."
+            ]
+          },
+          {
+            "heading": "3. Tu contenido",
+            "paragraphs": [
+              "El contenido que creas es tuyo. Nos concedes solo la licencia necesaria para alojarlo, mostrarlo a las personas con las que lo compartes y prestar el servicio. No lo usamos para otros fines ni lo vendemos."
+            ]
+          },
+          {
+            "heading": "4. Espacios de trabajo",
+            "paragraphs": [
+              "Quien crea un espacio de trabajo es su propietario y decide quién entra y con qué rol. Las páginas de un espacio son visibles para todos sus miembros, salvo las de la sección Privado de cada persona. El propietario puede eliminar el espacio y su contenido."
+            ]
+          },
+          {
+            "heading": "5. Uso aceptable",
+            "items": [
+              "No uses el servicio para actividades ilegales ni para alojar contenido que vulnere derechos de terceros.",
+              "No intentes acceder a datos de otras personas, eludir los límites técnicos o sobrecargar el servicio.",
+              "No envíes invitaciones no solicitadas de forma masiva."
+            ]
+          },
+          {
+            "heading": "6. Planes",
+            "paragraphs": [
+              "El plan gratuito tiene límites de páginas, miembros y uso de funciones avanzadas. Los planes de pago, sus precios y condiciones se publicarán antes de su lanzamiento y se regirán por condiciones adicionales."
+            ]
+          },
+          {
+            "heading": "7. Disponibilidad y cambios del servicio",
+            "paragraphs": [
+              "Trabajamos para que el servicio esté disponible y tus datos protegidos, pero no podemos garantizar un funcionamiento ininterrumpido. Podemos modificar funciones; si un cambio te afecta de forma relevante, te avisaremos con antelación."
+            ]
+          },
+          {
+            "heading": "8. Suspensión",
+            "paragraphs": [
+              "Podemos suspender cuentas que incumplan estos términos de forma grave o reiterada, avisándote cuando sea posible."
+            ]
+          },
+          {
+            "heading": "9. Responsabilidad",
+            "paragraphs": [
+              "Respondemos de los daños causados por dolo o negligencia grave. En lo demás, y en la medida permitida por la ley, nuestra responsabilidad se limita al importe que hayas pagado en los últimos 12 meses. Nada de lo anterior limita los derechos que te reconoce la normativa de consumidores."
+            ]
+          },
+          {
+            "heading": "10. Ley aplicable",
+            "paragraphs": [
+              "Estos términos se rigen por la ley española. Si eres consumidor, puedes acudir a los tribunales de tu domicilio."
+            ]
+          }
+        ]
+      },
+      "cookies": {
+        "title": "Política de cookies",
+        "description": "Qué cookies y almacenamiento local usamos, para qué y cómo cambiar tu elección.",
+        "sections": [
+          {
+            "heading": "1. Qué son",
+            "paragraphs": [
+              "Las cookies y el almacenamiento local son pequeños datos que el navegador guarda para que una web funcione o para recordar tus preferencias."
+            ]
+          },
+          {
+            "heading": "2. Imprescindibles (siempre activas)",
+            "paragraphs": [
+              "Son necesarias para prestar el servicio que pides y no requieren consentimiento."
+            ],
+            "items": [
+              "Sesión: cookies «sb-…-auth-token» de nuestro proveedor de autenticación, mientras mantengas la sesión iniciada.",
+              "Inicio con Google: cookie temporal «sb-…-code-verifier» que protege el proceso de acceso y se elimina al terminarlo.",
+              "Tu elección de cookies: almacenamiento local «consent.v1».",
+              "Preferencias de interfaz: tema claro u oscuro («theme»), barra lateral plegada y páginas desplegadas, en almacenamiento local."
+            ]
+          },
+          {
+            "heading": "3. Analítica (solo con tu consentimiento)",
+            "paragraphs": [
+              "Si la aceptas, PostHog (servidores en la UE) guarda un identificador aleatorio (cookie o almacenamiento local «ph_…») para medir de forma agregada qué funciones se usan. No grabamos sesiones y los textos se enmascaran."
+            ]
+          },
+          {
+            "heading": "4. Monitorización de errores",
+            "paragraphs": [
+              "Sentry recibe información técnica de los errores a través de nuestro propio dominio y no guarda cookies en tu navegador."
+            ]
+          },
+          {
+            "heading": "5. Cómo cambiar tu elección",
+            "paragraphs": [
+              "Puedes aceptar o rechazar la analítica en cualquier momento desde «Configurar cookies», en el pie de página. También puedes borrar las cookies desde tu navegador; si borras las de sesión, tendrás que volver a entrar."
+            ]
+          }
+        ]
+      },
+      "aviso-legal": {
+        "title": "Aviso legal",
+        "description": "Datos del titular del sitio web y condiciones generales de uso.",
+        "sections": [
+          {
+            "heading": "1. Titular",
+            "paragraphs": [
+              "En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), te informamos de que este sitio web pertenece a [TITULAR], con NIF [NIF], domicilio en [DOMICILIO] y correo de contacto [EMAIL_CONTACTO]. [Datos registrales, si los hay]."
+            ]
+          },
+          {
+            "heading": "2. Uso del sitio",
+            "paragraphs": [
+              "El acceso al sitio es gratuito. El uso de la aplicación se rige por los Términos del servicio y la Política de privacidad."
+            ]
+          },
+          {
+            "heading": "3. Propiedad intelectual",
+            "paragraphs": [
+              "La marca, el diseño y el código del sitio pertenecen a [TITULAR] o a sus licenciantes. El contenido que publican los usuarios pertenece a sus autores."
+            ]
+          },
+          {
+            "heading": "4. Enlaces",
+            "paragraphs": [
+              "No nos hacemos responsables del contenido de sitios de terceros a los que enlacemos."
+            ]
+          }
+        ]
+      }
+    }
   },
   "errors": {
     "notFoundTitle": "No encontramos esta página",

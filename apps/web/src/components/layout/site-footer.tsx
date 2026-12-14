@@ -10,7 +10,7 @@ export function SiteFooter() {
     <footer className="border-t">
       <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <p>© {APP_NAME}</p>
-        <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-2">
+        <nav aria-label={t("navLabel")} className="flex flex-wrap gap-x-4 gap-y-2">
           <Link className="hover:text-foreground" href={routes.legal("privacidad")}>
             {t("privacy")}
           </Link>

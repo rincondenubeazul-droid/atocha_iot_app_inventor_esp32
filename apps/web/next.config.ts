@@ -1,17 +1,77 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
+
+const isDev = process.env.NODE_ENV === 'development';
+
+function origin(url: string | undefined): string | null {
+  if (!url) return null;
+  try {
+    return new URL(url).origin;
+  } catch {
+    return null;
+  }
+}
+
+const supabaseOrigin = origin(process.env.NEXT_PUBLIC_SUPABASE_URL);
+const supabaseWs = supabaseOrigin?.replace(/^http/, 'ws') ?? null;
+const posthogOrigin = origin(process.env.NEXT_PUBLIC_POSTHOG_HOST ?? 'https://eu.i.posthog.com');
+const sentryOrigin = origin(process.env.NEXT_PUBLIC_SENTRY_DSN);
+
+const list = (...values: (string | null | false | undefined)[]) => values.filter(Boolean).join(' ');
+
+/**
+ * Static CSP (no nonce): Cache Components prerenders static shells, which cannot
+ * carry a per-request nonce. Inline scripts are therefore allowed; everything else
+ * is locked down. SRI-based hashes will be evaluated in Phase 7.
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src ${list("'self'", "'unsafe-inline'", isDev && "'unsafe-eval'")}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src ${list("'self'", 'data:', 'blob:', 'https:', supabaseOrigin)}`,
+  "font-src 'self' data:",
+  `connect-src ${list("'self'", supabaseOrigin, supabaseWs, posthogOrigin, sentryOrigin)}`,
+  "frame-src 'none'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  `form-action ${list("'self'", supabaseOrigin, 'https://accounts.google.com')}`,
+  "worker-src 'self' blob:",
+  !isDev && 'upgrade-insecure-requests',
+]
+  .filter(Boolean)
+  .join('; ');
+
+const securityHeaders = [
+  { key: 'Content-Security-Policy', value: csp },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()' },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+  ...(isDev
+    ? []
+    : [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' }]),
+];
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  poweredByHeader: false,
+  transpilePackages: ['@repo/shared', '@repo/db'],
   turbopack: {
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
+      '*.css': {
+        loaders: ['@tailwindcss/turbopack'],
+        as: '*.css',
       },
     },
   },
+  async headers() {
+    return [{ source: '/(.*)', headers: securityHeaders }];
+  },
 };
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+
+export default withNextIntl(nextConfig);

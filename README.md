@@ -1,4 +1,4 @@
-# [NOMBRE]
+# Notas Orbi
 
 Espacio de trabajo todo-en-uno: páginas anidadas, editor de bloques, bases de datos con vistas, colaboración en tiempo real e IA. Interfaz en español, preparada para más idiomas.
 

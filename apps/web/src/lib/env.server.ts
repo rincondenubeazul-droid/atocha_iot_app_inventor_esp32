@@ -10,7 +10,7 @@ const serverEnvSchema = z.object({
   RESEND_API_KEY: optional(z.string().startsWith("re_")),
   EMAIL_FROM: z.preprocess(
     (v) => (v === "" ? undefined : v),
-    z.string().default("[NOMBRE] <no-reply@example.com>"),
+    z.string().default("Notas Orbi <no-reply@example.com>"),
   ),
   UPSTASH_REDIS_REST_URL: optional(z.url()),
   UPSTASH_REDIS_REST_TOKEN: optional(z.string().min(1)),

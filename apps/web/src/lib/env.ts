@@ -13,7 +13,7 @@ const publicEnvSchema = z.object({
   ),
   NEXT_PUBLIC_APP_NAME: z.preprocess(
     (v) => (v === "" ? undefined : v),
-    z.string().max(40).default("[NOMBRE]"),
+    z.string().max(40).default("Notas Orbi"),
   ),
   NEXT_PUBLIC_AUTH_GOOGLE_ENABLED: z
     .preprocess((v) => (v === "" ? undefined : v), z.enum(["true", "false"]).default("false"))

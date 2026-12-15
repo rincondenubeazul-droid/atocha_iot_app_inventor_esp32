@@ -1,13 +1,14 @@
-# CLAUDE.md — [NOMBRE]
+# CLAUDE.md — Notas Orbi
 
 SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques, bases de datos con vistas, colaboración en tiempo real, IA). Público general, interfaz en español primero y preparada para i18n. Marca, logo y textos propios: no copiar diseño ni assets de Notion.
 
 ## Estado
 
-- **Fase 1 (fundaciones, auth y workspaces): terminada — esperando OK para la Fase 2 (editor de bloques).**
+- **Fase 1 (fundaciones, auth y workspaces): terminada. Fase 2 (editor de bloques): en curso** (OK del usuario el 2026-12-15).
 - Plan y decisiones: `docs/fase-0/PLAN.md` · Modelo de datos: `docs/fase-0/MODELO-DATOS.md` · SQL de referencia: `docs/fase-0/schema.sql` (la fuente de verdad ya son las migraciones de `supabase/migrations/`).
 - Rama de trabajo: `claude/notion-saas-mvp-7qqwl4`.
-- Respuestas por defecto a las preguntas de `PLAN.md` §9 (el usuario dijo «continúa» sin contestarlas; **confirmar antes de la fase que dependa de cada una**): nombre provisional configurable (`NEXT_PUBLIC_APP_NAME`); monorepo en este repositorio; Hocuspocus en Fly.io (F4); 10 €/miembro/mes por workspace (F6); Opus 5.5 + Voyage (F5); límites de plan propuestos; todo en la UE + Upstash, Resend, Sentry y PostHog; email con contraseña + Google.
+- **Nombre del producto: Notas Orbi** (elegido por el usuario; se configura con `NEXT_PUBLIC_APP_NAME`). Pendiente: dominio y comprobación de marca antes del lanzamiento.
+- Respuestas por defecto a las preguntas de `PLAN.md` §9 (el usuario dijo «continúa» sin contestarlas; **confirmar antes de la fase que dependa de cada una**): monorepo en este repositorio; Hocuspocus en Fly.io (F4); 10 €/miembro/mes por workspace (F6); Opus 5.5 + Voyage (F5); límites de plan propuestos; todo en la UE + Upstash, Resend, Sentry y PostHog; email con contraseña + Google.
 - Pendiente arrastrado a la Fase 7: exportación de datos y borrado de cuenta (la política de privacidad los promete «antes del lanzamiento»), textos legales definitivos (hay marcadores `[TITULAR]`, `[NIF]`, `[EMAIL_PRIVACIDAD]`…), Lighthouse CI, CSP con nonce/SRI.
 
 ## Forma de trabajar

@@ -103,6 +103,10 @@ jobs:
       - run: pnpm --filter web exec playwright install --with-deps chromium
       # The script already passes --trace off (CLAUDE.md).
       - run: pnpm test:e2e
+      # Landing and pricing: performance >= 0.9 (median of 3), accessibility and SEO 1.
+      - name: Lighthouse CI
+        working-directory: apps/web
+        run: npx --yes @lhci/cli@0.15.1 autorun
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -110,6 +114,7 @@ jobs:
           path: |
             apps/web/playwright-report
             apps/web/test-results
+            apps/web/.lighthouseci
           retention-days: 7
 
   secrets:

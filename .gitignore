@@ -6,6 +6,7 @@ out/
 dist/
 coverage/
 playwright-report/
+.lighthouseci/
 test-results/
 blob-report/
 *.tsbuildinfo

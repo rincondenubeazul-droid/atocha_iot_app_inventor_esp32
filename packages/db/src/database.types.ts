@@ -1267,6 +1267,7 @@ export type Database = {
         Returns: string;
       };
       create_workspace: { Args: { p_name: string; p_slug?: string }; Returns: string };
+      delete_my_account: { Args: { p_confirmation: string }; Returns: string[] };
       delete_workspace: {
         Args: { p_confirmation: string; p_workspace_id: string };
         Returns: undefined;

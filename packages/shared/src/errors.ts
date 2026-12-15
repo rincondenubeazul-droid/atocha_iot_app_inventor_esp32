@@ -21,6 +21,7 @@ export const BUSINESS_ERROR_KEYS = [
   "already_owner",
   "confirmation_mismatch",
   "workspace_has_active_subscription",
+  "account_owns_shared_workspaces",
   "page_not_found",
   "page_archived",
   "version_conflict",

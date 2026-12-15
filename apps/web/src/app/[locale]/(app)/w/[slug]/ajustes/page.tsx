@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { ContentSkeleton } from "@/components/feedback/content-skeleton";
+import { BillingPanel } from "@/features/billing/components/billing-panel";
+import { getBillingStatus } from "@/features/billing/queries";
 import { DangerZone } from "@/features/workspaces/components/danger-zone";
 import { GeneralSettingsForm } from "@/features/workspaces/components/general-settings-form";
 import { InviteDialog } from "@/features/workspaces/components/invite-dialog";
@@ -18,13 +20,17 @@ import {
 } from "@/features/workspaces/queries";
 import { requireAppUser } from "@/lib/auth";
 import { routes } from "@/lib/routes";
+import { billingEnabled } from "@/lib/stripe";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("settings");
   return { title: t("metaTitle"), robots: { index: false } };
 }
 
-export default async function SettingsPage({ params }: PageProps<"/[locale]/w/[slug]/ajustes">) {
+export default async function SettingsPage({
+  params,
+  searchParams,
+}: PageProps<"/[locale]/w/[slug]/ajustes">) {
   const t = await getTranslations("settings");
   return (
     <>
@@ -34,7 +40,7 @@ export default async function SettingsPage({ params }: PageProps<"/[locale]/w/[s
       <div className="mx-auto grid w-full max-w-3xl gap-10 px-6 py-12">
         <h1 className="text-2xl font-bold">{t("title")}</h1>
         <Suspense fallback={<ContentSkeleton />}>
-          <SettingsContent params={params} />
+          <SettingsContent params={params} searchParams={searchParams} />
         </Suspense>
       </div>
     </>
@@ -43,8 +49,9 @@ export default async function SettingsPage({ params }: PageProps<"/[locale]/w/[s
 
 async function SettingsContent({
   params,
-}: Pick<PageProps<"/[locale]/w/[slug]/ajustes">, "params">) {
-  const { slug } = await params;
+  searchParams,
+}: Pick<PageProps<"/[locale]/w/[slug]/ajustes">, "params" | "searchParams">) {
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
   const user = await requireAppUser(routes.settings(slug));
   const workspace = await getWorkspaceBySlug(slug);
   if (!workspace) notFound();
@@ -52,10 +59,11 @@ async function SettingsContent({
   const t = await getTranslations("settings");
   const isOwner = workspace.role === "owner";
   const isAdmin = isOwner || workspace.role === "admin";
-  const [members, invitations, usage] = await Promise.all([
+  const [members, invitations, usage, billing] = await Promise.all([
     getMembers(workspace.id),
     isAdmin ? getPendingInvitations(workspace.id) : Promise.resolve([]),
     getWorkspaceUsage(workspace.id),
+    isAdmin ? getBillingStatus(workspace.id) : Promise.resolve(null),
   ]);
 
   return (
@@ -70,6 +78,15 @@ async function SettingsContent({
 
       <Section id="plan" title={t("planUsage")}>
         <PlanUsage usage={usage} />
+      </Section>
+
+      <Section id="facturacion" title={t("billing")} description={t("billingDescription")}>
+        <BillingPanel
+          workspaceId={workspace.id}
+          status={billing}
+          enabled={billingEnabled()}
+          justPaid={query.pago === "ok"}
+        />
       </Section>
 
       <Section

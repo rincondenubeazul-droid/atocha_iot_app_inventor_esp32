@@ -48,9 +48,6 @@ export async function PlanUsage({ usage }: { usage: WorkspaceUsage }) {
           detail={t("aiCreditsDetail")}
         />
       </dl>
-      {usage.plan === "free" ? (
-        <p className="text-xs text-muted-foreground">{t("upgradeSoon")}</p>
-      ) : null}
     </div>
   );
 }

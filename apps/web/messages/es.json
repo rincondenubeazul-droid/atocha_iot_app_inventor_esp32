@@ -655,7 +655,16 @@
     "invalid_relation": "Solo puedes relacionar filas de la base de datos configurada.",
     "invalid_database": "No se pudo crear la base de datos.",
     "invalid_parent": "No se puede crear una base de datos dentro de otra.",
-    "invalid_query": "La consulta no es válida."
+    "invalid_query": "La consulta no es válida.",
+    "plan_limit_guests": "Has alcanzado el límite de invitados de tu plan.",
+    "user_not_found": "No hay ninguna cuenta con ese correo. Pídele que se registre o comparte un enlace.",
+    "cannot_share_with_self": "Ya tienes acceso a esta página.",
+    "invalid_access": "Ese nivel de acceso no está permitido para invitados.",
+    "invalid_share_link": "El enlace no es válido, ha caducado o se ha desactivado.",
+    "invalid_comment": "El comentario está vacío o es demasiado largo.",
+    "invalid_reaction": "Esa reacción no está disponible.",
+    "comment_not_allowed": "Solo puedes leer los comentarios de esta página.",
+    "collab_unavailable": "No se puede conectar con el servidor de edición. Reintentando…"
   },
   "validation": {
     "email": "Introduce un correo electrónico válido.",

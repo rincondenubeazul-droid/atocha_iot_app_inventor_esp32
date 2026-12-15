@@ -36,69 +36,86 @@ insert into tst.vals values ('tok', public.create_invitation(tst.get('ws'), 'bet
 select tst.login('00000000-0000-0000-0000-0000000000b2', 'beto@example.test');
 select public.accept_invitation(tst.txt('tok'));
 
--- ---------- save_page_content ----------
+-- ---------- contenido: desde la Fase 4 solo lo escribe el servidor de colaboración ----------
 select tst.login('00000000-0000-0000-0000-0000000000a1', 'ana@example.test');
-select is(public.save_page_content(tst.get('page'), 0,
+select throws_ok($$ select public.save_page_content(tst.get('page'), 0, '[]', '') $$,
+                 '42501', null, 'clients can no longer call save_page_content');
+select throws_ok($$ select public.collab_store_document(tst.get('page'), '', '[]', '', auth.uid()) $$,
+                 '42501', null, 'clients cannot call the collaboration RPCs');
+select throws_ok($$ select public.collab_page_access(auth.uid(), tst.get('page')) $$,
+                 '42501', null, 'clients cannot ask for other users'' access');
+select throws_ok($$ update public.page_contents set blocks = '[]' where page_id = tst.get('page') $$,
+                 '42501', null, 'the client can no longer update page_contents directly');
+
+reset role;
+set local role service_role;
+select is(public.collab_page_access('00000000-0000-0000-0000-0000000000a1', tst.get('page')), 'full_access'::public.page_access,
+          'the owner has full access');
+select is(public.collab_page_access('00000000-0000-0000-0000-0000000000b2', tst.get('page')), 'full_access'::public.page_access,
+          'members have full access to workspace pages');
+select is(public.collab_page_access('00000000-0000-0000-0000-0000000000b2', tst.get('private')), null,
+          'members have no access to other members'' private pages');
+select is(public.collab_page_access('00000000-0000-0000-0000-0000000000c3', tst.get('page')), null, 'outsiders have no access');
+select is(public.collab_load_document(tst.get('page')) ->> 'ydoc', null,
+          'pages start without Yjs state');
+select is(public.collab_store_document(tst.get('page'), encode('\x0102'::bytea, 'base64'),
             '[{"id":"b1","type":"paragraph","props":{},"content":[{"type":"text","text":"Hola mundo","styles":{}}],"children":[]}]',
-            'Hola mundo'),
-          1::bigint, 'saving with the current version returns the next version');
+            'Hola mundo', '00000000-0000-0000-0000-0000000000a1'),
+          1::bigint, 'the collaboration server stores the state and its snapshot');
+select is(public.collab_load_document(tst.get('page')) ->> 'ydoc', encode('\x0102'::bytea, 'base64'),
+          'the Yjs state round-trips');
 select is((select plain_text from public.page_contents where page_id = tst.get('page')), 'Hola mundo',
           'plain text is stored');
 select is((select updated_by from public.page_contents where page_id = tst.get('page')),
-          '00000000-0000-0000-0000-0000000000a1'::uuid, 'updated_by is the caller');
+          '00000000-0000-0000-0000-0000000000a1'::uuid, 'updated_by is the editing user');
 select ok((select search @@ to_tsquery('simple', 'mundo') from public.page_contents where page_id = tst.get('page')),
           'the search vector follows the plain text');
-select throws_ok($$ select public.save_page_content(tst.get('page'), 0, '[]', '') $$,
-                 'P0001', 'version_conflict', 'a stale base version is rejected');
-select is(public.save_page_content(tst.get('page'), 1, '[]', ''), 2::bigint,
-          'the next save uses the returned version');
 
 -- URLs permitidas y rechazadas
-select lives_ok($$ select public.save_page_content(tst.get('page'), 2,
+select lives_ok($$ select public.collab_store_document(tst.get('page'), 'AQI=',
   '[{"type":"paragraph","content":[{"type":"link","href":"https://example.com/a","content":[]},
                                    {"type":"link","href":"mailto:hola@example.com","content":[]},
                                    {"type":"link","href":"/w/editor/p/1","content":[]}]},
     {"type":"image","props":{"url":"/api/files/0b7e8f9a-1c2d-4e5f-8a9b-0c1d2e3f4a5b"}},
-    {"type":"image","props":{"url":""}}]', '') $$,
+    {"type":"image","props":{"url":""}}]', '', '00000000-0000-0000-0000-0000000000a1') $$,
   'https, mailto and relative links and own file URLs are accepted');
-select throws_ok($$ select public.save_page_content(tst.get('page'), 3,
-  '[{"type":"paragraph","content":[{"type":"link","href":"javascript:alert(1)","content":[]}]}]', '') $$,
+select throws_ok($$ select public.collab_store_document(tst.get('page'), 'AQI=',
+  '[{"type":"paragraph","content":[{"type":"link","href":"javascript:alert(1)","content":[]}]}]', '', '00000000-0000-0000-0000-0000000000a1') $$,
   'P0001', 'invalid_content', 'javascript: links are rejected');
-select throws_ok($$ select public.save_page_content(tst.get('page'), 3,
-  '[{"type":"paragraph","content":[{"type":"link","href":" JavaScript:alert(1)","content":[]}]}]', '') $$,
+select throws_ok($$ select public.collab_store_document(tst.get('page'), 'AQI=',
+  '[{"type":"paragraph","content":[{"type":"link","href":" JavaScript:alert(1)","content":[]}]}]', '', '00000000-0000-0000-0000-0000000000a1') $$,
   'P0001', 'invalid_content', 'links with leading spaces are rejected');
-select throws_ok($$ select public.save_page_content(tst.get('page'), 3,
-  '[{"type":"paragraph","children":[{"type":"paragraph","content":[{"type":"link","href":"//evil.example","content":[]}]}]}]', '') $$,
+select throws_ok($$ select public.collab_store_document(tst.get('page'), 'AQI=',
+  '[{"type":"paragraph","children":[{"type":"paragraph","content":[{"type":"link","href":"//evil.example","content":[]}]}]}]', '', '00000000-0000-0000-0000-0000000000a1') $$,
   'P0001', 'invalid_content', 'protocol-relative links are rejected, also in nested blocks');
-select throws_ok($$ select public.save_page_content(tst.get('page'), 3,
-  '[{"type":"image","props":{"url":"https://tracker.example/pixel.gif"}}]', '') $$,
+select throws_ok($$ select public.collab_store_document(tst.get('page'), 'AQI=',
+  '[{"type":"image","props":{"url":"https://tracker.example/pixel.gif"}}]', '', '00000000-0000-0000-0000-0000000000a1') $$,
   'P0001', 'invalid_content', 'external image URLs are rejected');
-select throws_ok($$ select public.save_page_content(tst.get('page'), 3,
-  '[{"type":"image","props":{"url":{"evil":true}}}]', '') $$,
+select throws_ok($$ select public.collab_store_document(tst.get('page'), 'AQI=',
+  '[{"type":"image","props":{"url":{"evil":true}}}]', '', '00000000-0000-0000-0000-0000000000a1') $$,
   'P0001', 'invalid_content', 'non-string URLs are rejected');
-select throws_ok($$ select public.save_page_content(tst.get('page'), 3, '{"type":"paragraph"}', '') $$,
+select throws_ok($$ select public.collab_store_document(tst.get('page'), 'AQI=', '{"type":"paragraph"}', '', '00000000-0000-0000-0000-0000000000a1') $$,
   'P0001', 'invalid_content', 'content must be an array');
-select throws_ok($$ select public.save_page_content(tst.get('page'), 3,
-  jsonb_build_array(repeat('a', 2100000)), '') $$,
+select throws_ok($$ select public.collab_store_document(tst.get('page'), 'AQI=',
+  jsonb_build_array(repeat('a', 2100000)), '', '00000000-0000-0000-0000-0000000000a1') $$,
   'P0001', 'content_too_large', 'content over 2 MB is rejected');
-select is((select version from public.page_contents where page_id = tst.get('page')), 3::bigint,
+select is((select version from public.page_contents where page_id = tst.get('page')), 2::bigint,
           'rejected saves do not change the version');
+select throws_ok($$ select public.collab_store_document('00000000-0000-0000-0000-000000000999', 'AQI=', '[]', '', '00000000-0000-0000-0000-0000000000a1') $$,
+  'P0001', 'page_not_found', 'unknown pages are rejected');
 
--- permisos
-select throws_ok($$ update public.page_contents set blocks = '[]' where page_id = tst.get('page') $$,
-                 '42501', null, 'the client can no longer update page_contents directly');
-select tst.login('00000000-0000-0000-0000-0000000000b2', 'beto@example.test');
-select is(public.save_page_content(tst.get('page'), 3, '[]', ''), 4::bigint, 'members can save workspace pages');
-select throws_ok($$ select public.save_page_content(tst.get('private'), 0, '[]', '') $$,
-                 'P0001', 'page_not_found', 'members cannot save other members'' private pages');
-select tst.login('00000000-0000-0000-0000-0000000000c3', 'carla@example.test');
-select throws_ok($$ select public.save_page_content(tst.get('page'), 4, '[]', '') $$,
-                 'P0001', 'page_not_found', 'non-members cannot save');
+reset role;
+set local role authenticated;
 select tst.login('00000000-0000-0000-0000-0000000000a1', 'ana@example.test');
 update public.pages set archived_at = now(), archived_by = '00000000-0000-0000-0000-0000000000a1'
  where id = tst.get('page');
-select throws_ok($$ select public.save_page_content(tst.get('page'), 4, '[]', '') $$,
-                 'P0001', 'page_archived', 'archived pages are read-only');
+reset role;
+set local role service_role;
+select is(public.collab_page_access('00000000-0000-0000-0000-0000000000a1', tst.get('page')), null,
+          'archived pages are closed to the collaboration server');
+reset role;
+set local role authenticated;
+select tst.login('00000000-0000-0000-0000-0000000000a1', 'ana@example.test');
 update public.pages set archived_at = null, archived_by = null where id = tst.get('page');
 
 -- ---------- portadas ----------

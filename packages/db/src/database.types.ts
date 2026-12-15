@@ -879,7 +879,7 @@ export type Database = {
           expires_at?: string | null;
           id?: string;
           page_id: string;
-          token: string;
+          token?: string;
           workspace_id: string;
         };
         Update: {
@@ -1161,6 +1161,22 @@ export type Database = {
         Args: { p_property_id: string; p_type: Database["public"]["Enums"]["property_type"] };
         Returns: undefined;
       };
+      collab_load_document: { Args: { p_page_id: string }; Returns: Json };
+      collab_page_access: {
+        Args: { p_page_id: string; p_user_id: string };
+        Returns: Database["public"]["Enums"]["page_access"];
+      };
+      collab_store_document: {
+        Args: {
+          p_blocks: Json;
+          p_page_id: string;
+          p_plain_text: string;
+          p_user_id: string;
+          p_ydoc: string;
+        };
+        Returns: number;
+      };
+      create_comment_thread: { Args: { p_body: Json; p_page_id: string }; Returns: string };
       create_database: {
         Args: {
           p_inline?: boolean;
@@ -1195,9 +1211,12 @@ export type Database = {
         Returns: undefined;
       };
       get_invitation: { Args: { p_token: string }; Returns: Json };
+      get_shared_file: { Args: { p_file_id: string; p_token: string }; Returns: string };
       get_shared_page: { Args: { p_page_id?: string; p_token: string }; Returns: Json };
       get_workspace_usage: { Args: { p_workspace_id: string }; Returns: Json };
       leave_workspace: { Args: { p_workspace_id: string }; Returns: undefined };
+      list_page_comments: { Args: { p_page_id: string }; Returns: Json };
+      list_page_shares: { Args: { p_page_id: string }; Returns: Json };
       list_trash: {
         Args: { p_workspace_id: string };
         Returns: {
@@ -1270,6 +1289,14 @@ export type Database = {
       set_row_relations: {
         Args: { p_property_id: string; p_row_id: string; p_target_ids: string[] };
         Returns: undefined;
+      };
+      share_page_with_email: {
+        Args: {
+          p_access: Database["public"]["Enums"]["page_access"];
+          p_email: string;
+          p_page_id: string;
+        };
+        Returns: Json;
       };
       transfer_ownership: {
         Args: { p_new_owner_id: string; p_workspace_id: string };

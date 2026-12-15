@@ -71,8 +71,7 @@ select is(private.can_read_topic('ws:' || (select v from tst.ids where k='ws')),
 
 -- ---------- alice shares B with carol (view) ----------
 select tst.login('00000000-0000-0000-0000-00000000000a', 'alice@example.test');
-insert into public.page_members (page_id, user_id, access, granted_by)
-values ('10000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-00000000000c', 'view', auth.uid());
+select public.share_page_with_email('10000000-0000-0000-0000-00000000000b', 'carol@example.test', 'view');
 
 select tst.login('00000000-0000-0000-0000-00000000000c', 'carol@example.test');
 select set_eq($$ select title from public.pages $$, array['B editado', 'C'], 'guest sees shared subtree only');
@@ -137,9 +136,11 @@ select is((select properties ? '30000000-0000-0000-0000-000000000002' from publi
   false, 'deleting a property clears row values');
 
 -- ---------- public share link (anonymous) ----------
-insert into public.share_links (page_id, workspace_id, token, access, allow_anonymous, created_by) values
-  ('10000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000',
-   'tok_publico_0123456789abcdefghijklmnopqrstuvwxyz', 'view', true, auth.uid());
+insert into public.share_links (page_id, access, allow_anonymous)
+values ('10000000-0000-0000-0000-00000000000a', 'view', true);
+reset role;
+update public.share_links set token = 'tok_publico_0123456789abcdefghijklmnopqrstuvwxyz'
+ where page_id = '10000000-0000-0000-0000-00000000000a';
 reset role;
 set local role anon;
 select is(public.get_shared_page('tok_publico_0123456789abcdefghijklmnopqrstuvwxyz') ->> 'title', 'A', 'anonymous can read a published page');

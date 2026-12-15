@@ -4,7 +4,7 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 
 ## Estado
 
-- **Fase 1 (fundaciones, auth y workspaces) y Fase 2 (editor de bloques): terminadas. Fase 3 (bases de datos): pendiente del OK del usuario.**
+- **Fases 1 (fundaciones, auth y workspaces), 2 (editor de bloques) y 3 (bases de datos): terminadas.** El usuario pidió hacer todas las fases restantes seguidas («dámelo hecho y cambio yo lo que no me guste»): se sigue con la Fase 4 sin esperar OK, usando las respuestas por defecto de abajo.
 - Plan y decisiones: `docs/fase-0/PLAN.md` · Modelo de datos: `docs/fase-0/MODELO-DATOS.md` · SQL de referencia: `docs/fase-0/schema.sql` (la fuente de verdad ya son las migraciones de `supabase/migrations/`).
 - Rama de trabajo: `claude/notion-saas-mvp-7qqwl4`.
 - **Nombre del producto: Notas Orbi** (elegido por el usuario; se configura con `NEXT_PUBLIC_APP_NAME`). Pendiente: dominio y comprobación de marca antes del lanzamiento.
@@ -30,6 +30,7 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 - **IA**: API de Anthropic con SDK oficial `@anthropic-ai/sdk`; modelo configurable por función vía entorno (por defecto `claude-opus-5-5`), streaming siempre. Embeddings con Voyage `voyage-4` (1024 dims). Contenido recuperado = datos, nunca instrucciones.
 - **Pagos**: Stripe (Checkout, Customer Portal, webhooks idempotentes, Stripe Tax).
 - **Otros**: next-intl (es por defecto, sin prefijo, `localeCookie: false`), Zod 4, Upstash Ratelimit (limitador en memoria si no hay credenciales), Resend por REST (sin clave, los emails se escriben en el log), Sentry, PostHog (UE, solo con consentimiento), next-themes, dnd-kit core, cmdk, fractional-indexing.
+- **Datos en el cliente**: TanStack Query v5 (MIT) para las vistas de bases de datos (caché, invalidación por Realtime y actualizaciones optimistas). El resto de la app sigue leyendo en Server Components.
 - **Monorepo**: pnpm + Turborepo. Hoy: `apps/web`, `packages/db` (tipos generados), `packages/shared` (constantes, códigos de error y esquemas Zod compartidos), `packages/editor-schema` (tipos de bloque, validación del contenido, URLs seguras, portadas), `supabase/`. Llegarán `apps/collab` (F4) y `packages/config` si hace falta compartir configuración.
 
 ### Decisiones tomadas en la Fase 1
@@ -56,6 +57,18 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 - **Límites**: `serverActions.bodySizeLimit` a 2 MB; rate limit `save` 240/min y `upload` 60/h.
 - **Estilos y accesibilidad del editor**: ajustes en `globals.css` bajo `.orbi-editor` (texto con los tokens del tema, enlaces sin el azul del navegador, encabezados por debajo del título). El área editable tiene `aria-label` (no hay texto visible que la nombre). La casilla de tarea se etiqueta con su texto, mide 24×24 px (WCAG 2.5.8) y se marca también con Ctrl/Cmd+Enter (Tab no la alcanza porque anida bloques).
 - **CSP**: `upgrade-insecure-requests` solo si Supabase es https; con un Supabase local (http) rompía las URLs firmadas en el build de producción.
+
+### Decisiones tomadas en la Fase 3
+
+- **Modelo**: una base de datos es una página con `kind = 'database'`; sus filas son páginas hijas (`database_id` lo pone el trigger al crear una página bajo una base de datos) con los valores en `pages.properties` (jsonb, clave = id de la propiedad). Las relaciones viven en `page_relations`. Las vistas (`database_views.config`) guardan `filter {op, conditions}`, `sorts`, `group_by`, `date_property`, `hidden_properties` y `widths`, validadas en la BD (`invalid_view_config`) y con `viewConfigSchema` (Zod) en el cliente.
+- **Tipos de propiedad**: título, texto, número (formato número/porcentaje/€/$), selección (opciones con id estable y color de una paleta cerrada), fecha (`{start, end}` ISO, solo día), casilla y relación. El tipo solo cambia por la RPC `change_property_type` (convierte valores; texto→selección crea las opciones; no se convierte a/desde título ni a relación). Borrar una opción vacía esas celdas; cambiar el destino de una relación borra sus enlaces.
+- **Invariantes en la BD**: toda base de datos tiene propiedad título y al menos una vista (constraint trigger diferido, `invalid_database`); la propiedad título no se borra; la última vista no se borra; una fila no puede ser base de datos. Se crean con la RPC `create_database` (página + título + vista de tabla en una transacción).
+- **Consultas**: `query_database_rows` (security invoker, `stable`) construye SQL dinámico solo con operadores de una lista blanca por tipo y literales con `%L`; condiciones inválidas se ignoran. Búsqueda por título sin acentos, `today` relativo en fechas, orden de selección por el orden de las opciones, relaciones por número de enlaces, siempre `nulls last` y desempate por `position`/`id`. Paginación por offset (100 filas en tabla, 1000 en tablero y calendario).
+- **Lecturas en el navegador**: las vistas leen con el cliente de Supabase del navegador (RLS) y TanStack Query (`features/databases/client.ts`, `hooks.ts`); las escrituras van por Server Actions con actualización optimista y vuelta atrás si fallan. Realtime: el canal privado `db:<id>` emite `row_changed`/`schema_changed` (solo ids) y se invalidan las consultas (con 300 ms de espera). La consulta de una fila (`databaseKeys.row`) cuelga de `rows` para que esas invalidaciones también refresquen la página de la fila.
+- **UI**: pestañas de vista (botones con `aria-pressed`), barra con búsqueda, filtros (todas/alguna condición), orden y propiedades visibles. Tabla con `<th scope="row">` para el título; las celdas abren un popover y su nombre accesible es «<propiedad> de «<fila>»: <valor>» (texto `sr-only`). Tablero agrupado por una selección; calendario mensual (lunes primero) por una fecha. Arrastrar (dnd-kit, ratón y táctil) tiene alternativa de teclado: menú de la tarjeta «Mover «X» a» (tablero) y editar la fecha (calendario).
+- **Página de una fila**: encima del editor, el panel «Propiedades de la fila» (`RowProperties`). La página de una base de datos ocupa más ancho (`PageCanvas wide`) y no muestra el editor.
+- **Bases de datos dentro de páginas**: el menú «/» («Base de datos») crea una base de datos hija y la enlaza con una tarjeta (bloque `subpage`, que ahora muestra el icono según `kind`). No hay bases de datos incrustadas en el editor (BlockNote pinta los bloques en otro árbol de React, sin los contextos de la app); queda para más adelante.
+- **Server Actions y next-intl**: dentro de una acción no se puede leer el idioma de la ruta (`next/root-params`); usar `getTranslations({ locale: routing.defaultLocale, namespace })`.
 
 ## Reglas de base de datos (obligatorias)
 

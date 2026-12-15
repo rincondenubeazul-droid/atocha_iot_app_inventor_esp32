@@ -15,7 +15,7 @@ export type TreeActions = {
   renamingId: string | null;
   startRename: (id: string | null) => void;
   rename: (page: TreePage, title: string) => void;
-  create: (location: PageLocation) => void;
+  create: (location: PageLocation, kind?: "page" | "database") => void;
   archive: (page: TreePage) => void;
   openMoveDialog: (page: TreePage) => void;
 };

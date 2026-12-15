@@ -7,6 +7,7 @@ import {
   MoreHorizontalIcon,
   PencilIcon,
   PlusIcon,
+  Table2Icon,
   Trash2Icon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -133,6 +134,17 @@ export function TreeRow({ node, depth }: { node: TreeNode; depth: number }) {
                 <FolderInputIcon aria-hidden className="size-4" />
                 {t("sidebar.moveTo")}
               </DropdownMenuItem>
+              {node.kind === "database" ? null : (
+                <DropdownMenuItem
+                  onSelect={() => {
+                    tree.setExpanded(node.id, true);
+                    tree.create({ kind: "child", parentId: node.id }, "database");
+                  }}
+                >
+                  <Table2Icon aria-hidden className="size-4" />
+                  {t("sidebar.newDatabaseInside")}
+                </DropdownMenuItem>
+              )}
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive" onSelect={() => tree.archive(node)}>
                 <Trash2Icon aria-hidden className="size-4" />

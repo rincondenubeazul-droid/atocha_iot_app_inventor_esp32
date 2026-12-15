@@ -19,6 +19,7 @@ import { EmojiPicker } from "@/features/editor/components/emoji-picker";
 import { PageCover, randomCoverPreset } from "@/features/editor/components/page-cover";
 import { uploadImage } from "@/features/files/upload";
 import type { ActionResult } from "@/lib/action-state";
+import { cn } from "@/lib/utils";
 
 type Props = {
   pageId: string;
@@ -27,12 +28,14 @@ type Props = {
   readOnly: boolean;
   /** The page title (an editable textarea). */
   title: ReactNode;
-  /** The page body (the block editor). */
+  /** The page body (the block editor or a database). */
   children: ReactNode;
+  /** Wider layout for full-page databases. */
+  wide?: boolean;
 };
 
 /** Page layout: cover band, icon, title and body, with the icon and cover controls. */
-export function PageCanvas({ pageId, icon, cover, readOnly, title, children }: Props) {
+export function PageCanvas({ pageId, icon, cover, readOnly, title, children, wide }: Props) {
   const t = useTranslations("editor");
   const message = useMessage();
   const [pending, startTransition] = useTransition();
@@ -84,7 +87,12 @@ export function PageCanvas({ pageId, icon, cover, readOnly, title, children }: P
         onChange={changeCover}
         onUpload={uploadCover}
       />
-      <article className="mx-auto grid w-full max-w-3xl gap-6 px-6 py-12">
+      <article
+        className={cn(
+          "mx-auto grid w-full min-w-0 gap-6 px-6 py-12",
+          wide ? "max-w-6xl" : "max-w-3xl",
+        )}
+      >
         <div className="group/heading grid gap-2">
           {optimistic.icon ? (
             readOnly ? (

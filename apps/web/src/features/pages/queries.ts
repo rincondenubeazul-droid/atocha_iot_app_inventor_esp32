@@ -37,6 +37,8 @@ export type PageDetail = {
   icon: string | null;
   coverUrl: string | null;
   kind: "page" | "database";
+  /** Set when the page is a row of a database. */
+  databaseId: string | null;
   privateOwnerId: string | null;
   archivedAt: string | null;
   updatedAt: string;
@@ -49,7 +51,7 @@ export const getPage = cache(async (pageId: string): Promise<PageDetail | null> 
   const { data: page, error } = await supabase
     .from("pages")
     .select(
-      "id, workspace_id, parent_id, title, icon, cover_url, kind, private_owner_id, archived_at, updated_at, path",
+      "id, workspace_id, parent_id, title, icon, cover_url, kind, database_id, private_owner_id, archived_at, updated_at, path",
     )
     .eq("id", pageId)
     .maybeSingle();
@@ -76,6 +78,7 @@ export const getPage = cache(async (pageId: string): Promise<PageDetail | null> 
     icon: page.icon,
     coverUrl: page.cover_url,
     kind: page.kind,
+    databaseId: page.database_id,
     privateOwnerId: page.private_owner_id,
     archivedAt: page.archived_at,
     updatedAt: page.updated_at,

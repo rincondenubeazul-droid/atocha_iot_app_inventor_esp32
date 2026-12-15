@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { Fragment, Suspense } from "react";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { ContentSkeleton } from "@/components/feedback/content-skeleton";
+import { DatabaseView } from "@/features/databases/components/database-view";
+import { RowProperties } from "@/features/databases/components/row-properties";
 import { EditorSessionProvider } from "@/features/editor/components/editor-session";
 import { PageCanvas } from "@/features/editor/components/page-canvas";
 import { PageEditor } from "@/features/editor/components/page-editor";
@@ -63,17 +65,23 @@ async function PageContent({ params }: Pick<Props, "params">) {
   const { workspace, page } = data;
   const [t, content] = await Promise.all([getTranslations(), getPageContent(page.id)]);
   if (!content) notFound();
-  const subpages = await getSubpages(page.id, content.blocks ?? []);
+  // A database's children are its rows, shown by the database view.
+  const subpages = page.kind === "database" ? [] : await getSubpages(page.id, content.blocks ?? []);
   const untitled = t("common.untitled");
   const archived = page.archivedAt !== null;
+  const isDatabase = page.kind === "database";
 
   return (
     <EditorSessionProvider>
       <PageHeader
         actions={
           <>
-            <SaveStatus />
-            <PageMenu title={page.title} icon={page.icon} />
+            {isDatabase ? null : (
+              <>
+                <SaveStatus />
+                <PageMenu title={page.title} icon={page.icon} />
+              </>
+            )}
           </>
         }
       >
@@ -115,18 +123,34 @@ async function PageContent({ params }: Pick<Props, "params">) {
         icon={page.icon}
         cover={page.coverUrl}
         readOnly={archived}
+        wide={isDatabase}
         title={<PageTitle pageId={page.id} title={page.title} readOnly={archived} />}
       >
-        <PageEditor
-          key={page.id}
-          pageId={page.id}
-          workspaceId={workspace.id}
-          workspaceSlug={workspace.slug}
-          initialBlocks={content.blocks}
-          initialVersion={content.version}
-          subpages={subpages}
-          editable={!archived}
-        />
+        {isDatabase ? (
+          <DatabaseView
+            key={page.id}
+            databaseId={page.id}
+            workspaceId={workspace.id}
+            workspaceSlug={workspace.slug}
+            editable={!archived}
+          />
+        ) : (
+          <div className="min-w-0">
+            {page.databaseId ? (
+              <RowProperties databaseId={page.databaseId} rowId={page.id} editable={!archived} />
+            ) : null}
+            <PageEditor
+              key={page.id}
+              pageId={page.id}
+              workspaceId={workspace.id}
+              workspaceSlug={workspace.slug}
+              initialBlocks={content.blocks}
+              initialVersion={content.version}
+              subpages={subpages}
+              editable={!archived}
+            />
+          </div>
+        )}
       </PageCanvas>
     </EditorSessionProvider>
   );

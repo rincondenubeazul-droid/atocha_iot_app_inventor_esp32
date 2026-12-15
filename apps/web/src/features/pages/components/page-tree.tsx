@@ -13,7 +13,7 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 import { generateKeyBetween } from "fractional-indexing";
-import { PlusIcon } from "lucide-react";
+import { PlusIcon, Table2Icon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   startTransition,
@@ -26,6 +26,7 @@ import {
 } from "react";
 import { toast } from "sonner";
 import { useMessage } from "@/components/forms/use-message";
+import { createDatabaseAction } from "@/features/databases/actions";
 import { MovePageDialog } from "@/features/pages/components/move-page-dialog";
 import { PageIcon } from "@/features/pages/components/page-icon";
 import {
@@ -176,9 +177,12 @@ export function PageTree({
           const result = await renamePageAction({ pageId: page.id, title });
           if (!result.ok) toast.error(message(result.error));
         }),
-      create: (location: PageLocation) =>
+      create: (location: PageLocation, kind = "page") =>
         startTransition(async () => {
-          const result = await createPageAction({ workspaceId, location });
+          const result =
+            kind === "database"
+              ? await createDatabaseAction({ workspaceId, location })
+              : await createPageAction({ workspaceId, location });
           if (!result.ok) {
             toast.error(message(result.error));
             return;
@@ -313,7 +317,7 @@ export function PageTree({
               }
               nodes={tree[section]}
               highlighted={sectionTarget === section}
-              onCreate={() => actions.create({ kind: "root", section })}
+              onCreate={(kind) => actions.create({ kind: "root", section }, kind)}
             />
           ))}
         </div>
@@ -341,6 +345,9 @@ export function PageTree({
   );
 }
 
+const sectionButton =
+  "inline-flex size-6 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-foreground/10 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50";
+
 function TreeSection({
   section,
   label,
@@ -352,7 +359,7 @@ function TreeSection({
   label: string;
   nodes: ReturnType<typeof buildTree>[Section];
   highlighted: boolean;
-  onCreate: () => void;
+  onCreate: (kind: "page" | "database") => void;
 }) {
   const t = useTranslations("sidebar");
   const { setNodeRef } = useDroppable({ id: sectionDropId(section) });
@@ -369,14 +376,24 @@ function TreeSection({
         <h2 id={headingId} className="text-xs font-medium text-muted-foreground">
           {label}
         </h2>
-        <button
-          type="button"
-          onClick={onCreate}
-          aria-label={t("addPageIn", { section: label })}
-          className="inline-flex size-6 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-foreground/10 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
-        >
-          <PlusIcon aria-hidden className="size-4" />
-        </button>
+        <div className="flex items-center gap-0.5">
+          <button
+            type="button"
+            onClick={() => onCreate("database")}
+            aria-label={t("addDatabaseIn", { section: label })}
+            className={sectionButton}
+          >
+            <Table2Icon aria-hidden className="size-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onCreate("page")}
+            aria-label={t("addPageIn", { section: label })}
+            className={sectionButton}
+          >
+            <PlusIcon aria-hidden className="size-4" />
+          </button>
+        </div>
       </div>
       {nodes.length > 0 ? (
         <ul aria-labelledby={headingId}>

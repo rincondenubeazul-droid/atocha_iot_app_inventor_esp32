@@ -4,9 +4,9 @@ const baseURL = process.env.E2E_BASE_URL ?? "http://localhost:3000";
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
 
 /**
- * E2E of the critical flow against a production build (`pnpm build` first) and
- * the local Supabase stack (`pnpm db:start`). Traces are off by default; run
- * `pnpm test:e2e --trace on` to debug a failure.
+ * E2E of the critical flow against a production build (`pnpm build` first), the
+ * collaboration server and the local Supabase stack (`pnpm db:start`). Traces are
+ * off by default; run `pnpm test:e2e --trace on` to debug a failure.
  */
 export default defineConfig({
   testDir: "./e2e",
@@ -26,10 +26,20 @@ export default defineConfig({
     launchOptions: executablePath ? { executablePath } : undefined,
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
-  webServer: {
-    command: "pnpm start",
-    url: baseURL,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      command: "pnpm start",
+      url: baseURL,
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+    {
+      // Real-time collaboration server (`pnpm --filter collab build` first; its
+      // settings come from apps/collab/.env).
+      command: "pnpm --filter collab start",
+      url: "http://localhost:1234/health",
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+    },
+  ],
 });

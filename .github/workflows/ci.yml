@@ -86,8 +86,15 @@ jobs:
             echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
             echo "SUPABASE_SECRET_KEY=$SECRET_KEY"
             echo "NEXT_PUBLIC_SITE_URL=http://localhost:3000"
+            echo "NEXT_PUBLIC_COLLAB_URL=ws://localhost:1234"
           } > apps/web/.env.local
+          {
+            echo "SUPABASE_URL=$API_URL"
+            echo "SUPABASE_SECRET_KEY=$SECRET_KEY"
+            echo "COLLAB_ALLOWED_ORIGINS=http://localhost:3000"
+          } > apps/collab/.env
       - run: pnpm --filter web build
+      - run: pnpm --filter collab build
       - run: pnpm --filter web exec playwright install --with-deps chromium
       # The script already passes --trace off (CLAUDE.md).
       - run: pnpm test:e2e

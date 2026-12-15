@@ -171,6 +171,16 @@ describe("collaboration server", () => {
     expect(store.documents.get(PAGE)?.state).not.toBeNull();
   });
 
+  it("never overwrites saved blocks it cannot read", async () => {
+    const store = new MemoryStore();
+    store.documents.set(PAGE, { state: null, blocks: [{ type: "table", rows: [] }] });
+    const port = await startServer(store);
+    const client = connect(port, EDITOR);
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(client.state.synced).toBe(false);
+    expect(store.saves).toHaveLength(0);
+  });
+
   it("rejects invalid tokens and users without access", async () => {
     const store = new MemoryStore();
     const port = await startServer(store);

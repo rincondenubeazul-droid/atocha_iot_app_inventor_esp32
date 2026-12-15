@@ -2,12 +2,7 @@ import { Throttle } from "@hocuspocus/extension-throttle";
 import { Server, type Extension } from "@hocuspocus/server";
 import { MAX_YDOC_BYTES, pageIdFromDocumentName } from "@repo/editor-schema";
 import * as Y from "yjs";
-import {
-  contentFromYDoc,
-  emptyDocumentState,
-  encodeState,
-  initialStateFromBlocks,
-} from "./document";
+import { contentFromYDoc, emptyDocumentState, encodeState, migrateBlocks } from "./document";
 import { errorMessage, log } from "./log";
 import { canEdit, type PageAccess, type PageStore } from "./store";
 
@@ -132,7 +127,12 @@ export function createCollabServer(options: CollabServerOptions) {
       // empty paragraph) and save it at once. Rebuilding it on a later load would
       // create different Yjs items and duplicate the content of clients that
       // still hold the earlier ones.
-      Y.applyUpdate(document, initialStateFromBlocks(stored.blocks) ?? emptyDocumentState());
+      const migration = migrateBlocks(stored.blocks);
+      if (migration.kind === "unreadable") {
+        log("error", "unreadable_content", { pageId });
+        throw rejection("unreadable-content");
+      }
+      Y.applyUpdate(document, migration.kind === "state" ? migration.state : emptyDocumentState());
       const content = contentFromYDoc(document);
       if (content.ok) {
         await store.save(pageId, {

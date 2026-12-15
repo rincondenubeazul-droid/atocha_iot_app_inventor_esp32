@@ -66,21 +66,32 @@ function getEditor() {
   return editor;
 }
 
-/**
- * Initial Yjs state of a page that has never been edited collaboratively,
- * built from the blocks saved before Phase 4. Null when there is nothing to
- * migrate or the stored blocks do not match the schema (the page then starts
- * empty rather than with a half-converted document).
- */
-export function initialStateFromBlocks(blocks: unknown): Uint8Array | null {
+export type MigrationResult =
+  | { kind: "empty" }
+  | { kind: "state"; state: Uint8Array }
+  /** The stored blocks do not match the schema: never overwrite them. */
+  | { kind: "unreadable" };
+
+/** Initial Yjs state of a page that has never been edited collaboratively. */
+export function migrateBlocks(blocks: unknown): MigrationResult {
+  if (blocks === null || blocks === undefined || (Array.isArray(blocks) && blocks.length === 0)) {
+    return { kind: "empty" };
+  }
   const parsed = parseStoredBlocks(blocks);
-  if (!parsed || parsed.length === 0) return null;
+  if (!parsed) return { kind: "unreadable" };
+  if (parsed.length === 0) return { kind: "empty" };
   const doc = blocksToYDoc(getEditor(), parsed as never, COLLAB_FRAGMENT);
   try {
-    return Y.encodeStateAsUpdate(doc);
+    return { kind: "state", state: Y.encodeStateAsUpdate(doc) };
   } finally {
     doc.destroy();
   }
+}
+
+/** Yjs state built from saved blocks, or null when there is nothing (valid) to migrate. */
+export function initialStateFromBlocks(blocks: unknown): Uint8Array | null {
+  const result = migrateBlocks(blocks);
+  return result.kind === "state" ? result.state : null;
 }
 
 /**

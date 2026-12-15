@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Providers } from "@/components/providers/providers";
+import { CONSENT_DECIDED_SCRIPT } from "@/features/consent/consent";
 import { routing } from "@/i18n/routing";
 import { APP_NAME, env } from "@/lib/env";
 import "../globals.css";
@@ -41,6 +42,9 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
       className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_DECIDED_SCRIPT }} />
+      </head>
       <body className="min-h-dvh">
         <NextIntlClientProvider>
           <Providers>{children}</Providers>

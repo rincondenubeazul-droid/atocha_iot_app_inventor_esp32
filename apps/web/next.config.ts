@@ -1,6 +1,10 @@
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { readPublicEnv } from "./src/lib/env.schema";
+
+// Fails dev, build and start early with a readable message if a public variable is wrong.
+readPublicEnv(process.env);
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -73,6 +77,8 @@ const nextConfig: NextConfig = {
   experimental: {
     // Page documents are saved through a Server Action (up to 1.5 MiB of JSON).
     serverActions: { bodySizeLimit: "2mb" },
+    // Tailwind output is small: inlining it removes the render-blocking stylesheet request.
+    inlineCss: true,
   },
   turbopack: {
     rules: {

@@ -104,6 +104,10 @@
       transition-duration: 0.01ms !important;
     }
   }
+  /* The cookie banner is server-rendered; hide it before hydration once a choice is stored. */
+  html[data-consent] [data-cookie-banner] {
+    display: none;
+  }
 }
 
 /* Block editor (BlockNote). Its UI uses the same tokens as the rest of the app. */

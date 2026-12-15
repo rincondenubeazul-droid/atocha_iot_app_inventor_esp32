@@ -1,12 +1,12 @@
 "use client";
 
-import * as Sentry from "@sentry/nextjs";
+import { captureClientException } from "@/lib/observability/sentry-client";
 import { useEffect } from "react";
 
 // Last-resort boundary (the root layout itself failed): no i18n available here.
 export default function GlobalError({ error }: { error: Error & { digest?: string } }) {
   useEffect(() => {
-    Sentry.captureException(error);
+    captureClientException(error);
   }, [error]);
   return (
     <html lang="es">

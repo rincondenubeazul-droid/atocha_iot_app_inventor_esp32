@@ -1,6 +1,6 @@
 "use client";
 
-import * as Sentry from "@sentry/nextjs";
+import { captureClientException } from "@/lib/observability/sentry-client";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,7 @@ export default function ErrorPage({
 }) {
   const t = useTranslations("errors");
   useEffect(() => {
-    Sentry.captureException(error);
+    captureClientException(error);
   }, [error]);
   return (
     <main

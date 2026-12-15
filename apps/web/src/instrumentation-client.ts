@@ -1,7 +1,18 @@
-import * as Sentry from "@sentry/nextjs";
-import { sentryOptions } from "@/lib/observability/sentry-options";
+import { loadSentry } from "@/lib/observability/sentry-client";
 
-// Errors only plus sampled navigation traces; no Session Replay (privacy).
-Sentry.init({ ...sentryOptions, tunnel: true });
+type SentryModule = typeof import("@sentry/nextjs");
 
-export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
+let sentry: SentryModule | null = null;
+
+if (typeof window !== "undefined") {
+  // Deferred so it does not compete with the first paint and hydration.
+  const start = () => void loadSentry().then((loaded) => (sentry = loaded));
+  if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 4000 });
+  else setTimeout(start, 2000);
+}
+
+export function onRouterTransitionStart(
+  ...args: Parameters<SentryModule["captureRouterTransitionStart"]>
+) {
+  sentry?.captureRouterTransitionStart(...args);
+}

@@ -1,21 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
 import { Link } from "@/i18n/navigation";
 import { routes } from "@/lib/routes";
 import { useConsent } from "../consent-provider";
+
+// The settings dialog (Radix Dialog and Checkbox) loads only when opened: the banner is on
+// every page, including the landing, and should not add that code to the first load.
+const ConsentSettingsDialog = dynamic(() =>
+  import("./consent-settings-dialog").then((m) => m.ConsentSettingsDialog),
+);
 
 /**
  * GDPR/ePrivacy banner: nothing non-essential runs before a choice, and
@@ -23,15 +20,20 @@ import { useConsent } from "../consent-provider";
  */
 export function CookieBanner() {
   const t = useTranslations("cookies");
-  const c = useTranslations("common");
   const { consent, decide, settingsOpen, setSettingsOpen } = useConsent();
-  const showBanner = consent === null && !settingsOpen;
+  // Rendered on the server too (consent unknown), so it is in the first paint instead of
+  // appearing after hydration; CONSENT_DECIDED_SCRIPT hides it before paint if already decided.
+  const showBanner = consent == null && !settingsOpen;
+  // Stays mounted after the first open so Radix can animate the close and return focus.
+  const [dialogLoaded, setDialogLoaded] = useState(false);
+  if (settingsOpen && !dialogLoaded) setDialogLoaded(true);
 
   return (
     <>
       {showBanner ? (
         <section
           aria-labelledby="cookie-banner-title"
+          data-cookie-banner=""
           className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 p-4 shadow-lg backdrop-blur sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-md sm:rounded-lg sm:border"
         >
           <h2 id="cookie-banner-title" className="mb-1 font-semibold">
@@ -59,65 +61,14 @@ export function CookieBanner() {
           </div>
         </section>
       ) : null}
-      <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
-        <DialogContent closeLabel={c("close")}>
-          {/* DialogContent unmounts when closed, so the form starts from the saved choice each time. */}
-          <ConsentSettingsForm initialAnalytics={consent?.analytics ?? false} onSave={decide} />
-        </DialogContent>
-      </Dialog>
-    </>
-  );
-}
-
-function ConsentSettingsForm({
-  initialAnalytics,
-  onSave,
-}: {
-  initialAnalytics: boolean;
-  onSave: (analytics: boolean) => void;
-}) {
-  const t = useTranslations("cookies");
-  const [analytics, setAnalytics] = useState(initialAnalytics);
-  const analyticsId = useId();
-  return (
-    <>
-      <DialogHeader>
-        <DialogTitle>{t("settingsTitle")}</DialogTitle>
-        <DialogDescription>{t("necessaryBody")}</DialogDescription>
-      </DialogHeader>
-      <div className="grid gap-4">
-        <div className="flex items-start gap-3">
-          <Checkbox
-            id={`${analyticsId}-necessary`}
-            checked
-            disabled
-            aria-describedby={`${analyticsId}-necessary-desc`}
-          />
-          <div className="grid gap-1">
-            <Label htmlFor={`${analyticsId}-necessary`}>{t("necessary")}</Label>
-            <p id={`${analyticsId}-necessary-desc`} className="text-sm text-muted-foreground">
-              {t("necessaryBody")}
-            </p>
-          </div>
-        </div>
-        <div className="flex items-start gap-3">
-          <Checkbox
-            id={analyticsId}
-            checked={analytics}
-            onCheckedChange={(v) => setAnalytics(v === true)}
-            aria-describedby={`${analyticsId}-desc`}
-          />
-          <div className="grid gap-1">
-            <Label htmlFor={analyticsId}>{t("analytics")}</Label>
-            <p id={`${analyticsId}-desc`} className="text-sm text-muted-foreground">
-              {t("analyticsBody")}
-            </p>
-          </div>
-        </div>
-      </div>
-      <DialogFooter>
-        <Button onClick={() => onSave(analytics)}>{t("save")}</Button>
-      </DialogFooter>
+      {dialogLoaded ? (
+        <ConsentSettingsDialog
+          open={settingsOpen}
+          onOpenChange={setSettingsOpen}
+          initialAnalytics={consent?.analytics ?? false}
+          onSave={decide}
+        />
+      ) : null}
     </>
   );
 }

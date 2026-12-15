@@ -86,7 +86,10 @@ test("editor: todos los bloques, reordenar, imagen, persistencia y Markdown", as
     await type(page, "``` ");
     await type(page, "const x = 1;");
 
-    await editor.getByRole("checkbox", { name: "tarea hecha" }).check();
+    // Keyboard alternative to the checkbox, which Tab does not reach.
+    await editor.getByText("tarea hecha").click();
+    await page.keyboard.press("ControlOrMeta+Enter");
+    await expect(editor.getByRole("checkbox", { name: "tarea hecha" })).toBeChecked();
     await expectSaved(page);
   });
 

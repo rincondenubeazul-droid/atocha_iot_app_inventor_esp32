@@ -29,6 +29,7 @@ import { useEditorSession } from "@/features/editor/components/editor-session";
 import {
   createEditorSchema,
   type EditorPartialBlock,
+  toggleTaskShortcut,
 } from "@/features/editor/components/editor-schema";
 import { upsertSubpages } from "@/features/editor/subpage-store";
 import { uploadImage } from "@/features/files/upload";
@@ -64,6 +65,7 @@ export default function BlockEditor({
 
   const editor = useCreateBlockNote({
     schema,
+    extensions: [toggleTaskShortcut],
     domAttributes: { editor: { "aria-label": t("contentLabel") } },
     dictionary: locales[locale as keyof typeof locales] ?? locales.es,
     initialContent: initialBlocks.length > 0 ? toEditorBlocks(initialBlocks) : undefined,

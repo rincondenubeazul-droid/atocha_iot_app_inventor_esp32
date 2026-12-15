@@ -198,6 +198,33 @@
     "subpage": {
       "unavailable": "Página no disponible",
       "archived": "En la papelera"
+    },
+    "icon": {
+      "add": "Añadir icono",
+      "change": "Cambiar icono",
+      "remove": "Quitar icono",
+      "title": "Icono de la página",
+      "description": "Busca un emoji o elige uno por categoría. Usa las flechas para moverte por la cuadrícula.",
+      "close": "Cerrar",
+      "search": "Buscar emoji",
+      "categories": "Categorías",
+      "emojis": "Emojis",
+      "noResults": "No hay emojis que coincidan."
+    },
+    "cover": {
+      "add": "Añadir portada",
+      "change": "Cambiar portada",
+      "remove": "Quitar portada",
+      "presets": "Degradados",
+      "upload": "Subir imagen…",
+      "preset": {
+        "aurora": "Aurora",
+        "dusk": "Atardecer",
+        "ocean": "Océano",
+        "meadow": "Pradera",
+        "sand": "Arena",
+        "graphite": "Grafito"
+      }
     }
   },
   "search": {

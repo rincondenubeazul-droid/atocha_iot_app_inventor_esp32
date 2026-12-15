@@ -7,6 +7,7 @@ import { Fragment, Suspense } from "react";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { ContentSkeleton } from "@/components/feedback/content-skeleton";
 import { EditorSessionProvider } from "@/features/editor/components/editor-session";
+import { PageCanvas } from "@/features/editor/components/page-canvas";
 import { PageEditor } from "@/features/editor/components/page-editor";
 import { SaveStatus } from "@/features/editor/components/save-status";
 import { getPageContent, getSubpages } from "@/features/editor/queries";
@@ -101,8 +102,13 @@ async function PageContent({ params }: Pick<Props, "params">) {
         ) : null}
       </PageHeader>
       {archived ? <RestoreBanner pageId={page.id} /> : null}
-      <article className="mx-auto grid w-full max-w-3xl gap-6 px-6 py-12">
-        <PageTitle pageId={page.id} title={page.title} readOnly={archived} />
+      <PageCanvas
+        pageId={page.id}
+        icon={page.icon}
+        cover={page.coverUrl}
+        readOnly={archived}
+        title={<PageTitle pageId={page.id} title={page.title} readOnly={archived} />}
+      >
         <PageEditor
           key={page.id}
           pageId={page.id}
@@ -113,7 +119,7 @@ async function PageContent({ params }: Pick<Props, "params">) {
           subpages={subpages}
           editable={!archived}
         />
-      </article>
+      </PageCanvas>
     </EditorSessionProvider>
   );
 }

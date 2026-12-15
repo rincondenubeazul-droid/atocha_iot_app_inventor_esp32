@@ -148,6 +148,45 @@
 .orbi-editor [data-prev-level="3"] {
   --prev-level: 1.25em;
 }
+/*
+ * Task checkbox. BlockNote draws a 12×24 px native input inside the editable area, which fails the
+ * 24×24 px minimum target size (WCAG 2.5.8). The input becomes a 24×24 px target and the visible
+ * 16 px box is painted inside it (the transparent border is the extra hit area).
+ */
+.orbi-editor [data-content-type="checkListItem"] > div > input[type="checkbox"] {
+  appearance: none;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin-inline: 0 6px;
+  border: 4px solid transparent;
+  border-radius: 8px;
+  background: transparent padding-box;
+  box-shadow: inset 0 0 0 1.5px var(--muted-foreground);
+  cursor: pointer;
+}
+.orbi-editor [data-content-type="checkListItem"] > div > input[type="checkbox"]:checked {
+  background: var(--primary)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fcfcfc' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center / 12px no-repeat padding-box;
+  box-shadow: none;
+}
+.orbi-editor[data-color-scheme="dark"]
+  [data-content-type="checkListItem"]
+  > div
+  > input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23061414' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+.orbi-editor [data-content-type="checkListItem"] > div > input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  /* Painted backgrounds disappear in forced colours: fall back to the native control. */
+  .orbi-editor [data-content-type="checkListItem"] > div > input[type="checkbox"] {
+    appearance: auto;
+  }
+}
 @media (width < 48rem) {
   /* No hover side menu on small screens: align the text with the title. */
   .orbi-editor .bn-editor {

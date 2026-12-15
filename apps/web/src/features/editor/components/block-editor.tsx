@@ -26,7 +26,10 @@ import { Button } from "@/components/ui/button";
 import { getLatestContentAction, saveContentAction } from "@/features/editor/actions";
 import { Autosaver } from "@/features/editor/autosave";
 import { useEditorSession } from "@/features/editor/components/editor-session";
-import { type EditorPartialBlock, editorSchema } from "@/features/editor/components/editor-schema";
+import {
+  createEditorSchema,
+  type EditorPartialBlock,
+} from "@/features/editor/components/editor-schema";
 import { upsertSubpages } from "@/features/editor/subpage-store";
 import { uploadImage } from "@/features/files/upload";
 import { createPageAction } from "@/features/pages/actions";
@@ -57,9 +60,11 @@ export default function BlockEditor({
   const message = useMessage();
   const { resolvedTheme } = useTheme();
   const { saveState, setSaveState, setHandle } = useEditorSession();
+  const [schema] = useState(() => createEditorSchema({ task: t("task") }));
 
   const editor = useCreateBlockNote({
-    schema: editorSchema,
+    schema,
+    domAttributes: { editor: { "aria-label": t("contentLabel") } },
     dictionary: locales[locale as keyof typeof locales] ?? locales.es,
     initialContent: initialBlocks.length > 0 ? toEditorBlocks(initialBlocks) : undefined,
     // Same rule as the server: http(s), mailto, app paths and anchors only.

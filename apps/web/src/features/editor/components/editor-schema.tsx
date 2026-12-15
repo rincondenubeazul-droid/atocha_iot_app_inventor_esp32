@@ -23,25 +23,56 @@ const {
   divider,
 } = defaultBlockSpecs;
 
+type RenderArgs = Parameters<NonNullable<typeof checkListItem.implementation.render>>;
+
+/**
+ * BlockNote's task checkbox has no accessible name: name it after the task's
+ * text, falling back to a generic label while the task is empty.
+ */
+function accessibleCheckListItem(fallbackLabel: string): typeof checkListItem {
+  const render = checkListItem.implementation.render;
+  if (!render) return checkListItem;
+  return {
+    ...checkListItem,
+    implementation: {
+      ...checkListItem.implementation,
+      render(this: ThisParameterType<typeof render>, ...args: RenderArgs) {
+        const rendered = render.apply(this, args);
+        const [block] = args;
+        const checkbox = rendered.dom.querySelector?.('input[type="checkbox"]');
+        if (checkbox && rendered.contentDOM) {
+          const id = `bn-task-${block.id}`;
+          rendered.contentDOM.id = id;
+          checkbox.setAttribute("aria-labelledby", id);
+          checkbox.setAttribute("aria-label", fallbackLabel);
+        }
+        return rendered;
+      },
+    },
+  };
+}
+
 /**
  * The blocks the editor offers: the same list as `EDITOR_BLOCK_TYPES`, which the
  * server enforces. Tables, video, audio and generic files are left out of the MVP.
  */
-export const editorSchema = BlockNoteSchema.create({
-  blockSpecs: {
-    paragraph,
-    heading,
-    bulletListItem,
-    numberedListItem,
-    checkListItem,
-    toggleListItem,
-    quote,
-    codeBlock,
-    image,
-    divider,
-    subpage: SubpageBlock(),
-  },
-});
+export function createEditorSchema(labels: { task: string }) {
+  return BlockNoteSchema.create({
+    blockSpecs: {
+      paragraph,
+      heading,
+      bulletListItem,
+      numberedListItem,
+      checkListItem: accessibleCheckListItem(labels.task),
+      toggleListItem,
+      quote,
+      codeBlock,
+      image,
+      divider,
+      subpage: SubpageBlock(),
+    },
+  });
+}
 
-export type EditorSchema = typeof editorSchema;
+export type EditorSchema = ReturnType<typeof createEditorSchema>;
 export type EditorPartialBlock = EditorSchema["PartialBlock"];

@@ -495,6 +495,8 @@
             "items": [
               "Datos de cuenta: nombre, correo electrónico y contraseña (guardada cifrada por nuestro proveedor de autenticación; nunca la vemos). Si entras con Google, recibimos tu nombre, correo y foto de perfil.",
               "Contenido que creas: espacios de trabajo, páginas y su contenido, y las invitaciones que envías (incluido el correo de la persona invitada).",
+              "Inteligencia artificial: lo que pides a la IA, el texto de las páginas que se le envía para responder, las conversaciones del chat y fragmentos indexados de tus páginas para poder buscar en ellas.",
+              "Facturación: los datos de pago, dirección fiscal y NIF o IVA los recoge y guarda Stripe; nosotros solo guardamos el identificador de cliente, el plan, el número de miembros facturados y el estado de la suscripción.",
               "Datos técnicos y de seguridad: registros del servidor, dirección IP para limitar abusos y fecha de aceptación de estos documentos.",
               "Analítica de producto, solo si la aceptas: uso agregado de funciones, sin el contenido de tus páginas.",
               "Errores de la aplicación: información técnica del fallo, sin cookies, cabeceras de sesión, cuerpos de peticiones ni enlaces con tokens."
@@ -507,7 +509,8 @@
               "Seguridad, prevención de abusos y diagnóstico de errores: interés legítimo en mantener el servicio seguro y funcionando (art. 6.1.f RGPD).",
               "Analítica de producto: tu consentimiento (art. 6.1.a RGPD), que puedes retirar en cualquier momento desde «Configurar cookies».",
               "Correos transaccionales (confirmación de cuenta, recuperación de contraseña, invitaciones): ejecución del contrato.",
-              "Facturación, cuando existan planes de pago: obligación legal (art. 6.1.c RGPD)."
+              "Funciones de inteligencia artificial (resumir, reescribir, continuar y el chat sobre tus páginas): ejecución del contrato. Solo se envía a los proveedores el texto necesario para cada petición.",
+              "Cobro de las suscripciones y facturación: ejecución del contrato y cumplimiento de obligaciones fiscales (art. 6.1.b y 6.1.c RGPD)."
             ]
           },
           {
@@ -518,17 +521,20 @@
             "items": [
               "Supabase: base de datos, autenticación y almacenamiento (región UE).",
               "Vercel: alojamiento de la aplicación (funciones en Fráncfort).",
+              "Fly.io: servidor de colaboración en tiempo real (Fráncfort).",
               "Resend: envío de correos transaccionales.",
               "Sentry: monitorización de errores.",
               "PostHog: analítica de producto (servidores en la UE), solo con tu consentimiento.",
               "Upstash: limitación de peticiones para prevenir abusos.",
-              "Las funciones de inteligencia artificial (Anthropic) y los pagos (Stripe) se añadirán más adelante; actualizaremos esta política antes de activarlos."
+              "Anthropic: modelos de inteligencia artificial que procesan el texto de cada petición de IA. [Revisar las condiciones comerciales y de conservación de datos del contrato].",
+              "Voyage AI: cálculo de representaciones numéricas (embeddings) del texto de tus páginas para la búsqueda del chat.",
+              "Stripe: pagos, facturas e impuestos de las suscripciones."
             ]
           },
           {
             "heading": "5. Transferencias internacionales",
             "paragraphs": [
-              "Si algún proveedor trata datos fuera del Espacio Económico Europeo, la transferencia se ampara en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo aprobadas por la Comisión Europea. [Revisar con el contrato de cada proveedor]."
+              "Algunos proveedores (por ejemplo, Anthropic, Voyage AI y Stripe) pueden tratar datos fuera del Espacio Económico Europeo. En esos casos la transferencia se ampara en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo aprobadas por la Comisión Europea. [Revisar con el contrato de cada proveedor]."
             ]
           },
           {
@@ -536,6 +542,9 @@
             "items": [
               "Los datos de tu cuenta y tu contenido, mientras la cuenta exista.",
               "Las páginas de la papelera se eliminan definitivamente a los 30 días.",
+              "Las imágenes que ya no aparecen en ninguna página se borran automáticamente a los 7 días, y las subidas que no llegaron a completarse, al día siguiente.",
+              "Las conversaciones con la IA se conservan hasta que las borres o elimines tu cuenta.",
+              "Los datos de facturación se conservan el tiempo que exige la normativa fiscal y mercantil ([N] años).",
               "Al eliminar tu cuenta borramos tus datos, salvo los que debamos conservar por obligación legal. Las copias de seguridad se sobrescriben en un máximo de [N] días.",
               "Los registros técnicos y de errores se conservan un máximo de [N] días."
             ]
@@ -543,7 +552,7 @@
           {
             "heading": "7. Tus derechos",
             "paragraphs": [
-              "Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento, escribiendo a [EMAIL_PRIVACIDAD]. La aplicación incluirá herramientas para exportar tus datos y eliminar tu cuenta antes del lanzamiento.",
+              "Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento, escribiendo a [EMAIL_PRIVACIDAD]. Además, desde «Tu cuenta» puedes descargar todos tus datos en un archivo ZIP (páginas en Markdown, bases de datos en CSV, imágenes, comentarios y conversaciones con la IA) y eliminar tu cuenta.",
               "Si consideras que no hemos atendido correctamente tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es)."
             ]
           },
@@ -604,29 +613,38 @@
           {
             "heading": "6. Planes",
             "paragraphs": [
-              "El plan gratuito tiene límites de páginas, miembros y uso de funciones avanzadas. Los planes de pago, sus precios y condiciones se publicarán antes de su lanzamiento y se regirán por condiciones adicionales."
+              "El plan gratuito tiene límites de páginas, miembros, invitados, créditos de IA y tamaño de archivo, publicados en la página de precios.",
+              "El plan Pro se paga por adelantado, por cada miembro del espacio de trabajo y por mes o por año, y se renueva automáticamente. Si cambia el número de miembros, el importe se ajusta de forma proporcional. Puedes cancelarlo en cualquier momento desde «Facturación»; seguirá activo hasta el final del periodo pagado. Los precios vigentes son los de la página de precios, con los impuestos que correspondan según tu país.",
+              "Si vuelves al plan gratuito no se borra nada, pero no podrás crear más de lo que permiten sus límites.",
+              "[Revisar: derecho de desistimiento de consumidores en servicios digitales y política de reembolsos]."
             ]
           },
           {
-            "heading": "7. Disponibilidad y cambios del servicio",
+            "heading": "7. Inteligencia artificial",
+            "paragraphs": [
+              "Las funciones de IA generan texto automáticamente y pueden equivocarse. Revisa sus respuestas antes de usarlas. El texto generado es tuyo en la misma medida que el resto de tu contenido."
+            ]
+          },
+          {
+            "heading": "8. Disponibilidad y cambios del servicio",
             "paragraphs": [
               "Trabajamos para que el servicio esté disponible y tus datos protegidos, pero no podemos garantizar un funcionamiento ininterrumpido. Podemos modificar funciones; si un cambio te afecta de forma relevante, te avisaremos con antelación."
             ]
           },
           {
-            "heading": "8. Suspensión",
+            "heading": "9. Suspensión",
             "paragraphs": [
               "Podemos suspender cuentas que incumplan estos términos de forma grave o reiterada, avisándote cuando sea posible."
             ]
           },
           {
-            "heading": "9. Responsabilidad",
+            "heading": "10. Responsabilidad",
             "paragraphs": [
               "Respondemos de los daños causados por dolo o negligencia grave. En lo demás, y en la medida permitida por la ley, nuestra responsabilidad se limita al importe que hayas pagado en los últimos 12 meses. Nada de lo anterior limita los derechos que te reconoce la normativa de consumidores."
             ]
           },
           {
-            "heading": "10. Ley aplicable",
+            "heading": "11. Ley aplicable",
             "paragraphs": [
               "Estos términos se rigen por la ley española. Si eres consumidor, puedes acudir a los tribunales de tu domicilio."
             ]

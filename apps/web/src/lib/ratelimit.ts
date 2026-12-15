@@ -13,6 +13,8 @@ const POLICIES = {
   invite: { limit: 30, window: "1 h" },
   mutation: { limit: 120, window: "1 m" },
   search: { limit: 60, window: "1 m" },
+  upload: { limit: 60, window: "1 h" },
+  save: { limit: 240, window: "1 m" },
 } as const satisfies Record<string, { limit: number; window: Window }>;
 
 export type RateLimitPolicy = keyof typeof POLICIES;

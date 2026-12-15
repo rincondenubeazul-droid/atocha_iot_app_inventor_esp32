@@ -5,7 +5,7 @@ const optional = <T extends z.ZodType>(schema: T) =>
   z.preprocess((v) => (v === "" ? undefined : v), schema.optional());
 
 const serverEnvSchema = z.object({
-  /** Only for server tasks that must bypass RLS (never in Phase 1 user flows). */
+  /** Server-only tasks after an explicit permission check (signing Storage URLs). */
   SUPABASE_SECRET_KEY: optional(z.string().min(20)),
   RESEND_API_KEY: optional(z.string().startsWith("re_")),
   EMAIL_FROM: z.preprocess(

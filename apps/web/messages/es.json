@@ -691,7 +691,9 @@
     "position": "Posición no válida.",
     "path": "Ruta no válida.",
     "icon": "Elige un emoji.",
-    "cover": "Portada no válida."
+    "cover": "Portada no válida.",
+    "commentRequired": "Escribe un comentario.",
+    "commentTooLong": "El comentario es demasiado largo (máximo 10 000 caracteres y 50 líneas)."
   },
   "database": {
     "defaultTitleProperty": "Nombre",
@@ -926,5 +928,33 @@
       "description": "Al abrirla obtendrás el acceso que te han dado. Quien la compartió podrá ver tu nombre y tu correo.",
       "open": "Abrir la página"
     }
+  },
+  "comments": {
+    "button": "Comentarios",
+    "title": "Comentarios de la página",
+    "close": "Cerrar comentarios",
+    "newLabel": "Escribe un comentario",
+    "submit": "Comentar",
+    "replyLabel": "Escribe una respuesta",
+    "reply": "Responder",
+    "editLabel": "Edita tu comentario",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "edited": "(editado)",
+    "resolve": "Resolver",
+    "reopen": "Reabrir",
+    "resolvedBy": "Resuelto por {name}",
+    "someone": "Alguien",
+    "threadLabel": "Conversación iniciada por {author}",
+    "addReaction": "Añadir reacción",
+    "reactWith": "Reaccionar con {emoji}",
+    "reactionCount": "personas reaccionaron con {emoji}",
+    "showResolved": "{count, plural, one {Mostrar # resuelto} other {Mostrar # resueltos}}",
+    "loading": "Cargando comentarios…",
+    "loadError": "No se pudieron cargar los comentarios.",
+    "empty": "Todavía no hay comentarios en esta página.",
+    "readOnly": "Puedes leer los comentarios, pero no añadir nuevos."
   }
 }

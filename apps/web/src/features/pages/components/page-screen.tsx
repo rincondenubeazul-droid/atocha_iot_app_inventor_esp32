@@ -12,6 +12,7 @@ import { PageEditor } from "@/features/editor/components/page-editor";
 import { PageMenu } from "@/features/editor/components/page-menu";
 import { SaveStatus } from "@/features/editor/components/save-status";
 import { getPageContent, getSubpages } from "@/features/editor/queries";
+import { CommentsPanel } from "@/features/comments/components/comments-panel";
 import { PageIcon } from "@/features/pages/components/page-icon";
 import { PageTitle } from "@/features/pages/components/page-title";
 import { RestoreBanner } from "@/features/pages/components/restore-banner";
@@ -52,6 +53,10 @@ export async function PageScreen({ page, access, user, pageHrefPrefix }: Props) 
         actions={
           <>
             {isDatabase ? null : <SaveStatus />}
+            <CommentsPanel
+              pageId={page.id}
+              canComment={!archived && hasAccess(access, "comment")}
+            />
             {access === "full_access" && !archived ? <ShareDialog pageId={page.id} /> : null}
             {isDatabase ? null : <PageMenu title={page.title} icon={page.icon} />}
           </>

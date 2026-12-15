@@ -24,3 +24,12 @@ export const TRASH_RETENTION_DAYS = 30;
  */
 export const PRO_PRICE_EUR = { month: 10, year: 96 } as const;
 export type BillingInterval = keyof typeof PRO_PRICE_EUR;
+
+/**
+ * Plan limits for marketing pages and help texts. The database (`plan_limits`)
+ * enforces them; keep these numbers in step with its seed.
+ */
+export const PLAN_FEATURES = {
+  free: { pages: 300, members: 3, guests: 10, aiCredits: 300, fileMb: 5 },
+  pro: { pages: null, members: null, guests: 100, aiCredits: 6000, fileMb: 100 },
+} as const;

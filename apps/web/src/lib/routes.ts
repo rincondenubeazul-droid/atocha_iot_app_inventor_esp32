@@ -11,6 +11,7 @@ export const routes = {
   account: "/cuenta",
   accountExport: "/api/account/export",
   accountDeleted: "/cuenta-eliminada",
+  pricing: "/precios",
   workspaces: "/w",
   workspace: (slug: string) => `/w/${slug}`,
   page: (slug: string, pageId: string) => `/w/${slug}/p/${pageId}`,

@@ -16,13 +16,16 @@ export default function MarketingLayout({ children }: LayoutProps<"/[locale]">) 
       >
         {c("skipToContent")}
       </a>
-      <header className="border-b">
+      <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
-          <Link href={routes.home} className="rounded-md">
+          <Link href={routes.home} className="shrink-0 rounded-md whitespace-nowrap">
             <Logo />
           </Link>
-          <nav className="flex items-center gap-2">
+          <nav aria-label={t("navLabel")} className="flex items-center gap-1 sm:gap-2">
             <Button asChild variant="ghost" size="sm">
+              <Link href={routes.pricing}>{t("navPricing")}</Link>
+            </Button>
+            <Button asChild variant="ghost" size="sm" className="max-sm:hidden">
               <Link href={routes.signIn}>{t("ctaSignIn")}</Link>
             </Button>
             <Button asChild size="sm">

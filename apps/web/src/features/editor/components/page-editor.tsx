@@ -18,11 +18,6 @@ type Props = BlockEditorProps & {
   /** False when the stored document does not match the editor schema. */
   readable: boolean;
   subpages: SubpageInfo[];
-  /**
-   * Path prefix of page links from this editor: the workspace route for members
-   * (`/w/<slug>/p/`), the shared-page route for guests.
-   */
-  pageHrefPrefix: string;
 };
 
 export function PageEditor({ subpages, readable, pageHrefPrefix, ...props }: Props) {
@@ -42,5 +37,5 @@ export function PageEditor({ subpages, readable, pageHrefPrefix, ...props }: Pro
       </p>
     );
   }
-  return <BlockEditor {...props} />;
+  return <BlockEditor {...props} pageHrefPrefix={pageHrefPrefix} />;
 }

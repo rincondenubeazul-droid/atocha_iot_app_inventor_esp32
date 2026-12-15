@@ -35,7 +35,6 @@ import type { RowMutations } from "@/features/databases/hooks";
 import type { DatabaseProperty, DatabaseRow, DatabaseView } from "@/features/databases/types";
 import { PageIcon } from "@/features/pages/components/page-icon";
 import { Link } from "@/i18n/navigation";
-import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 const NONE = "__none";
@@ -44,7 +43,7 @@ type Column = { key: string; name: string; color: SelectColor | null; rows: Data
 
 type Props = {
   databaseId: string;
-  workspaceSlug: string;
+  pageHrefPrefix: string;
   view: DatabaseView;
   properties: DatabaseProperty[];
   rows: DatabaseRow[];
@@ -55,7 +54,7 @@ type Props = {
 
 export function BoardView({
   databaseId,
-  workspaceSlug,
+  pageHrefPrefix,
   view,
   properties,
   rows,
@@ -158,7 +157,7 @@ export function BoardView({
               columns={columns}
               group={group}
               cardProperties={cardProperties}
-              workspaceSlug={workspaceSlug}
+              pageHrefPrefix={pageHrefPrefix}
               mutations={mutations}
               editable={editable}
               onMove={moveTo}
@@ -182,7 +181,7 @@ function BoardColumn({
   columns,
   group,
   cardProperties,
-  workspaceSlug,
+  pageHrefPrefix,
   mutations,
   editable,
   onMove,
@@ -191,7 +190,7 @@ function BoardColumn({
   columns: Column[];
   group: DatabaseProperty;
   cardProperties: DatabaseProperty[];
-  workspaceSlug: string;
+  pageHrefPrefix: string;
   mutations: RowMutations;
   editable: boolean;
   onMove: (row: DatabaseRow, columnKey: string) => void;
@@ -224,7 +223,7 @@ function BoardColumn({
             columns={columns}
             currentKey={column.key}
             cardProperties={cardProperties}
-            workspaceSlug={workspaceSlug}
+            pageHrefPrefix={pageHrefPrefix}
             mutations={mutations}
             editable={editable}
             onMove={onMove}
@@ -254,7 +253,7 @@ function BoardCard({
   columns,
   currentKey,
   cardProperties,
-  workspaceSlug,
+  pageHrefPrefix,
   mutations,
   editable,
   onMove,
@@ -263,7 +262,7 @@ function BoardCard({
   columns: Column[];
   currentKey: string;
   cardProperties: DatabaseProperty[];
-  workspaceSlug: string;
+  pageHrefPrefix: string;
   mutations: RowMutations;
   editable: boolean;
   onMove: (row: DatabaseRow, columnKey: string) => void;
@@ -288,7 +287,7 @@ function BoardCard({
     >
       <div className="flex items-start gap-1">
         <Link
-          href={routes.page(workspaceSlug, row.id)}
+          href={`${pageHrefPrefix}${row.id}`}
           className="flex min-w-0 flex-1 items-center gap-1.5 rounded-sm font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           <PageIcon icon={row.icon} />

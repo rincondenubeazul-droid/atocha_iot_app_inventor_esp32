@@ -21,12 +21,11 @@ import type { DatabaseSchema } from "@/features/databases/types";
 import { PageIcon } from "@/features/pages/components/page-icon";
 import { Link } from "@/i18n/navigation";
 import { useLocalStorage } from "@/lib/use-local-storage";
-import { routes } from "@/lib/routes";
 
 type Props = {
   databaseId: string;
   workspaceId: string;
-  workspaceSlug: string;
+  pageHrefPrefix: string;
   editable: boolean;
   /** Server-rendered schema (full-page databases). */
   initialSchema?: DatabaseSchema;
@@ -37,7 +36,7 @@ type Props = {
 export function DatabaseView({
   databaseId,
   workspaceId,
-  workspaceSlug,
+  pageHrefPrefix,
   editable,
   initialSchema,
   inline = false,
@@ -85,7 +84,7 @@ export function DatabaseView({
   const openPropertyDialog = (type: CreatablePropertyType) => setNewProperty(type);
   const shared = {
     databaseId,
-    workspaceSlug,
+    pageHrefPrefix,
     view,
     properties,
     mutations,
@@ -104,7 +103,7 @@ export function DatabaseView({
           <PageIcon icon={schema.data.icon} kind="database" />
           <h2 className="truncate text-lg font-semibold">{title}</h2>
           <Button asChild variant="ghost" size="sm" className="text-muted-foreground">
-            <Link href={routes.page(workspaceSlug, databaseId)}>
+            <Link href={`${pageHrefPrefix}${databaseId}`}>
               <ArrowUpRightIcon aria-hidden />
               {t("database.openFullPage")}
             </Link>

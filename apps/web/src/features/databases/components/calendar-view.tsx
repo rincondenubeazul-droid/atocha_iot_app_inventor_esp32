@@ -35,14 +35,13 @@ import {
 } from "@/features/databases/types";
 import { PageIcon } from "@/features/pages/components/page-icon";
 import { Link } from "@/i18n/navigation";
-import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 const MAX_PER_DAY = 3;
 
 type Props = {
   databaseId: string;
-  workspaceSlug: string;
+  pageHrefPrefix: string;
   view: DatabaseView;
   properties: DatabaseProperty[];
   baseQuery: Omit<RowQuery, "limit" | "range">;
@@ -53,7 +52,7 @@ type Props = {
 
 export function CalendarView({
   databaseId,
-  workspaceSlug,
+  pageHrefPrefix,
   view,
   properties,
   baseQuery,
@@ -208,7 +207,7 @@ export function CalendarView({
                       isToday={day === today}
                       rows={byDay.get(day) ?? []}
                       dateProperty={dateProperty}
-                      workspaceSlug={workspaceSlug}
+                      pageHrefPrefix={pageHrefPrefix}
                       mutations={mutations}
                       editable={editable}
                     />
@@ -229,7 +228,7 @@ function DayCell({
   isToday,
   rows,
   dateProperty,
-  workspaceSlug,
+  pageHrefPrefix,
   mutations,
   editable,
 }: {
@@ -238,7 +237,7 @@ function DayCell({
   isToday: boolean;
   rows: DatabaseRow[];
   dateProperty: DatabaseProperty;
-  workspaceSlug: string;
+  pageHrefPrefix: string;
   mutations: RowMutations;
   editable: boolean;
 }) {
@@ -291,7 +290,7 @@ function DayCell({
             key={row.id}
             dragId={`${row.id}@${day}`}
             row={row}
-            workspaceSlug={workspaceSlug}
+            pageHrefPrefix={pageHrefPrefix}
             editable={editable}
           />
         ))}
@@ -310,7 +309,7 @@ function DayCell({
                   key={row.id}
                   dragId={`${row.id}@more@${day}`}
                   row={row}
-                  workspaceSlug={workspaceSlug}
+                  pageHrefPrefix={pageHrefPrefix}
                   editable={false}
                 />
               ))}
@@ -325,13 +324,13 @@ function DayCell({
 function CalendarChip({
   dragId,
   row,
-  workspaceSlug,
+  pageHrefPrefix,
   editable,
 }: {
   /** Unique per occurrence: a multi-day row appears on several days. */
   dragId: string;
   row: DatabaseRow;
-  workspaceSlug: string;
+  pageHrefPrefix: string;
   editable: boolean;
 }) {
   const t = useTranslations("common");
@@ -339,7 +338,7 @@ function CalendarChip({
   return (
     <li ref={setNodeRef} {...listeners} className={cn(isDragging && "opacity-40")}>
       <Link
-        href={routes.page(workspaceSlug, row.id)}
+        href={`${pageHrefPrefix}${row.id}`}
         className="flex min-w-0 items-center gap-1 rounded-sm bg-primary/10 px-1.5 py-0.5 text-xs hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       >
         <PageIcon icon={row.icon} className="size-3.5 text-xs" />

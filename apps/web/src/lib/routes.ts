@@ -15,12 +15,17 @@ export const routes = {
   settings: (slug: string) => `/w/${slug}/ajustes`,
   trash: (slug: string) => `/w/${slug}/papelera`,
   invitation: (token: string) => `/invitacion/${token}`,
+  /** A page opened by someone who is not a member of its workspace (a guest). */
+  sharedPage: (pageId: string) => `/p/${pageId}`,
+  sharedWithMe: "/compartido",
   legal: (doc: "privacidad" | "terminos" | "cookies" | "aviso-legal") => `/legal/${doc}`,
 } as const;
 
 /** Paths that need a session (checked optimistically in the proxy, enforced on the server). */
 export const PROTECTED_PREFIXES = [
   "/w",
+  "/p",
+  "/compartido",
   "/onboarding",
   "/cuenta",
   "/invitacion",

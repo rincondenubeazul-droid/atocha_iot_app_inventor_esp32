@@ -16,7 +16,6 @@ import { useUpdateView } from "@/features/databases/components/view-toolbar";
 import type { RowMutations } from "@/features/databases/hooks";
 import type { DatabaseProperty, DatabaseRow, DatabaseView } from "@/features/databases/types";
 import { Link } from "@/i18n/navigation";
-import { routes } from "@/lib/routes";
 
 const DEFAULT_WIDTHS: Record<DatabaseProperty["type"], number> = {
   title: 280,
@@ -39,7 +38,7 @@ export function visibleProperties(properties: DatabaseProperty[], view: Database
 type Props = {
   databaseId: string;
   databaseTitle: string;
-  workspaceSlug: string;
+  pageHrefPrefix: string;
   view: DatabaseView;
   properties: DatabaseProperty[];
   rows: DatabaseRow[];
@@ -51,7 +50,7 @@ type Props = {
 export function TableView({
   databaseId,
   databaseTitle,
-  workspaceSlug,
+  pageHrefPrefix,
   view,
   properties,
   rows,
@@ -153,7 +152,7 @@ export function TableView({
                             className="flex-1"
                           />
                           <Link
-                            href={routes.page(workspaceSlug, row.id)}
+                            href={`${pageHrefPrefix}${row.id}`}
                             className="mr-1 inline-flex h-7 shrink-0 items-center gap-1 rounded-sm px-1.5 text-xs text-muted-foreground opacity-0 group-hover/row:opacity-100 hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none pointer-coarse:opacity-100"
                           >
                             <ArrowUpRightIcon aria-hidden className="size-3.5" />

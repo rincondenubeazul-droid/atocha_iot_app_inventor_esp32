@@ -130,7 +130,8 @@
       "admin": "Administrador",
       "member": "Miembro"
     },
-    "metaTitle": "Inicio"
+    "metaTitle": "Inicio",
+    "sharedWithMe": "Compartido conmigo"
   },
   "sidebar": {
     "label": "Barra lateral",
@@ -847,5 +848,21 @@
     "panelLabel": "Propiedades de la fila",
     "inlineMissing": "Esta base de datos ya no existe o no tienes acceso.",
     "openFullPage": "Abrir como página"
+  },
+  "shared": {
+    "title": "Compartido conmigo",
+    "description": "Páginas que otras personas han compartido contigo. Cada una conserva los permisos que te dieron.",
+    "empty": "Todavía nadie ha compartido una página contigo.",
+    "emptyShort": "Nada por ahora.",
+    "pages": "Páginas compartidas",
+    "inWorkspace": "En {workspace}",
+    "myWorkspaces": "Mis espacios de trabajo",
+    "createWorkspace": "Crear un espacio de trabajo",
+    "access": {
+      "view": "Puede ver",
+      "comment": "Puede comentar",
+      "edit": "Puede editar",
+      "full_access": "Acceso total"
+    }
   }
 }

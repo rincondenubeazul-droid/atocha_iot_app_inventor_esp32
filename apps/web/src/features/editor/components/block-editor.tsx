@@ -40,12 +40,15 @@ import {
 import { upsertSubpages } from "@/features/editor/subpage-store";
 import { uploadImage } from "@/features/files/upload";
 import { createPageAction } from "@/features/pages/actions";
-import { routes } from "@/lib/routes";
 
 export type BlockEditorProps = {
   pageId: string;
   workspaceId: string;
-  workspaceSlug: string;
+  /**
+   * Path prefix of page links from this editor: the workspace route for members
+   * (`/w/<slug>/p/`), the shared-page route for guests (`/p/`).
+   */
+  pageHrefPrefix: string;
   /** The user may edit (the server may still open the document read-only). */
   editable: boolean;
 };
@@ -86,7 +89,7 @@ export default function BlockEditor(props: BlockEditorProps) {
 function CollaborativeEditor({
   pageId,
   workspaceId,
-  workspaceSlug,
+  pageHrefPrefix,
   editable,
   session,
 }: BlockEditorProps & { session: CollabSession }) {
@@ -151,7 +154,7 @@ function CollaborativeEditor({
       }
       const id = result.data.id;
       upsertSubpages([
-        { id, title: "", icon: null, kind, archived: false, href: routes.page(workspaceSlug, id) },
+        { id, title: "", icon: null, kind, archived: false, href: `${pageHrefPrefix}${id}` },
       ]);
       const block: EditorPartialBlock = { type: "subpage", props: { pageId: id } };
       const anchor = editor.getBlock(anchorId);
@@ -162,7 +165,7 @@ function CollaborativeEditor({
         if (reference) editor.insertBlocks([block], reference, "after");
       }
     },
-    [editor, message, pageId, workspaceId, workspaceSlug],
+    [editor, message, pageId, workspaceId, pageHrefPrefix],
   );
 
   const pageItems = useMemo<DefaultReactSuggestionItem[]>(

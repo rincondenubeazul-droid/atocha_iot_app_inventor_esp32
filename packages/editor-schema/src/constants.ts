@@ -49,3 +49,21 @@ export const subpageBlockConfig = {
 /** Preset page covers (`preset:<name>` in `pages.cover_url`). */
 export const COVER_PRESETS = ["aurora", "dusk", "ocean", "meadow", "sand", "graphite"] as const;
 export type CoverPreset = (typeof COVER_PRESETS)[number];
+
+/** Name of the Yjs XmlFragment that holds a page's blocks (client and collaboration server). */
+export const COLLAB_FRAGMENT = "document-store";
+
+/** Size limit of a page's Yjs state, the same as `public.collab_store_document`. */
+export const MAX_YDOC_BYTES = 16 * 1024 * 1024;
+
+const DOCUMENT_NAME = /^page:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
+
+/** Collaboration document of a page: `page:<uuid>`. */
+export function collabDocumentName(pageId: string): string {
+  return `page:${pageId}`;
+}
+
+/** Page id of a collaboration document name, or null when the name is not valid. */
+export function pageIdFromDocumentName(name: string): string | null {
+  return DOCUMENT_NAME.exec(name)?.[1] ?? null;
+}

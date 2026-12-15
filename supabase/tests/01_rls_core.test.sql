@@ -110,14 +110,15 @@ select is((select count(*)::int from public.pages where archived_at is not null)
 -- ---------- databases ----------
 insert into public.pages (id, workspace_id, kind, title, position) values
   ('20000000-0000-0000-0000-00000000000d', (select v from tst.ids where k='ws'), 'database', 'Tareas', 'a3');
-insert into public.database_properties (id, database_id, workspace_id, name, type, position) values
-  ('30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-00000000000d', '00000000-0000-0000-0000-000000000000', 'Nombre', 'title', 'a0'),
-  ('30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-00000000000d', '00000000-0000-0000-0000-000000000000', 'Puntos', 'number', 'a1'),
-  ('30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-00000000000d', '00000000-0000-0000-0000-000000000000', 'Fecha', 'date', 'a2');
+insert into public.database_properties (id, database_id, name, type, position) values
+  ('30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-00000000000d', 'Nombre', 'title', 'a0'),
+  ('30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-00000000000d', 'Puntos', 'number', 'a1'),
+  ('30000000-0000-0000-0000-000000000003', '20000000-0000-0000-0000-00000000000d', 'Fecha', 'date', 'a2');
+insert into public.database_views (database_id, name, position) values ('20000000-0000-0000-0000-00000000000d', 'Tabla', 'a0');
 select is((select workspace_id from public.database_properties where id = '30000000-0000-0000-0000-000000000002'),
   (select v from tst.ids where k='ws'), 'property workspace_id derived from database');
-select throws_ok($$ insert into public.database_properties (database_id, workspace_id, name, type, position) values
-  ('20000000-0000-0000-0000-00000000000d', (select v from tst.ids where k='ws'), 'Otro', 'title', 'a3') $$,
+select throws_ok($$ insert into public.database_properties (database_id, name, type, position) values
+  ('20000000-0000-0000-0000-00000000000d', 'Otro', 'title', 'a3') $$,
   '23505', null, 'only one title property');
 select lives_ok($$ insert into public.pages (id, workspace_id, parent_id, title, position, properties) values
   ('20000000-0000-0000-0000-0000000000e1', (select v from tst.ids where k='ws'), '20000000-0000-0000-0000-00000000000d', 'Fila 1', 'a0',
@@ -126,9 +127,9 @@ select lives_ok($$ insert into public.pages (id, workspace_id, parent_id, title,
 select is((select database_id from public.pages where id = '20000000-0000-0000-0000-0000000000e1'),
   '20000000-0000-0000-0000-00000000000d'::uuid, 'row gets database_id');
 select throws_ok($$ update public.pages set properties = '{"30000000-0000-0000-0000-000000000002": "cinco"}'
-  where id = '20000000-0000-0000-0000-0000000000e1' $$, '23514', null, 'wrong type rejected');
+  where id = '20000000-0000-0000-0000-0000000000e1' $$, 'P0001', 'invalid_property_value', 'wrong type rejected');
 select throws_ok($$ update public.pages set properties = '{"nope": 1}'
-  where id = '20000000-0000-0000-0000-0000000000e1' $$, '23514', null, 'unknown property rejected');
+  where id = '20000000-0000-0000-0000-0000000000e1' $$, 'P0001', 'invalid_property_value', 'unknown property rejected');
 select throws_ok($$ update public.pages set properties = '{"30000000-0000-0000-0000-000000000002": 1}'
   where id = '10000000-0000-0000-0000-00000000000a' $$, '23514', null, 'non-row pages cannot have properties');
 delete from public.database_properties where id = '30000000-0000-0000-0000-000000000002';

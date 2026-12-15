@@ -1157,6 +1157,23 @@ export type Database = {
     };
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: string };
+      change_property_type: {
+        Args: { p_property_id: string; p_type: Database["public"]["Enums"]["property_type"] };
+        Returns: undefined;
+      };
+      create_database: {
+        Args: {
+          p_inline?: boolean;
+          p_parent_id: string;
+          p_position: string;
+          p_private: boolean;
+          p_title: string;
+          p_title_property: string;
+          p_view_name: string;
+          p_workspace_id: string;
+        };
+        Returns: string;
+      };
       create_file_upload: {
         Args: { p_file_name: string; p_mime_type: string; p_page_id: string; p_size_bytes: number };
         Returns: {
@@ -1204,6 +1221,20 @@ export type Database = {
           similarity: number;
         }[];
       };
+      query_database_rows: {
+        Args: {
+          p_database_id: string;
+          p_date_from?: string;
+          p_date_property?: string;
+          p_date_to?: string;
+          p_filter?: Json;
+          p_limit?: number;
+          p_offset?: number;
+          p_search?: string;
+          p_sorts?: Json;
+        };
+        Returns: Json;
+      };
       redeem_share_link: { Args: { p_token: string }; Returns: string };
       remove_member: { Args: { p_user_id: string; p_workspace_id: string }; Returns: undefined };
       restore_page: { Args: { p_page_id: string }; Returns: undefined };
@@ -1230,6 +1261,14 @@ export type Database = {
           p_user_id: string;
           p_workspace_id: string;
         };
+        Returns: undefined;
+      };
+      set_row_property: {
+        Args: { p_property_id: string; p_row_id: string; p_value: Json };
+        Returns: undefined;
+      };
+      set_row_relations: {
+        Args: { p_property_id: string; p_row_id: string; p_target_ids: string[] };
         Returns: undefined;
       };
       transfer_ownership: {

@@ -1222,6 +1222,12 @@ export type Database = {
         Args: { p_property_id: string; p_type: Database["public"]["Enums"]["property_type"] };
         Returns: undefined;
       };
+      cleanup_orphan_files: {
+        Args: { p_limit?: number };
+        Returns: {
+          object_path: string;
+        }[];
+      };
       collab_load_document: { Args: { p_page_id: string }; Returns: Json };
       collab_page_access: {
         Args: { p_page_id: string; p_user_id: string };

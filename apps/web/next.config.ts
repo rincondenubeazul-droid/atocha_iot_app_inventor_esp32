@@ -64,7 +64,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
-  transpilePackages: ["@repo/shared", "@repo/db"],
+  transpilePackages: ["@repo/shared", "@repo/db", "@repo/editor-schema"],
   turbopack: {
     rules: {
       "*.css": {

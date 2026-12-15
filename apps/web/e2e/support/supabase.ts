@@ -88,16 +88,23 @@ export async function linkFromEmail(to: string, pathPart: string): Promise<strin
   return href!;
 }
 
+/** Id of a workspace by its slug (service role, PostgREST). */
+export async function workspaceIdBySlug(workspaceSlug: string): Promise<string> {
+  const { apiUrl, secretKey } = supabaseStack();
+  const found = await fetch(
+    `${apiUrl}/rest/v1/workspaces?slug=eq.${encodeURIComponent(workspaceSlug)}&select=id`,
+    { headers: { apikey: secretKey } },
+  );
+  const [workspace] = (await found.json()) as { id: string }[];
+  expect(workspace, "workspace by slug").toBeTruthy();
+  return workspace!.id;
+}
+
 /** Uses up the month's AI credits of a workspace (service role, PostgREST). */
 export async function exhaustAiCredits(workspaceSlug: string): Promise<void> {
   const { apiUrl, secretKey } = supabaseStack();
   const headers = { apikey: secretKey, "Content-Type": "application/json" };
-  const found = await fetch(
-    `${apiUrl}/rest/v1/workspaces?slug=eq.${encodeURIComponent(workspaceSlug)}&select=id`,
-    { headers },
-  );
-  const [workspace] = (await found.json()) as { id: string }[];
-  expect(workspace, "workspace by slug").toBeTruthy();
+  const workspace = { id: await workspaceIdBySlug(workspaceSlug) };
   const now = new Date();
   const periodStart = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}-01`;
   const response = await fetch(`${apiUrl}/rest/v1/usage_counters`, {

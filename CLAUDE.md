@@ -4,14 +4,14 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 
 ## Estado
 
-- **Fases 1 (fundaciones, auth y workspaces), 2 (editor de bloques), 3 (bases de datos), 4 (colaboración, compartir y comentarios), 5 (IA) y 6 (pagos con Stripe): terminadas.** El usuario pidió hacer todas las fases restantes seguidas («dámelo hecho y cambio yo lo que no me guste»): se sigue con la Fase 7 (endurecimiento y lanzamiento) sin esperar OK, usando las respuestas por defecto de abajo.
+- **Fases 1 (fundaciones, auth y workspaces), 2 (editor de bloques), 3 (bases de datos), 4 (colaboración, compartir y comentarios), 5 (IA), 6 (pagos con Stripe) y 7 (endurecimiento y lanzamiento): terminadas.** El MVP está completo; lo que falta para abrir al público está en `docs/LANZAMIENTO.md` (dominio, claves de producción, Stripe en modo real, revisión legal, copias de seguridad, soporte). Nuevas fases o cambios: esperar el OK del usuario.
 - Plan y decisiones: `docs/fase-0/PLAN.md` · Modelo de datos: `docs/fase-0/MODELO-DATOS.md` · SQL de referencia: `docs/fase-0/schema.sql` (la fuente de verdad ya son las migraciones de `supabase/migrations/`).
 - Rama de trabajo: `claude/notion-saas-mvp-7qqwl4`.
 - **Nombre del producto: Notas Orbi** (elegido por el usuario; se configura con `NEXT_PUBLIC_APP_NAME`). Pendiente: dominio y comprobación de marca antes del lanzamiento.
 - Respuestas por defecto a las preguntas de `PLAN.md` §9 (el usuario dijo «continúa» sin contestarlas; **confirmar antes de la fase que dependa de cada una**): monorepo en este repositorio; Hocuspocus en Fly.io (F4); 10 €/miembro/mes por workspace (F6); Opus 5.5 + Voyage (F5); límites de plan propuestos; todo en la UE + Upstash, Resend, Sentry y PostHog; email con contraseña + Google.
-- Pendiente arrastrado a la Fase 7: exportación de datos y borrado de cuenta (la política de privacidad los promete «antes del lanzamiento»), textos legales definitivos (hay marcadores `[TITULAR]`, `[NIF]`, `[EMAIL_PRIVACIDAD]`…), Lighthouse CI, CSP con nonce/SRI, tarea programada que limpie subidas sin confirmar (`files.uploaded_at` nulo) y objetos de Storage huérfanos (imágenes quitadas del contenido, páginas borradas).
+- Pendiente legal: rellenar los marcadores de `messages/es.json` (`[TITULAR]`, `[NIF]`, `[DOMICILIO]`, `[EMAIL_PRIVACIDAD]`, plazos `[N]`) y la revisión de un abogado (puntos «[Revisar…]»).
 - Pendiente (sin fase asignada): borrar un bloque «Subpágina» no archiva la página (sigue en el árbol); comentarios anclados a un fragmento del texto (hoy solo hay comentarios de página); el renderizado estático de las páginas publicadas ignora colores de texto y fondo; la imagen Docker de `apps/collab` no se ha podido construir en el entorno de desarrollo (Docker Hub y el espejo `public.ecr.aws` respondieron 429 al bajar `node:22-slim`; se puede cambiar con `--build-arg NODE_IMAGE=…`) y el despliegue en Fly.io está sin probar; la IA solo se ha probado con el modelo falso (`AI_FAKE`): falta pasar `pnpm --filter web eval:ai` con una clave de Anthropic y probar Voyage con una clave real; el trabajo programado de indexado usa un destino `path` con `CRON_SECRET` (se puede pasar a un destino `function` con `@vercel/schedules`); los pagos solo se han probado con eventos de webhook firmados en local (falta una pasada en modo de prueba de Stripe con `stripe listen`: Checkout, portal, cambio de asientos y Stripe Tax).
-- Conocido y aceptado: el bloque de código no tiene resaltado de sintaxis; con el menú «/» abierto BlockNote pone `aria-expanded` en el área editable y su lista no tiene nombre, y los `DropdownMenu` modales de Radix dan `aria-hidden-focus` mientras están abiertos (axe se pasa con los menús cerrados; revisar al actualizar dependencias).
+- Conocido y aceptado: la CSP mantiene `'unsafe-inline'` en `script-src` (ver Fase 7); las imágenes del contenido admiten URLs `https:` externas (`img-src https:`), que al verse avisan a terceros. El bloque de código no tiene resaltado de sintaxis; con el menú «/» abierto BlockNote pone `aria-expanded` en el área editable y su lista no tiene nombre, y los `DropdownMenu` modales de Radix dan `aria-hidden-focus` mientras están abiertos (axe se pasa con los menús cerrados; revisar al actualizar dependencias).
 
 ## Forma de trabajar
 
@@ -41,7 +41,7 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 - **Árbol lateral**: listas anidadas con botones (no `role="tree"`); mover con arrastrar (dnd-kit) **y** alternativa de teclado «Mover a…». Orden con `fractional-indexing`.
 - **Invitaciones**: solo el propietario invita como administrador (`insufficient_role`); el enlace se muestra a admins para compartirlo a mano si el email no llega.
 - **Consentimiento**: clave `consent.v1` en `localStorage`; PostHog solo se carga tras aceptar. Sentry sin cookies ni PII: `dataCollection` restrictivo + `scrubEvent`/`scrubBreadcrumb` (tokens de invitación, `code`, `token_hash`…) y túnel propio (`tunnel: true` + `serveTunnelIntegration`).
-- **CSP estática** con `'unsafe-inline'` en `next.config.ts` (la CSP con nonce no es compatible con PPR); revisar SRI/hashes en la Fase 7.
+- **CSP estática** con `'unsafe-inline'` en `next.config.ts` (la CSP con nonce no es compatible con PPR); revisada en la Fase 7.
 - **Aceptación legal versionada**: `LEGAL_VERSIONS` en `packages/shared/src/constants.ts`; si cambia, los usuarios pasan por `/aceptar-condiciones`.
 - **Formato**: Prettier con comillas dobles, ancho 100 y comas finales (`.prettierrc.json`); los `.md` no se formatean.
 
@@ -101,6 +101,22 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 - **UI**: sección «Facturación» de los ajustes (`BillingPanel`, solo propietario y administradores vía `get_billing_status`): precios con estimación por número de miembros, estado («se renueva el…», «se cancelará el…», aviso `role="alert"` si el pago falló) y «Gestionar suscripción». Al volver de Checkout (`?pago=ok`) se refresca la página cada 3 s hasta que llega el webhook.
 - **E2E** (`e2e/billing.spec.ts`): firma eventos con `generateTestHeaderString` y el `STRIPE_WEBHOOK_SECRET` de `.env.local` (CI escribe claves ficticias); comprueba firma inválida, Gratis → Pro, evento repetido, pago fallido y vuelta a Gratis. No llama a la API de Stripe.
 
+### Decisiones tomadas en la Fase 7
+
+- **Exportación** (`GET /api/account/export`, límite `export` 5/h): ZIP en streaming (fflate, `export.ts`) leído con la sesión del usuario (RLS), con `LEEME.txt`, `Cuenta/` (perfil, conversaciones de IA y comentarios en JSON) y una carpeta por workspace (`Espacio de trabajo/`, `Privado/`): cada página es `Nombre.md` (`blocksToMarkdown` de `packages/editor-schema`, sin instancia del editor) más una carpeta con sus hijas; cada base de datos, un `Nombre.csv` (BOM y fórmulas neutralizadas). Las imágenes se copian a `Archivos/` hasta 500 MB; después quedan como enlace absoluto.
+- **Borrado de cuenta**: RPC `delete_my_account(confirmación = email)`. Se bloquea si eres propietario de un workspace con más miembros (`account_owns_shared_workspaces`) o con suscripción activa. Borra tus workspaces y tus páginas privadas en los de otros, y devuelve las rutas de Storage que la acción borra con la clave secreta. Después lleva a `/cuenta-eliminada`.
+- **Limpieza de archivos**: la RPC `cleanup_orphan_files` (solo `service_role`) borra las filas de subidas sin confirmar (más de 1 día) y de archivos confirmados que ninguna página del workspace usa (más de 7 días; las páginas de la papelera conservan los suyos). Devuelve sus rutas y las de objetos del bucket sin fila (más de 1 día). La llama `GET /api/cron/cleanup-files` (Schedule diario en `vercel.json`, `CRON_SECRET`; la comprobación está en `lib/cron.ts`). Un borrado fallido en Storage deja un huérfano que se recoge en la siguiente pasada.
+- **Landing y precios**: `(marketing)/page.tsx` y `/precios` son Server Components con datos de `PLAN_FEATURES`/`PRO_PRICE_EUR` (`packages/shared`; deben coincidir con el seed de `plan_limits`). La vista previa del producto es HTML/CSS (sin capturas). SEO: `sitemap.ts`, `robots.ts`, `marketingMetadata()` (canónica, Open Graph y Twitter) y JSON-LD (`SoftwareApplication`, `FAQPage`). La imagen social es la ruta `/api/og` (`ImageResponse`): `opengraph-image` como archivo no funciona bajo `[locale]` con el proxy de next-intl, y las páginas que definen `openGraph` pierden la imagen heredada.
+- **Rendimiento** (Lighthouse ≥ 0,9 en móvil):
+  - `experimental.inlineCss`.
+  - Sentry del navegador se carga en diferido (`lib/observability/sentry-client.ts`, `requestIdleCallback`); los `error.tsx` usan `captureClientException`. Los errores anteriores a la carga no se reportan.
+  - Las variables públicas se validan con Zod en `next.config.ts` (`lib/env.schema.ts`); `lib/env.ts` solo aplica los valores por defecto, para que Zod no llegue al navegador. No importar `zod` en módulos que carguen todas las páginas.
+  - El aviso de cookies se pinta en el servidor, y un script en `<head>` (`CONSENT_DECIDED_SCRIPT`) pone `html[data-consent]` y lo oculta antes de pintar. Antes aparecía tras hidratar y era el LCP. El diálogo de configuración se carga al abrirlo.
+- **Lighthouse CI** (`apps/web/lighthouserc.json`, paso del job `e2e`): `/` y `/precios`, 3 pasadas, `throttlingMethod: devtools`. Con la simulación (por defecto), en localhost los scripts llegan antes de la primera pintura y Lantern atribuye su CPU al LCP (≈ 3,5 s simulado frente a 1 s real). Umbrales: rendimiento ≥ 0,9 (mediana), accesibilidad y SEO 1, buenas prácticas ≥ 0,95. Local: `CHROME_PATH=/opt/pw-browsers/chromium npx -y @lhci/cli@0.15.1 autorun` en `apps/web` tras `pnpm build`.
+- **CSP**: revisada. Con `experimental.sri` y sin `'unsafe-inline'` se bloquean los scripts en línea del payload RSC, que cambian por página, y los *shells* prerenderizados no admiten nonce. Por eso se mantiene `'unsafe-inline'`, con `experimental.sri` (`integrity` sha256 en cada chunk).
+- **Legales**: la privacidad ya incluye IA (Anthropic, Voyage), Stripe, Fly.io, exportación, borrado y plazos de limpieza; los términos, el plan Pro y la IA. Siguen siendo borrador (`legal.draftNotice`). `LEGAL_VERSIONS` no se ha subido porque aún no hay usuarios; tras el lanzamiento, cualquier cambio la sube.
+- **Checklist de lanzamiento**: `docs/LANZAMIENTO.md`.
+
 ## Reglas de base de datos (obligatorias)
 
 - **RLS activado en todas las tablas** de `public`, en la misma migración que crea la tabla, con su test pgTAP en `supabase/tests/`.
@@ -140,6 +156,7 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 | `pnpm lint` · `pnpm typecheck` | ESLint y TypeScript |
 | `pnpm test` | Tests unitarios (Vitest) |
 | `pnpm test:e2e` | E2E (Playwright + axe) contra `pnpm start` |
+| `npx -y @lhci/cli@0.15.1 autorun` (en `apps/web`) | Lighthouse CI contra el build (`pnpm build` antes) |
 | `pnpm --filter web eval:ai` | Evaluación de la IA con el modelo real (necesita `ANTHROPIC_API_KEY`; cuesta dinero) |
 
 Arranque local: `cp apps/web/.env.example apps/web/.env.local` y `cp apps/collab/.env.example apps/collab/.env` → `pnpm db:start` → copiar `SECRET_KEY` de `pnpm exec supabase status -o env` a `SUPABASE_SECRET_KEY` en los dos archivos (sin ella no se suben ni se ven imágenes y el editor no conecta) → `pnpm dev`. Los emails de confirmación e invitación se ven en Mailpit (`http://127.0.0.1:54324`).

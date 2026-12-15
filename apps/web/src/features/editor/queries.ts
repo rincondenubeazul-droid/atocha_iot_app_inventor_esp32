@@ -26,6 +26,7 @@ export type SubpageInfo = {
   id: string;
   title: string;
   icon: string | null;
+  kind: "page" | "database";
   archived: boolean;
 };
 
@@ -50,7 +51,7 @@ function referencedPageIds(blocks: StoredBlock[]): string[] {
 export async function getSubpages(pageId: string, blocks: StoredBlock[]): Promise<SubpageInfo[]> {
   const supabase = await createClient();
   const referenced = referencedPageIds(blocks).slice(0, 500);
-  let query = supabase.from("pages").select("id, title, icon, archived_at");
+  let query = supabase.from("pages").select("id, title, icon, kind, archived_at");
   query =
     referenced.length > 0
       ? query.or(`parent_id.eq.${pageId},id.in.(${referenced.join(",")})`)
@@ -61,6 +62,7 @@ export async function getSubpages(pageId: string, blocks: StoredBlock[]): Promis
     id: p.id,
     title: p.title,
     icon: p.icon,
+    kind: p.kind,
     archived: p.archived_at !== null,
   }));
 }

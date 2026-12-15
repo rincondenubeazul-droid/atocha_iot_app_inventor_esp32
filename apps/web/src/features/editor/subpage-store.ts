@@ -4,6 +4,7 @@ export type SubpageEntry = {
   id: string;
   title: string;
   icon: string | null;
+  kind: "page" | "database";
   archived: boolean;
   href: string;
 };
@@ -28,6 +29,7 @@ export function upsertSubpages(list: SubpageEntry[]) {
       !current ||
       current.title !== entry.title ||
       current.icon !== entry.icon ||
+      current.kind !== entry.kind ||
       current.archived !== entry.archived ||
       current.href !== entry.href
     ) {

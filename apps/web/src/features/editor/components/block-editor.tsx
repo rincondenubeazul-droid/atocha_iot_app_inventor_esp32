@@ -16,13 +16,14 @@ import {
 } from "@blocknote/react";
 import { BlockNoteView } from "@blocknote/shadcn";
 import { isSafeHref, type StoredBlock } from "@repo/editor-schema";
-import { FileTextIcon } from "lucide-react";
+import { DatabaseIcon, FileTextIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useMessage } from "@/components/forms/use-message";
 import { Button } from "@/components/ui/button";
+import { createDatabaseAction } from "@/features/databases/actions";
 import { getLatestContentAction, saveContentAction } from "@/features/editor/actions";
 import { Autosaver } from "@/features/editor/autosave";
 import { useEditorSession } from "@/features/editor/components/editor-session";
@@ -128,47 +129,61 @@ export default function BlockEditor({
     return () => setHandle(null);
   }, [autosaver, editor, setHandle]);
 
-  const insertSubpage = useCallback(async () => {
-    // The block where "/" was typed; the menu has already removed the query text.
-    const anchorId = editor.getTextCursorPosition().block.id;
-    const result = await createPageAction({
-      workspaceId,
-      location: { kind: "child", parentId: pageId },
-    });
-    if (!result.ok) {
-      toast.error(message(result.error));
-      return;
-    }
-    const id = result.data.id;
-    upsertSubpages([
-      { id, title: "", icon: null, archived: false, href: routes.page(workspaceSlug, id) },
-    ]);
-    const block: EditorPartialBlock = { type: "subpage", props: { pageId: id } };
-    const anchor = editor.getBlock(anchorId);
-    if (anchor?.type === "paragraph" && anchor.content.length === 0) {
-      editor.replaceBlocks([anchor], [block]);
-    } else {
-      const reference = anchor ?? editor.document.at(-1);
-      if (reference) editor.insertBlocks([block], reference, "after");
-    }
-  }, [editor, message, pageId, workspaceId, workspaceSlug]);
+  const insertSubpage = useCallback(
+    async (kind: "page" | "database") => {
+      // The block where "/" was typed; the menu has already removed the query text.
+      const anchorId = editor.getTextCursorPosition().block.id;
+      const location = { kind: "child", parentId: pageId } as const;
+      const result =
+        kind === "database"
+          ? await createDatabaseAction({ workspaceId, location })
+          : await createPageAction({ workspaceId, location });
+      if (!result.ok) {
+        toast.error(message(result.error));
+        return;
+      }
+      const id = result.data.id;
+      upsertSubpages([
+        { id, title: "", icon: null, kind, archived: false, href: routes.page(workspaceSlug, id) },
+      ]);
+      const block: EditorPartialBlock = { type: "subpage", props: { pageId: id } };
+      const anchor = editor.getBlock(anchorId);
+      if (anchor?.type === "paragraph" && anchor.content.length === 0) {
+        editor.replaceBlocks([anchor], [block]);
+      } else {
+        const reference = anchor ?? editor.document.at(-1);
+        if (reference) editor.insertBlocks([block], reference, "after");
+      }
+    },
+    [editor, message, pageId, workspaceId, workspaceSlug],
+  );
 
-  const subpageItem = useMemo<DefaultReactSuggestionItem>(
-    () => ({
-      title: t("slash.subpage"),
-      subtext: t("slash.subpageHint"),
-      aliases: t("slash.subpageAliases").split(","),
-      group: t("slash.group"),
-      icon: <FileTextIcon size={18} aria-hidden />,
-      onItemClick: () => void insertSubpage(),
-    }),
+  const pageItems = useMemo<DefaultReactSuggestionItem[]>(
+    () => [
+      {
+        title: t("slash.subpage"),
+        subtext: t("slash.subpageHint"),
+        aliases: t("slash.subpageAliases").split(","),
+        group: t("slash.group"),
+        icon: <FileTextIcon size={18} aria-hidden />,
+        onItemClick: () => void insertSubpage("page"),
+      },
+      {
+        title: t("slash.database"),
+        subtext: t("slash.databaseHint"),
+        aliases: t("slash.databaseAliases").split(","),
+        group: t("slash.group"),
+        icon: <DatabaseIcon size={18} aria-hidden />,
+        onItemClick: () => void insertSubpage("database"),
+      },
+    ],
     [t, insertSubpage],
   );
 
   const getSlashItems = useCallback(
     async (query: string) =>
-      filterSuggestionItems([...getDefaultReactSlashMenuItems(editor), subpageItem], query),
-    [editor, subpageItem],
+      filterSuggestionItems([...getDefaultReactSlashMenuItems(editor), ...pageItems], query),
+    [editor, pageItems],
   );
 
   const [resolving, setResolving] = useState(false);

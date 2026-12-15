@@ -23,7 +23,7 @@ export function SubpageCard({ pageId }: { pageId: string }) {
       href={entry.href}
       className="flex w-full min-w-0 items-center gap-2 rounded-md px-1.5 py-1 font-medium hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
     >
-      <PageIcon icon={entry.icon} />
+      <PageIcon icon={entry.icon} kind={entry.kind} />
       <span className="truncate underline decoration-muted-foreground/40 underline-offset-4">
         {entry.title.trim() || t("common.untitled")}
       </span>

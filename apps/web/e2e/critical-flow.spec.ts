@@ -49,6 +49,8 @@ test("registro, espacio de trabajo, páginas e invitación", async ({ page, brow
   });
 
   await test.step("onboarding: espacio de trabajo con página de bienvenida", async () => {
+    // Wait for the form: axe must not run while the redirect is still in flight.
+    await expect(page.getByLabel("Nombre del espacio de trabajo")).toBeVisible();
     await expectNoA11yViolations(page);
     await page.getByLabel("Nombre del espacio de trabajo").fill("Equipo E2E");
     await page.getByRole("button", { name: "Crear espacio de trabajo" }).click();

@@ -162,7 +162,7 @@ test("editor: todos los bloques, reordenar, imagen, persistencia y Markdown", as
   });
 });
 
-test("editor: subpágina, icono, portada y conflicto entre pestañas", async ({ page, context }) => {
+test("editor: subpágina, icono, portada y edición en tiempo real", async ({ page, context }) => {
   test.setTimeout(150_000);
   await signInWithNewWorkspace(page, "editor2");
   const editor = editorOf(page);
@@ -205,28 +205,35 @@ test("editor: subpágina, icono, portada y conflicto entre pestañas", async ({ 
     await expectNoA11yViolations(page);
   });
 
-  await test.step("dos pestañas: la segunda ve el conflicto y carga la versión nueva", async () => {
+  await test.step("dos pestañas: los cambios llegan en tiempo real y se guardan", async () => {
     const other = await context.newPage();
     await other.goto(parentUrl);
     await expect(editorOf(other)).toBeVisible();
+    // Each tab sees the other one in the presence list.
+    await expect(page.getByRole("list", { name: "Personas en esta página" })).toBeVisible();
+    await expect(other.getByRole("list", { name: "Personas en esta página" })).toBeVisible();
 
     // Focus without clicking: the subpage link sits in the middle of the editor.
     await editor.focus();
     await page.keyboard.press("ControlOrMeta+End");
     await page.keyboard.press("Enter");
+    // The last block is the subpage card: Enter adds the paragraph a moment later.
+    await expect(
+      editor.locator(".bn-block-outer").last().locator('[data-content-type="paragraph"]'),
+    ).toBeAttached();
     await type(page, "Escrito en la primera pestaña");
-    await expectSaved(page);
+    await expect(editorOf(other).getByText("Escrito en la primera pestaña")).toBeVisible();
 
     await editorOf(other).focus();
     await other.keyboard.press("ControlOrMeta+End");
     await other.keyboard.press("Enter");
     await type(other, "Escrito en la segunda pestaña");
-    const conflict = other.getByRole("alert").filter({ hasText: "ha cambiado en otra pestaña" });
-    await expect(conflict).toBeVisible({ timeout: 15_000 });
-    await conflict.getByRole("button", { name: "Cargar la versión más reciente" }).click();
-    await expect(conflict).toBeHidden();
-    await expect(editorOf(other).getByText("Escrito en la primera pestaña")).toBeVisible();
-    await expect(editorOf(other).getByText("Escrito en la segunda pestaña")).toBeHidden();
+    await expect(editor.getByText("Escrito en la segunda pestaña")).toBeVisible();
+    await expectSaved(other);
     await other.close();
+
+    await page.reload();
+    await expect(editor.getByText("Escrito en la primera pestaña")).toBeVisible();
+    await expect(editor.getByText("Escrito en la segunda pestaña")).toBeVisible();
   });
 });

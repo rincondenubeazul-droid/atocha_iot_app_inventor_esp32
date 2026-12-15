@@ -441,6 +441,7 @@ export type Database = {
           object_path: string;
           page_id: string | null;
           size_bytes: number;
+          uploaded_at: string | null;
           uploaded_by: string | null;
           workspace_id: string;
         };
@@ -452,6 +453,7 @@ export type Database = {
           object_path: string;
           page_id?: string | null;
           size_bytes: number;
+          uploaded_at?: string | null;
           uploaded_by?: string | null;
           workspace_id: string;
         };
@@ -462,6 +464,7 @@ export type Database = {
           object_path?: string;
           page_id?: string | null;
           size_bytes?: number;
+          uploaded_at?: string | null;
           uploaded_by?: string | null;
           workspace_id?: string;
         };
@@ -1154,6 +1157,13 @@ export type Database = {
     };
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: string };
+      create_file_upload: {
+        Args: { p_file_name: string; p_mime_type: string; p_page_id: string; p_size_bytes: number };
+        Returns: {
+          file_id: string;
+          object_path: string;
+        }[];
+      };
       create_invitation: {
         Args: {
           p_email: string;
@@ -1197,6 +1207,10 @@ export type Database = {
       redeem_share_link: { Args: { p_token: string }; Returns: string };
       remove_member: { Args: { p_user_id: string; p_workspace_id: string }; Returns: undefined };
       restore_page: { Args: { p_page_id: string }; Returns: undefined };
+      save_page_content: {
+        Args: { p_base_version: number; p_blocks: Json; p_page_id: string; p_plain_text: string };
+        Returns: number;
+      };
       search_pages: {
         Args: { p_limit?: number; p_query: string; p_workspace_id: string };
         Returns: {

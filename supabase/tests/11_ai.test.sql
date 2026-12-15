@@ -119,7 +119,7 @@ select is((select count(*)::integer from public.page_chunks where page_id = tst.
           'both chunks are saved');
 select ok(not exists (select 1 from private.index_queue where page_id = tst.get('plan')),
           'a stored page leaves the queue');
-select is((select input_tokens from public.usage_events where feature = 'embed'), 14,
+select is((select input_tokens from public.usage_events where workspace_id = tst.get('ws') and feature = 'embed'), 14,
           'embedding tokens are recorded without credits');
 
 -- Fragmentos de la página privada de ana

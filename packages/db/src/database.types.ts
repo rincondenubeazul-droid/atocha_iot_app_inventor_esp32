@@ -921,6 +921,7 @@ export type Database = {
           quantity: number;
           status: Database["public"]["Enums"]["subscription_status"];
           stripe_customer_id: string;
+          stripe_updated_at: string | null;
           trial_end: string | null;
           updated_at: string;
           workspace_id: string;
@@ -936,6 +937,7 @@ export type Database = {
           quantity?: number;
           status: Database["public"]["Enums"]["subscription_status"];
           stripe_customer_id: string;
+          stripe_updated_at?: string | null;
           trial_end?: string | null;
           updated_at?: string;
           workspace_id: string;
@@ -950,6 +952,7 @@ export type Database = {
           quantity?: number;
           status?: Database["public"]["Enums"]["subscription_status"];
           stripe_customer_id?: string;
+          stripe_updated_at?: string | null;
           trial_end?: string | null;
           updated_at?: string;
           workspace_id?: string;
@@ -1193,6 +1196,28 @@ export type Database = {
         };
         Returns: boolean;
       };
+      billing_claim_event: { Args: { p_event_id: string; p_type: string }; Returns: string };
+      billing_finish_event: { Args: { p_error?: string; p_event_id: string }; Returns: undefined };
+      billing_link_customer: {
+        Args: { p_customer_id: string; p_workspace_id: string };
+        Returns: boolean;
+      };
+      billing_sync_subscription: {
+        Args: {
+          p_cancel_at_period_end: boolean;
+          p_canceled_at: string;
+          p_current_period_end: string;
+          p_customer_id: string;
+          p_event_at: string;
+          p_price_id: string;
+          p_quantity: number;
+          p_status: Database["public"]["Enums"]["subscription_status"];
+          p_subscription_id: string;
+          p_trial_end: string;
+          p_workspace_id: string;
+        };
+        Returns: boolean;
+      };
       change_property_type: {
         Args: { p_property_id: string; p_type: Database["public"]["Enums"]["property_type"] };
         Returns: undefined;
@@ -1246,6 +1271,7 @@ export type Database = {
         Args: { p_confirmation: string; p_workspace_id: string };
         Returns: undefined;
       };
+      get_billing_status: { Args: { p_workspace_id: string }; Returns: Json };
       get_invitation: { Args: { p_token: string }; Returns: Json };
       get_shared_file: { Args: { p_file_id: string; p_token: string }; Returns: string };
       get_shared_page: { Args: { p_page_id?: string; p_token: string }; Returns: Json };

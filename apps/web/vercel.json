@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["fra1"],
+  "schedules": {
+    "ai-index": {
+      "schedule": "*/15 * * * *",
+      "path": "/api/cron/index",
+      "requestMethod": "GET"
+    }
+  }
+}

@@ -14,6 +14,41 @@ const serverEnvSchema = z.object({
   ),
   UPSTASH_REDIS_REST_URL: optional(z.url()),
   UPSTASH_REDIS_REST_TOKEN: optional(z.string().min(1)),
+  /** Anthropic API (AI actions and chat). Without it AI is off, unless AI_FAKE is on. */
+  ANTHROPIC_API_KEY: optional(z.string().min(20)),
+  /** Model per AI feature. */
+  AI_MODEL_INLINE: z.preprocess(
+    (v) => (v === "" ? undefined : v),
+    z
+      .string()
+      .regex(/^claude-[a-z0-9.-]+$/)
+      .default("claude-opus-5-5"),
+  ),
+  AI_MODEL_CHAT: z.preprocess(
+    (v) => (v === "" ? undefined : v),
+    z
+      .string()
+      .regex(/^claude-[a-z0-9.-]+$/)
+      .default("claude-opus-5-5"),
+  ),
+  /** Voyage AI embeddings for the chat's search. Without it the chat searches by words. */
+  VOYAGE_API_KEY: optional(z.string().min(10)),
+  AI_EMBEDDING_MODEL: z.preprocess(
+    (v) => (v === "" ? undefined : v),
+    z
+      .string()
+      .regex(/^voyage-[a-z0-9.-]+$/)
+      .default("voyage-4"),
+  ),
+  /**
+   * Deterministic fake AI and embeddings for local development and E2E. Ignored
+   * in a Vercel production deployment.
+   */
+  AI_FAKE: z
+    .preprocess((v) => (v === "" ? undefined : v), z.enum(["true", "false"]).default("false"))
+    .transform((v) => v === "true" && process.env.VERCEL_ENV !== "production"),
+  /** Shared secret of the scheduled jobs (Vercel sends it as a Bearer token). */
+  CRON_SECRET: optional(z.string().min(16)),
 });
 
 export const serverEnv = serverEnvSchema.parse(process.env);

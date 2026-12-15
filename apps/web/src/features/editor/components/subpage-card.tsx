@@ -1,7 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { getSubpage, useSubpage } from "@/features/editor/subpage-store";
+import { useEffect } from "react";
+import { getSubpage, requestSubpage, useSubpage } from "@/features/editor/subpage-store";
 import { PageIcon } from "@/features/pages/components/page-icon";
 import { Link } from "@/i18n/navigation";
 
@@ -9,6 +10,9 @@ import { Link } from "@/i18n/navigation";
 export function SubpageCard({ pageId }: { pageId: string }) {
   const t = useTranslations();
   const entry = useSubpage(pageId);
+  useEffect(() => {
+    if (pageId) requestSubpage(pageId);
+  }, [pageId]);
 
   if (!entry) {
     return (

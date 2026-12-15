@@ -18,7 +18,8 @@ import { PageIcon } from "@/features/pages/components/page-icon";
 import { PageTitle } from "@/features/pages/components/page-title";
 import { RestoreBanner } from "@/features/pages/components/restore-banner";
 import { getPage } from "@/features/pages/queries";
-import { getWorkspaceBySlug } from "@/features/workspaces/queries";
+import { getMyProfile, getWorkspaceBySlug } from "@/features/workspaces/queries";
+import { collabUser } from "@/features/collab/user";
 import { Link } from "@/i18n/navigation";
 import { requireAppUser } from "@/lib/auth";
 import { routes } from "@/lib/routes";
@@ -59,11 +60,15 @@ export default function PageView({ params }: Props) {
 
 async function PageContent({ params }: Pick<Props, "params">) {
   const { slug, pageId } = await params;
-  await requireAppUser(routes.page(slug, pageId));
+  const user = await requireAppUser(routes.page(slug, pageId));
   const data = await loadPage(slug, pageId);
   if (!data) notFound();
   const { workspace, page } = data;
-  const [t, content] = await Promise.all([getTranslations(), getPageContent(page.id)]);
+  const [t, content, profile] = await Promise.all([
+    getTranslations(),
+    getPageContent(page.id),
+    getMyProfile(),
+  ]);
   if (!content) notFound();
   // A database's children are its rows, shown by the database view.
   const subpages = page.kind === "database" ? [] : await getSubpages(page.id, content.blocks ?? []);
@@ -72,7 +77,7 @@ async function PageContent({ params }: Pick<Props, "params">) {
   const isDatabase = page.kind === "database";
 
   return (
-    <EditorSessionProvider>
+    <EditorSessionProvider key={page.id} pageId={page.id} user={collabUser(user, profile)}>
       <PageHeader
         actions={
           <>
@@ -144,8 +149,8 @@ async function PageContent({ params }: Pick<Props, "params">) {
               pageId={page.id}
               workspaceId={workspace.id}
               workspaceSlug={workspace.slug}
-              initialBlocks={content.blocks}
-              initialVersion={content.version}
+              readable={content.blocks !== null}
+              pageHrefPrefix={routes.page(workspace.slug, "")}
               subpages={subpages}
               editable={!archived}
             />

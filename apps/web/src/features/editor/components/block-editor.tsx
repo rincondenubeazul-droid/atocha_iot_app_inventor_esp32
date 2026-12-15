@@ -3,6 +3,7 @@
 import "@blocknote/shadcn/style.css";
 import { filterSuggestionItems } from "@blocknote/core";
 import * as locales from "@blocknote/core/locales";
+import { withCollaboration } from "@blocknote/core/yjs";
 import {
   type DefaultReactSuggestionItem,
   type FilePanelProps,
@@ -15,21 +16,25 @@ import {
   useDictionary,
 } from "@blocknote/react";
 import { BlockNoteView } from "@blocknote/shadcn";
-import { isSafeHref, type StoredBlock } from "@repo/editor-schema";
+import { isSafeHref } from "@repo/editor-schema";
 import { DatabaseIcon, FileTextIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useMessage } from "@/components/forms/use-message";
-import { Button } from "@/components/ui/button";
+import type { CollabSession } from "@/features/collab/session";
 import { createDatabaseAction } from "@/features/databases/actions";
-import { getLatestContentAction, saveContentAction } from "@/features/editor/actions";
-import { Autosaver } from "@/features/editor/autosave";
-import { useEditorSession } from "@/features/editor/components/editor-session";
+import { EditorLoading } from "@/features/editor/components/editor-loading";
+import {
+  useCollabSession,
+  useCollabSnapshot,
+  useEditorSession,
+} from "@/features/editor/components/editor-session";
 import {
   createEditorSchema,
   type EditorPartialBlock,
+  paragraphBelowBlock,
   toggleTaskShortcut,
 } from "@/features/editor/components/editor-schema";
 import { upsertSubpages } from "@/features/editor/subpage-store";
@@ -41,93 +46,95 @@ export type BlockEditorProps = {
   pageId: string;
   workspaceId: string;
   workspaceSlug: string;
-  initialBlocks: StoredBlock[];
-  initialVersion: number;
+  /** The user may edit (the server may still open the document read-only). */
   editable: boolean;
 };
 
-const toEditorBlocks = (blocks: StoredBlock[]) => blocks as unknown as EditorPartialBlock[];
+/**
+ * Opens the page's collaboration session and shows the editor once the
+ * document has loaded from the server.
+ */
+export default function BlockEditor(props: BlockEditorProps) {
+  const t = useTranslations("editor");
+  const { holder } = useEditorSession();
+  useEffect(() => {
+    holder.open();
+    return () => holder.close();
+  }, [holder]);
+  const session = useCollabSession();
+  const snapshot = useCollabSnapshot(session);
 
-/** BlockNote editor of a page, with autosave and version-conflict handling. */
-export default function BlockEditor({
+  if (snapshot?.status === "denied") {
+    return (
+      <p role="alert" className="rounded-md border border-destructive/40 p-4 text-sm">
+        {t("collab.denied")}
+      </p>
+    );
+  }
+  if (!session || !snapshot?.synced) return <EditorLoading />;
+  return (
+    <CollaborativeEditor
+      key={session.id}
+      {...props}
+      session={session}
+      editable={props.editable && !snapshot.readOnly}
+    />
+  );
+}
+
+/** BlockNote bound to the shared Yjs document, with cursors and presence. */
+function CollaborativeEditor({
   pageId,
   workspaceId,
   workspaceSlug,
-  initialBlocks,
-  initialVersion,
   editable,
-}: BlockEditorProps) {
+  session,
+}: BlockEditorProps & { session: CollabSession }) {
   const t = useTranslations("editor");
   const locale = useLocale();
   const message = useMessage();
   const { resolvedTheme } = useTheme();
-  const { saveState, setSaveState, setHandle } = useEditorSession();
+  const { setHandle } = useEditorSession();
   const [schema] = useState(() => createEditorSchema({ task: t("task") }));
 
-  const editor = useCreateBlockNote({
-    schema,
-    extensions: [toggleTaskShortcut],
-    domAttributes: { editor: { "aria-label": t("contentLabel") } },
-    dictionary: locales[locale as keyof typeof locales] ?? locales.es,
-    initialContent: initialBlocks.length > 0 ? toEditorBlocks(initialBlocks) : undefined,
-    // Same rule as the server: http(s), mailto, app paths and anchors only.
-    links: { isValidLink: isSafeHref },
-    uploadFile: async (file) => {
-      const result = await uploadImage(pageId, file);
-      if (!result.ok) {
-        toast.error(message(result.error));
-        throw new Error(result.error);
-      }
-      return result.data;
-    },
-  });
-
-  const [autosaver] = useState(
-    () =>
-      new Autosaver(initialVersion, {
-        getDocument: () => editor.document,
-        persist: (baseVersion, blocks) => saveContentAction({ pageId, baseVersion, blocks }),
-        onStateChange: setSaveState,
-        onError: () => {},
-      }),
+  const editor = useCreateBlockNote(
+    withCollaboration({
+      schema,
+      extensions: [toggleTaskShortcut, paragraphBelowBlock],
+      domAttributes: { editor: { "aria-label": t("contentLabel") } },
+      dictionary: locales[locale as keyof typeof locales] ?? locales.es,
+      // Same rule as the server: http(s), mailto, app paths and anchors only.
+      links: { isValidLink: isSafeHref },
+      uploadFile: async (file: File) => {
+        const result = await uploadImage(pageId, file);
+        if (!result.ok) {
+          toast.error(message(result.error));
+          throw new Error(result.error);
+        }
+        return result.data;
+      },
+      collaboration: {
+        provider: { awareness: session.provider.awareness ?? undefined },
+        fragment: session.fragment,
+        user: session.cursorUser,
+        showCursorLabels: "activity",
+      },
+    }),
   );
 
+  // Warn before closing the tab while edits may not have reached the server.
   useEffect(() => {
-    autosaver.setCallbacks({
-      getDocument: () => editor.document,
-      persist: (baseVersion, blocks) => saveContentAction({ pageId, baseVersion, blocks }),
-      onStateChange: setSaveState,
-      onError: (error) => toast.error(message(error)),
-    });
-  }, [autosaver, editor, pageId, setSaveState, message]);
-
-  // Save when the tab is hidden or the page is left; warn before closing with pending edits.
-  useEffect(() => {
-    const flush = () => void autosaver.flush();
-    const onVisibility = () => {
-      if (document.visibilityState === "hidden") flush();
-    };
     const onBeforeUnload = (event: BeforeUnloadEvent) => {
-      if (!autosaver.dirty && !autosaver.busy) return;
-      flush();
-      event.preventDefault();
+      if (session.hasPendingChanges) event.preventDefault();
     };
-    document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("beforeunload", onBeforeUnload);
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("beforeunload", onBeforeUnload);
-      flush();
-    };
-  }, [autosaver]);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [session]);
 
   useEffect(() => {
-    setHandle({
-      saveNow: () => void autosaver.flush(),
-      toMarkdown: () => editor.blocksToMarkdownLossy(editor.document),
-    });
+    setHandle({ toMarkdown: () => editor.blocksToMarkdownLossy(editor.document) });
     return () => setHandle(null);
-  }, [autosaver, editor, setHandle]);
+  }, [editor, setHandle]);
 
   const insertSubpage = useCallback(
     async (kind: "page" | "database") => {
@@ -186,58 +193,12 @@ export default function BlockEditor({
     [editor, pageItems],
   );
 
-  const [resolving, setResolving] = useState(false);
-  const resolveConflict = async (keep: "stored" | "mine") => {
-    setResolving(true);
-    const latest = await getLatestContentAction({ pageId });
-    setResolving(false);
-    if (!latest.ok) {
-      toast.error(message(latest.error));
-      return;
-    }
-    if (keep === "mine") {
-      await autosaver.overwrite(latest.data.version);
-      return;
-    }
-    if (!latest.data.blocks) {
-      toast.error(message("errors.invalid_content"));
-      return;
-    }
-    const blocks: EditorPartialBlock[] =
-      latest.data.blocks.length > 0 ? toEditorBlocks(latest.data.blocks) : [{ type: "paragraph" }];
-    editor.replaceBlocks(editor.document, blocks);
-    autosaver.acceptRemote(latest.data.version);
-  };
-
   return (
     <div className="grid gap-3">
-      {saveState === "conflict" ? (
-        <div
-          role="alert"
-          className="grid gap-3 rounded-md border border-destructive/40 bg-destructive/5 p-4 text-sm"
-        >
-          <p className="font-medium">{t("conflict.title")}</p>
-          <p className="text-muted-foreground">{t("conflict.description")}</p>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={resolving}
-              onClick={() => void resolveConflict("stored")}
-            >
-              {t("conflict.loadLatest")}
-            </Button>
-            <Button size="sm" disabled={resolving} onClick={() => void resolveConflict("mine")}>
-              {t("conflict.keepMine")}
-            </Button>
-          </div>
-        </div>
-      ) : null}
       <BlockNoteView
         editor={editor}
         editable={editable}
         theme={resolvedTheme === "dark" ? "dark" : "light"}
-        onChange={() => autosaver.change()}
         slashMenu={false}
         filePanel={false}
         className="orbi-editor md:-mx-[54px]"

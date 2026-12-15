@@ -1,20 +1,10 @@
 "use server";
 
-import {
-  parseCover,
-  parseStoredBlocks,
-  prepareContent,
-  type StoredBlock,
-} from "@repo/editor-schema";
+import { parseCover } from "@repo/editor-schema";
 import { toBusinessErrorKey } from "@repo/shared";
 import { refresh } from "next/cache";
 import type { z } from "zod";
-import {
-  pageContentSchema,
-  saveContentSchema,
-  setPageCoverSchema,
-  setPageIconSchema,
-} from "@/features/editor/schemas";
+import { setPageCoverSchema, setPageIconSchema } from "@/features/editor/schemas";
 import type { ActionMessageKey, ActionResult } from "@/lib/action-state";
 import { getSessionUser } from "@/lib/auth";
 import { rateLimit } from "@/lib/ratelimit";
@@ -25,57 +15,6 @@ type DbError = { code?: string | null; message?: string | null };
 const dbError = (error: DbError | null): ActionMessageKey =>
   `errors.${toBusinessErrorKey(error ?? {})}`;
 const fail = <T>(error: ActionMessageKey): ActionResult<T> => ({ ok: false, error });
-
-/**
- * Saves the editor document. The database applies it only if the page is still
- * at `baseVersion` (optimistic concurrency); otherwise it answers
- * `version_conflict` and the client decides which version to keep.
- */
-export async function saveContentAction(
-  input: z.input<typeof saveContentSchema>,
-): Promise<ActionResult<{ version: number }>> {
-  const parsed = saveContentSchema.safeParse(input);
-  if (!parsed.success) return fail("errors.validation");
-  const user = await getSessionUser();
-  if (!user) return fail("errors.not_authenticated");
-  if (!(await rateLimit("save", `user:${user.id}`))) return fail("errors.rate_limited");
-
-  const content = prepareContent(parsed.data.blocks);
-  if (!content.ok) return fail(`errors.${content.error}`);
-
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc("save_page_content", {
-    p_page_id: parsed.data.pageId,
-    p_base_version: parsed.data.baseVersion,
-    p_blocks: content.blocks,
-    p_plain_text: content.plainText,
-  });
-  if (error || data === null) return fail(dbError(error));
-  return { ok: true, data: { version: data } };
-}
-
-/**
- * Latest stored document, to resolve a version conflict (`blocks` is null when
- * the stored document cannot be opened in the editor).
- */
-export async function getLatestContentAction(
-  input: z.input<typeof pageContentSchema>,
-): Promise<ActionResult<{ blocks: StoredBlock[] | null; version: number }>> {
-  const parsed = pageContentSchema.safeParse(input);
-  if (!parsed.success) return fail("errors.validation");
-  const user = await getSessionUser();
-  if (!user) return fail("errors.not_authenticated");
-
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("page_contents")
-    .select("blocks, version")
-    .eq("page_id", parsed.data.pageId)
-    .maybeSingle();
-  if (error) return fail(dbError(error));
-  if (!data) return fail("errors.page_not_found");
-  return { ok: true, data: { blocks: parseStoredBlocks(data.blocks), version: data.version } };
-}
 
 async function updatePage(
   pageId: string,

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { getBrowserClient } from "@/lib/supabase/browser";
 
 export type SubpageEntry = {
   id: string;
@@ -38,6 +39,42 @@ export function upsertSubpages(list: SubpageEntry[]) {
     }
   }
   if (changed) emit();
+}
+
+let hrefFor: (pageId: string) => string = (pageId) => `#${pageId}`;
+const requested = new Set<string>();
+
+/** How cards link to pages on the current screen (set by the page editor). */
+export function setSubpageHref(resolver: (pageId: string) => string) {
+  hrefFor = resolver;
+}
+
+/**
+ * Loads a page a card points to but the server did not send (for example a
+ * subpage another collaborator has just inserted). Pages the user cannot see
+ * stay missing, so the card keeps saying they are unavailable.
+ */
+export function requestSubpage(id: string) {
+  if (entries.has(id) || requested.has(id)) return;
+  requested.add(id);
+  void getBrowserClient()
+    .from("pages")
+    .select("id, title, icon, kind, archived_at")
+    .eq("id", id)
+    .maybeSingle()
+    .then(({ data }) => {
+      if (!data) return;
+      upsertSubpages([
+        {
+          id: data.id,
+          title: data.title,
+          icon: data.icon,
+          kind: data.kind,
+          archived: data.archived_at !== null,
+          href: hrefFor(data.id),
+        },
+      ]);
+    });
 }
 
 export function getSubpage(id: string): SubpageEntry | undefined {

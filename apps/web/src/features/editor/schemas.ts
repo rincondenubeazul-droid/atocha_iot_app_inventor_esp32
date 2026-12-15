@@ -2,15 +2,6 @@ import { parseCover } from "@repo/editor-schema";
 import { uuidSchema } from "@repo/shared";
 import { z } from "zod";
 
-export const saveContentSchema = z.object({
-  pageId: uuidSchema,
-  baseVersion: z.number().int().nonnegative(),
-  // Validated and sanitized by `prepareContent` (packages/editor-schema).
-  blocks: z.unknown(),
-});
-
-export const pageContentSchema = z.object({ pageId: uuidSchema });
-
 /** A single emoji (possibly several code points: skin tones, ZWJ sequences, flags). */
 const emojiSchema = z
   .string()

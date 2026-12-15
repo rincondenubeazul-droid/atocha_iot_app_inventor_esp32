@@ -180,19 +180,14 @@
     "contentLabel": "Contenido de la página",
     "task": "Tarea",
     "status": {
-      "unsaved": "Cambios sin guardar",
+      "connecting": "Conectando…",
       "saving": "Guardando…",
       "saved": "Guardado",
-      "retrying": "No se ha podido guardar. Reintentando…",
+      "offline": "Sin conexión. Los cambios se guardarán al reconectar",
       "error": "No se ha podido guardar",
-      "conflict": "Conflicto de versiones",
+      "denied": "Sin acceso",
+      "readOnly": "Solo lectura",
       "retry": "Reintentar"
-    },
-    "conflict": {
-      "title": "Esta página ha cambiado en otra pestaña o la ha editado otra persona.",
-      "description": "Elige qué versión quieres conservar. Si cargas la más reciente, se perderán los cambios que no se han guardado aquí.",
-      "loadLatest": "Cargar la versión más reciente",
-      "keepMine": "Mantener mis cambios"
     },
     "slash": {
       "group": "Páginas",
@@ -241,6 +236,13 @@
       "markdown": "Exportar a Markdown",
       "notReady": "El editor aún se está cargando. Inténtalo en un momento.",
       "fallbackName": "pagina"
+    },
+    "collab": {
+      "denied": "No tienes acceso a esta página o tu sesión ha caducado. Recarga la página para volver a intentarlo."
+    },
+    "presence": {
+      "label": "Personas en esta página",
+      "more": "+{count}"
     }
   },
   "search": {

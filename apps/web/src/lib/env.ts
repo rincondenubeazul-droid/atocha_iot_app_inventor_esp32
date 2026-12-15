@@ -18,6 +18,11 @@ const publicEnvSchema = z.object({
   NEXT_PUBLIC_AUTH_GOOGLE_ENABLED: z
     .preprocess((v) => (v === "" ? undefined : v), z.enum(["true", "false"]).default("false"))
     .transform((v) => v === "true"),
+  /** Collaboration server (Hocuspocus) WebSocket URL. */
+  NEXT_PUBLIC_COLLAB_URL: z.preprocess(
+    (v) => (v === "" ? undefined : v),
+    z.url({ protocol: /^wss?$/ }).default("ws://localhost:1234"),
+  ),
   NEXT_PUBLIC_SENTRY_DSN: optional(z.url()),
   NEXT_PUBLIC_POSTHOG_KEY: optional(z.string().min(1)),
   NEXT_PUBLIC_POSTHOG_HOST: z.preprocess(
@@ -33,6 +38,7 @@ export const env = publicEnvSchema.parse({
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME,
   NEXT_PUBLIC_AUTH_GOOGLE_ENABLED: process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED,
+  NEXT_PUBLIC_COLLAB_URL: process.env.NEXT_PUBLIC_COLLAB_URL,
   NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN,
   NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
   NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,

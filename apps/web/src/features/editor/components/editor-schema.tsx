@@ -1,6 +1,11 @@
 "use client";
 
-import { BlockNoteSchema, createExtension, defaultBlockSpecs } from "@blocknote/core";
+import {
+  type BlockNoteEditor,
+  BlockNoteSchema,
+  createExtension,
+  defaultBlockSpecs,
+} from "@blocknote/core";
 import { createReactBlockSpec } from "@blocknote/react";
 import { subpageBlockConfig } from "@repo/editor-schema";
 import { SubpageCard, SubpageExport } from "@/features/editor/components/subpage-card";
@@ -65,6 +70,39 @@ export const toggleTaskShortcut = createExtension({
       editor.updateBlock(block, { props: { checked: !block.props.checked } });
       return true;
     },
+  },
+});
+
+/**
+ * Adds an empty paragraph below the block under the cursor when that block has
+ * no text (subpage card, image, divider) and the cursor is not inside text, and
+ * moves the cursor there. `onlyLast` limits it to the document's last block.
+ */
+function addParagraphBelow(editor: BlockNoteEditor, onlyLast: boolean): boolean {
+  if (!editor.isEditable) return false;
+  if (editor.prosemirrorState.selection.$from.parent.isTextblock) return false;
+  const { block, nextBlock } = editor.getTextCursorPosition();
+  if (onlyLast && nextBlock) return false;
+  if (editor.schema.blockSchema[block.type]?.content !== "none") return false;
+  editor.transact(() => {
+    const [paragraph] = editor.insertBlocks([{ type: "paragraph" }], block, "after");
+    if (paragraph) editor.setTextCursorPosition(paragraph, "start");
+  });
+  return true;
+}
+
+/**
+ * Keyboard path out of a block without text. With the cursor on a subpage card,
+ * image or divider (Ctrl+End when the page ends in one), BlockNote ignores Enter
+ * and ArrowDown, or inserts a bare node that the Yjs binding drops: Enter now adds
+ * a paragraph below, and so does ArrowDown on the last block.
+ */
+export const paragraphBelowBlock = createExtension({
+  key: "orbiParagraphBelowBlock",
+  runsBefore: ["nodeSelectionKeyboard", "trailingNode"],
+  keyboardShortcuts: {
+    Enter: ({ editor }) => addParagraphBelow(editor, false),
+    ArrowDown: ({ editor }) => addParagraphBelow(editor, true),
   },
 });
 

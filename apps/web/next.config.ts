@@ -15,6 +15,7 @@ function origin(url: string | undefined): string | null {
 
 const supabaseOrigin = origin(process.env.NEXT_PUBLIC_SUPABASE_URL);
 const supabaseWs = supabaseOrigin?.replace(/^http/, "ws") ?? null;
+const collabOrigin = origin(process.env.NEXT_PUBLIC_COLLAB_URL || "ws://localhost:1234");
 const posthogOrigin = origin(process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com");
 
 const list = (...values: (string | null | false | undefined)[]) => values.filter(Boolean).join(" ");
@@ -35,7 +36,7 @@ const csp = [
   `img-src ${list("'self'", "data:", "blob:", "https:", supabaseOrigin)}`,
   "font-src 'self' data:",
   // Sentry goes through a same-origin tunnel.
-  `connect-src ${list("'self'", supabaseOrigin, supabaseWs, posthogOrigin)}`,
+  `connect-src ${list("'self'", supabaseOrigin, supabaseWs, collabOrigin, posthogOrigin)}`,
   "frame-src 'none'",
   "frame-ancestors 'none'",
   "object-src 'none'",

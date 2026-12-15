@@ -173,6 +173,9 @@ test("registro, espacio de trabajo, páginas e invitación", async ({ page, brow
     await guest.getByRole("button", { name: "Aceptar y continuar" }).click();
 
     await expect(guest).toHaveURL(/\/invitacion\//);
+    // The URL changes before the new page renders: wait for it before running axe.
+    await expect(guest.getByRole("button", { name: "Unirme" })).toBeVisible();
+    await expect(guest).toHaveTitle(/.+/);
     await expectNoA11yViolations(guest);
     await guest.getByRole("button", { name: "Unirme" }).click();
     await expect(guest).toHaveURL(new RegExp(`${workspacePath}(/|$)`));

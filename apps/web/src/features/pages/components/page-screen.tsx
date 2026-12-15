@@ -17,6 +17,7 @@ import { PageTitle } from "@/features/pages/components/page-title";
 import { RestoreBanner } from "@/features/pages/components/restore-banner";
 import type { PageDetail } from "@/features/pages/queries";
 import { hasAccess, type PageAccess } from "@/features/sharing/access";
+import { ShareDialog } from "@/features/sharing/components/share-dialog";
 import { Link } from "@/i18n/navigation";
 
 type Props = {
@@ -49,12 +50,11 @@ export async function PageScreen({ page, access, user, pageHrefPrefix }: Props) 
     <EditorSessionProvider key={page.id} pageId={page.id} user={user}>
       <PageHeader
         actions={
-          isDatabase ? null : (
-            <>
-              <SaveStatus />
-              <PageMenu title={page.title} icon={page.icon} />
-            </>
-          )
+          <>
+            {isDatabase ? null : <SaveStatus />}
+            {access === "full_access" && !archived ? <ShareDialog pageId={page.id} /> : null}
+            {isDatabase ? null : <PageMenu title={page.title} icon={page.icon} />}
+          </>
         }
       >
         <nav aria-label={t("page.breadcrumbs")} className="min-w-0">

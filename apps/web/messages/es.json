@@ -864,5 +864,67 @@
       "edit": "Puede editar",
       "full_access": "Acceso total"
     }
+  },
+  "share": {
+    "button": "Compartir",
+    "title": "Compartir la página",
+    "description": "Da acceso a esta página y a sus subpáginas a personas de fuera de tu espacio de trabajo, o publícala en la web.",
+    "close": "Cerrar",
+    "loading": "Cargando…",
+    "emailLabel": "Invitar por correo electrónico",
+    "emailHint": "La persona necesita una cuenta con ese correo.",
+    "accessLabel": "Nivel de acceso de la invitación",
+    "invite": "Invitar",
+    "invited": "Se ha compartido la página con {email}.",
+    "people": "Personas con acceso",
+    "membersNote": "Los miembros del espacio de trabajo tienen acceso total.",
+    "noGuests": "Nadie de fuera del espacio de trabajo tiene acceso todavía.",
+    "viaLink": "por enlace",
+    "accessOf": "Acceso de {name}",
+    "remove": "Quitar",
+    "removed": "{name} ya no tiene acceso.",
+    "links": "Enlaces para invitar",
+    "linksHint": "Quien abra el enlace e inicie sesión obtiene este acceso. Si revocas el enlace, también lo pierde.",
+    "linkLabel": "Enlace con acceso «{access}»",
+    "linkAccessLabel": "Nivel de acceso del nuevo enlace",
+    "createLink": "Crear enlace",
+    "linkCreated": "Enlace creado.",
+    "revoke": "Revocar",
+    "revoked": "Enlace revocado.",
+    "web": "Publicar en la web",
+    "publish": "Publicar esta página en la web",
+    "publishHint": "Cualquiera con el enlace podrá leerla, con sus subpáginas, sin iniciar sesión. Los buscadores no la indexan.",
+    "published": "La página está publicada.",
+    "unpublished": "La página ya no está publicada.",
+    "publicLink": "Enlace público",
+    "copy": "Copiar",
+    "copied": "Enlace copiado.",
+    "access": {
+      "view": "Puede ver",
+      "comment": "Puede comentar",
+      "edit": "Puede editar"
+    },
+    "someone": "Alguien",
+    "untitledPage": "una página sin título",
+    "emailSubject": "{sharer} ha compartido «{title}» contigo",
+    "emailHeading": "Te han compartido «{title}»",
+    "emailBody": "{sharer} ha compartido contigo la página «{title}» en {appName} ({access}).",
+    "emailCta": "Abrir la página",
+    "emailFooter": "Si no esperabas este correo, puedes ignorarlo."
+  },
+  "publicPage": {
+    "updated": "Actualizada el {date}",
+    "unreadable": "No se puede mostrar el contenido de esta página.",
+    "rows": "Elementos",
+    "done": "Hecha",
+    "pending": "Pendiente",
+    "madeWith": "Publicada con {appName}.",
+    "cta": "Crea tu espacio gratis",
+    "invite": {
+      "metaTitle": "Página compartida",
+      "title": "Te han invitado a una página",
+      "description": "Al abrirla obtendrás el acceso que te han dado. Quien la compartió podrá ver tu nombre y tu correo.",
+      "open": "Abrir la página"
+    }
   }
 }

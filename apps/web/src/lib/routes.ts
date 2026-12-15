@@ -18,6 +18,8 @@ export const routes = {
   /** A page opened by someone who is not a member of its workspace (a guest). */
   sharedPage: (pageId: string) => `/p/${pageId}`,
   sharedWithMe: "/compartido",
+  /** Invite link (needs a session) or page published on the web (no session). */
+  shareLink: (token: string) => `/s/${token}`,
   legal: (doc: "privacidad" | "terminos" | "cookies" | "aviso-legal") => `/legal/${doc}`,
 } as const;
 

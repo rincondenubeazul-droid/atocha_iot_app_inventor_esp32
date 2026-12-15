@@ -156,8 +156,26 @@ export function propertyValueSchema(
 
 /** Operators allowed per property type (same whitelist as the database). */
 export const FILTER_OPERATORS = {
-  title: ["contains", "not_contains", "eq", "neq", "starts_with", "ends_with", "is_empty", "is_not_empty"],
-  text: ["contains", "not_contains", "eq", "neq", "starts_with", "ends_with", "is_empty", "is_not_empty"],
+  title: [
+    "contains",
+    "not_contains",
+    "eq",
+    "neq",
+    "starts_with",
+    "ends_with",
+    "is_empty",
+    "is_not_empty",
+  ],
+  text: [
+    "contains",
+    "not_contains",
+    "eq",
+    "neq",
+    "starts_with",
+    "ends_with",
+    "is_empty",
+    "is_not_empty",
+  ],
   number: ["eq", "neq", "lt", "lte", "gt", "gte", "is_empty", "is_not_empty"],
   select: ["eq", "neq", "is_empty", "is_not_empty"],
   date: ["eq", "before", "after", "on_or_before", "on_or_after", "is_empty", "is_not_empty"],

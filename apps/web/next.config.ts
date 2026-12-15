@@ -19,6 +19,10 @@ const posthogOrigin = origin(process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://eu
 
 const list = (...values: (string | null | false | undefined)[]) => values.filter(Boolean).join(" ");
 
+// A deployed Supabase is always https. A local one is plain http: upgrading its requests (signed
+// file URLs, auth, realtime) to https would break a production build run against it, as in E2E.
+const upgradeInsecureRequests = !isDev && !supabaseOrigin?.startsWith("http:");
+
 /**
  * Static CSP (no nonce): Cache Components prerenders static shells, which cannot
  * carry a per-request nonce. Inline scripts are therefore allowed; everything else
@@ -38,7 +42,7 @@ const csp = [
   "base-uri 'self'",
   `form-action ${list("'self'", supabaseOrigin, "https://accounts.google.com")}`,
   "worker-src 'self' blob:",
-  !isDev && "upgrade-insecure-requests",
+  upgradeInsecureRequests && "upgrade-insecure-requests",
 ]
   .filter(Boolean)
   .join("; ");

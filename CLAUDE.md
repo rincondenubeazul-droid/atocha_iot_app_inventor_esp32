@@ -4,13 +4,13 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 
 ## Estado
 
-- **Fases 1 (fundaciones, auth y workspaces), 2 (editor de bloques) y 3 (bases de datos): terminadas.** El usuario pidió hacer todas las fases restantes seguidas («dámelo hecho y cambio yo lo que no me guste»): se sigue con la Fase 4 sin esperar OK, usando las respuestas por defecto de abajo.
+- **Fases 1 (fundaciones, auth y workspaces), 2 (editor de bloques), 3 (bases de datos) y 4 (colaboración, compartir y comentarios): terminadas.** El usuario pidió hacer todas las fases restantes seguidas («dámelo hecho y cambio yo lo que no me guste»): se sigue con la Fase 5 sin esperar OK, usando las respuestas por defecto de abajo.
 - Plan y decisiones: `docs/fase-0/PLAN.md` · Modelo de datos: `docs/fase-0/MODELO-DATOS.md` · SQL de referencia: `docs/fase-0/schema.sql` (la fuente de verdad ya son las migraciones de `supabase/migrations/`).
 - Rama de trabajo: `claude/notion-saas-mvp-7qqwl4`.
 - **Nombre del producto: Notas Orbi** (elegido por el usuario; se configura con `NEXT_PUBLIC_APP_NAME`). Pendiente: dominio y comprobación de marca antes del lanzamiento.
 - Respuestas por defecto a las preguntas de `PLAN.md` §9 (el usuario dijo «continúa» sin contestarlas; **confirmar antes de la fase que dependa de cada una**): monorepo en este repositorio; Hocuspocus en Fly.io (F4); 10 €/miembro/mes por workspace (F6); Opus 5.5 + Voyage (F5); límites de plan propuestos; todo en la UE + Upstash, Resend, Sentry y PostHog; email con contraseña + Google.
 - Pendiente arrastrado a la Fase 7: exportación de datos y borrado de cuenta (la política de privacidad los promete «antes del lanzamiento»), textos legales definitivos (hay marcadores `[TITULAR]`, `[NIF]`, `[EMAIL_PRIVACIDAD]`…), Lighthouse CI, CSP con nonce/SRI, tarea programada que limpie subidas sin confirmar (`files.uploaded_at` nulo) y objetos de Storage huérfanos (imágenes quitadas del contenido, páginas borradas).
-- Pendiente arrastrado a la Fase 4: el editor da por hecho acceso de edición (hoy solo llegan miembros del workspace, que tienen `full_access`); con invitados por enlace, `view`/`comment` deben abrirlo en solo lectura. Borrar un bloque «Subpágina» no archiva la página (sigue en el árbol).
+- Pendiente (sin fase asignada): borrar un bloque «Subpágina» no archiva la página (sigue en el árbol); comentarios anclados a un fragmento del texto (hoy solo hay comentarios de página); el renderizado estático de las páginas publicadas ignora colores de texto y fondo; la imagen Docker de `apps/collab` no se ha podido construir en el entorno de desarrollo (Docker Hub y el espejo `public.ecr.aws` respondieron 429 al bajar `node:22-slim`; se puede cambiar con `--build-arg NODE_IMAGE=…`) y el despliegue en Fly.io está sin probar.
 - Conocido y aceptado: el bloque de código no tiene resaltado de sintaxis; con el menú «/» abierto BlockNote pone `aria-expanded` en el área editable y su lista no tiene nombre, y los `DropdownMenu` modales de Radix dan `aria-hidden-focus` mientras están abiertos (axe se pasa con los menús cerrados; revisar al actualizar dependencias).
 
 ## Forma de trabajar
@@ -31,7 +31,7 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 - **Pagos**: Stripe (Checkout, Customer Portal, webhooks idempotentes, Stripe Tax).
 - **Otros**: next-intl (es por defecto, sin prefijo, `localeCookie: false`), Zod 4, Upstash Ratelimit (limitador en memoria si no hay credenciales), Resend por REST (sin clave, los emails se escriben en el log), Sentry, PostHog (UE, solo con consentimiento), next-themes, dnd-kit core, cmdk, fractional-indexing.
 - **Datos en el cliente**: TanStack Query v5 (MIT) para las vistas de bases de datos (caché, invalidación por Realtime y actualizaciones optimistas). El resto de la app sigue leyendo en Server Components.
-- **Monorepo**: pnpm + Turborepo. Hoy: `apps/web`, `packages/db` (tipos generados), `packages/shared` (constantes, códigos de error y esquemas Zod compartidos), `packages/editor-schema` (tipos de bloque, validación del contenido, URLs seguras, portadas), `supabase/`. Llegarán `apps/collab` (F4) y `packages/config` si hace falta compartir configuración.
+- **Monorepo**: pnpm + Turborepo. Hoy: `apps/web`, `apps/collab` (servidor Hocuspocus), `packages/db` (tipos generados), `packages/shared` (constantes, códigos de error y esquemas Zod compartidos), `packages/editor-schema` (tipos de bloque, validación del contenido, URLs seguras, portadas, nombre del documento Yjs), `supabase/`. Llegará `packages/config` si hace falta compartir configuración.
 
 ### Decisiones tomadas en la Fase 1
 
@@ -70,6 +70,16 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 - **Bases de datos dentro de páginas**: el menú «/» («Base de datos») crea una base de datos hija y la enlaza con una tarjeta (bloque `subpage`, que ahora muestra el icono según `kind`). No hay bases de datos incrustadas en el editor (BlockNote pinta los bloques en otro árbol de React, sin los contextos de la app); queda para más adelante.
 - **Server Actions y next-intl**: dentro de una acción no se puede leer el idioma de la ruta (`next/root-params`); usar `getTranslations({ locale: routing.defaultLocale, namespace })`.
 
+### Decisiones tomadas en la Fase 4
+
+- **Colaboración**: `apps/collab` (Hocuspocus 4 + Yjs) con fragmento `document-store` y documento `page:<id>` (`collabDocumentName`). Verifica el JWT de Supabase con `auth.getClaims` (JWKS), comprueba el acceso con la RPC `collab_page_access` (solo `service_role`) al conectar y periódicamente mientras llegan mensajes, y abre en solo lectura con `view`/`comment`. Guarda con espera (2 s, máx. 10 s) por `collab_store_document`: `ydoc` (base64) + `blocks` y `plain_text` derivados y validados con `packages/editor-schema`. Las páginas de la Fase 2 se migran desde `blocks` al abrirlas por primera vez; si el contenido no se puede leer, **no** se sustituye por un documento vacío (se rechaza la conexión). Límite de conexiones por IP (`fly-client-ip`), orígenes permitidos (`COLLAB_ALLOWED_ORIGINS`) y logs JSON sin tokens ni contenido. Despliegue: `apps/collab/fly.toml` (Frankfurt, una máquina; varias necesitarían la extensión Redis).
+- **El cliente ya no guarda contenido**: se revocó `save_page_content` a `authenticated` y desapareció el `Autosaver`. `CollabSession` (`features/collab/session.ts`, sin React, leído con `useSyncExternalStore`) envuelve el `HocuspocusProvider`; el estado («Guardando», «Guardado», «Sin conexión», «Solo lectura», error) sale de los avisos *stateless* del servidor (`saved`/`save_failed`). Cursores y presencia con el *awareness* de Yjs (color estable por usuario, `PresenceList` con nombre accesible «Personas en esta página»). Extensión `paragraphBelowBlock`: Enter/↓ en un bloque sin texto (subpágina, imagen, divisor) crea un párrafo debajo (sin ella se perdía la primera tecla).
+- **Accesos**: `my_page_access` (nivel propio) y `list_shared_with_me`. Los miembros entran por `/w/<slug>/p/<id>`; los invitados por `/p/<id>` (layout `(guest)` con la barra «Compartido conmigo», ruta `/compartido`). `/w` lleva al primer workspace, si no a `/compartido` si hay algo compartido, si no al onboarding. `PageScreen` pinta la página para ambos; los enlaces internos usan `pageHrefPrefix` en vez del slug. Sin `edit` todo es de solo lectura (título, editor, propiedades de fila, vistas de base de datos); el servidor de colaboración y la BD lo imponen igualmente.
+- **Compartir** (`ShareDialog`, solo con `full_access`): invitar por email a alguien con cuenta (`share_page_with_email`, límite `max_guests` del plan, email por Resend), cambiar o quitar el acceso de cada invitado, enlaces de invitación con nivel (`/s/<token>`, el token lo genera la BD; se canjean con sesión por `redeem_share_link`) y «Publicar en la web» (un enlace anónimo por página). Los invitados nunca tienen `full_access`.
+- **Página publicada** `/s/<token>`: si el enlace es anónimo se pinta en el servidor sin sesión (`get_shared_page` + `StaticBlocks`, solo enlaces seguros, imágenes por `/api/files/<id>?s=<token>` con `get_shared_file` y la clave secreta), `noindex`, ruta desde la raíz publicada y subpáginas publicadas. Si exige sesión, muestra la tarjeta «Te han invitado a una página». Al despublicar deja de verse al momento.
+- **Comentarios** (`CommentsPanel`): hilos de página con respuestas, edición y borrado de los propios, reacciones (6 emojis fijos), resolver/reabrir y «Mostrar resueltos». Lectura por la RPC `list_page_comments`; escrituras por Server Actions (límite `comment` 60/min) con privilegios por columna y triggers (autor, fechas, quién resolvió). Realtime: `comments_changed` por el canal privado `page:<id>` (solo ids). Comentar exige `comment`; los de solo lectura ven los comentarios. El panel se monta con `createPortal` (el `backdrop-blur` de la cabecera rompe `position: fixed`).
+- **E2E**: Playwright arranca también `apps/collab` (lee `apps/collab/.env`). Cada contexto del navegador envía su propia `x-forwarded-for` (`giveOwnClientIp`), porque la suite entera supera el límite de inicios de sesión por IP. Sin `RESEND_API_KEY` los emails de la app no se envían (solo los de Supabase llegan a Mailpit): el E2E abre `/p/<id>` directamente. En solo lectura, el contenido del editor tiene rol `document` (no `textbox`).
+
 ## Reglas de base de datos (obligatorias)
 
 - **RLS activado en todas las tablas** de `public`, en la misma migración que crea la tabla, con su test pgTAP en `supabase/tests/`.
@@ -103,21 +113,21 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 | `pnpm db:test` | Tests pgTAP (`supabase/tests/`) |
 | `pnpm db:lint` | Linter del esquema (`plpgsql_check`) |
 | `pnpm db:types` | Regenera `packages/db/src/database.types.ts` |
-| `pnpm dev` | Web en `http://localhost:3000` |
+| `pnpm dev` | Web en `http://localhost:3000` y servidor de colaboración en `ws://localhost:1234` |
 | `pnpm build` · `pnpm --filter web start` | Build de producción y servidor |
 | `pnpm format` · `pnpm format:check` | Prettier |
 | `pnpm lint` · `pnpm typecheck` | ESLint y TypeScript |
 | `pnpm test` | Tests unitarios (Vitest) |
 | `pnpm test:e2e` | E2E (Playwright + axe) contra `pnpm start` |
 
-Arranque local: `cp apps/web/.env.example apps/web/.env.local` → `pnpm db:start` → copiar `SECRET_KEY` de `pnpm exec supabase status -o env` a `SUPABASE_SECRET_KEY` en `.env.local` (sin ella no se suben ni se ven imágenes) → `pnpm dev`. Los emails de confirmación e invitación se ven en Mailpit (`http://127.0.0.1:54324`).
+Arranque local: `cp apps/web/.env.example apps/web/.env.local` y `cp apps/collab/.env.example apps/collab/.env` → `pnpm db:start` → copiar `SECRET_KEY` de `pnpm exec supabase status -o env` a `SUPABASE_SECRET_KEY` en los dos archivos (sin ella no se suben ni se ven imágenes y el editor no conecta) → `pnpm dev`. Los emails de confirmación e invitación se ven en Mailpit (`http://127.0.0.1:54324`).
 
 Notas prácticas:
 
 - `supabase` es una devDependency: fuera de los scripts de pnpm usar `pnpm exec supabase …`. `supabase status -o env` da `API_URL`, `SECRET_KEY`, `PUBLISHABLE_KEY` y `MAILPIT_URL`.
 - `supabase migration new <nombre> </dev/null` (sin redirigir la entrada estándar se queda esperando en entornos no interactivos).
 - En el sandbox de Claude Code en la nube: `SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io` y `SUPABASE_TELEMETRY_DISABLED=1` para `db:start`.
-- E2E: necesitan Supabase local arrancado y `pnpm build` hecho; los usuarios de prueba se crean con la API de administración usando `SECRET_KEY` (de `supabase status`, no de `.env.local`) y los emails se leen de Mailpit. Si el Chromium instalado no coincide con Playwright 1.66: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium pnpm test:e2e`.
+- E2E: necesitan Supabase local arrancado, `pnpm build` hecho (también `pnpm --filter collab build`) y `apps/collab/.env`; los usuarios de prueba se crean con la API de administración usando `SECRET_KEY` (de `supabase status`, no de `.env.local`) y los emails se leen de Mailpit. Si el Chromium instalado no coincide con Playwright 1.66: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium pnpm test:e2e`.
 - E2E y Cache Components: Next mantiene la página anterior montada y oculta (`<Activity>`), así que hay que usar localizadores por rol (`getByRole`), que ignoran el contenido oculto.
 - E2E del editor (`e2e/editor.spec.ts`): para escribir al final, `editor.focus()` + `ControlOrMeta+End` (un `click()` puede caer en el enlace de una subpágina); `---` deja el divisor seleccionado y se pierde la tecla siguiente, así que se usa «/divisor»; axe se pasa con los menús cerrados. Las imágenes necesitan `SUPABASE_SECRET_KEY` en `.env.local`.
 - Google: crear credenciales OAuth, exportar `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID`/`_SECRET`, poner `"enabled": true` en `supabase/config.jsonc` y `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED=true`.

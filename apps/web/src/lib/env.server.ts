@@ -47,6 +47,12 @@ const serverEnvSchema = z.object({
   AI_FAKE: z
     .preprocess((v) => (v === "" ? undefined : v), z.enum(["true", "false"]).default("false"))
     .transform((v) => v === "true" && process.env.VERCEL_ENV !== "production"),
+  /** Stripe (billing). Without the secret key the upgrade buttons are hidden. */
+  STRIPE_SECRET_KEY: optional(z.string().regex(/^(sk|rk)_(test|live)_/)),
+  STRIPE_WEBHOOK_SECRET: optional(z.string().startsWith("whsec_")),
+  /** Recurring per-member prices of the Pro plan (monthly and yearly). */
+  STRIPE_PRICE_PRO_MONTHLY: optional(z.string().startsWith("price_")),
+  STRIPE_PRICE_PRO_YEARLY: optional(z.string().startsWith("price_")),
   /** Shared secret of the scheduled jobs (Vercel sends it as a Bearer token). */
   CRON_SECRET: optional(z.string().min(16)),
 });

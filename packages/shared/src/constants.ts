@@ -17,3 +17,10 @@ export const DISPLAY_NAME_MAX = 100;
 export const PASSWORD_MIN = 10;
 /** Days a page stays in the trash before it is purged. */
 export const TRASH_RETENTION_DAYS = 30;
+
+/**
+ * Pro plan prices shown in the app (EUR per member, VAT excluded). The real
+ * prices live in Stripe (`STRIPE_PRICE_PRO_*`): keep them in sync.
+ */
+export const PRO_PRICE_EUR = { month: 10, year: 96 } as const;
+export type BillingInterval = keyof typeof PRO_PRICE_EUR;

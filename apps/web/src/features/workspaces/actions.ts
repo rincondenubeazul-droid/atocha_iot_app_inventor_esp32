@@ -14,6 +14,7 @@ import {
 import { generateKeyBetween } from "fractional-indexing";
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { routing } from "@/i18n/routing";
@@ -30,6 +31,7 @@ import { env } from "@/lib/env";
 import { rateLimit } from "@/lib/ratelimit";
 import { routes } from "@/lib/routes";
 import { createClient } from "@/lib/supabase/server";
+import { syncSeats } from "@/features/billing/stripe-sync";
 import { getMyProfile } from "./queries";
 
 type DbError = { code?: string | null; message?: string | null };
@@ -252,6 +254,7 @@ export async function removeMemberAction(
     p_user_id: parsed.data.userId,
   });
   if (error) return fail(dbError(error));
+  after(() => syncSeats(parsed.data.workspaceId));
   refresh();
   return { ok: true, data: undefined };
 }
@@ -285,6 +288,7 @@ export async function leaveWorkspaceAction(input: { workspaceId: string }): Prom
     p_workspace_id: parsed.data.workspaceId,
   });
   if (error) return fail(dbError(error));
+  after(() => syncSeats(parsed.data.workspaceId));
   redirect(`${routes.workspaces}?aviso=salida`);
 }
 
@@ -338,6 +342,7 @@ export async function acceptInvitationAction(
     p_token: parsed.data,
   });
   if (error || !workspaceId) return { status: "error", message: dbError(error ?? {}) };
+  after(() => syncSeats(workspaceId));
 
   const { data: workspace } = await supabase
     .from("workspaces")

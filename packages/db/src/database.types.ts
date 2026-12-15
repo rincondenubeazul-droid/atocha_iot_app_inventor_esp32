@@ -1217,6 +1217,18 @@ export type Database = {
       leave_workspace: { Args: { p_workspace_id: string }; Returns: undefined };
       list_page_comments: { Args: { p_page_id: string }; Returns: Json };
       list_page_shares: { Args: { p_page_id: string }; Returns: Json };
+      list_shared_with_me: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          access: Database["public"]["Enums"]["page_access"];
+          icon: string;
+          id: string;
+          kind: Database["public"]["Enums"]["page_kind"];
+          shared_at: string;
+          title: string;
+          workspace_name: string;
+        }[];
+      };
       list_trash: {
         Args: { p_workspace_id: string };
         Returns: {
@@ -1239,6 +1251,10 @@ export type Database = {
           page_id: string;
           similarity: number;
         }[];
+      };
+      my_page_access: {
+        Args: { p_page_id: string };
+        Returns: Database["public"]["Enums"]["page_access"];
       };
       query_database_rows: {
         Args: {

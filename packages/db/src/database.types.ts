@@ -1157,6 +1157,42 @@ export type Database = {
     };
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: string };
+      ai_claim_index_batch: {
+        Args: { p_limit: number; p_workspace_id?: string };
+        Returns: {
+          content_hash: string;
+          page_id: string;
+          plain_text: string;
+          title: string;
+          workspace_id: string;
+        }[];
+      };
+      ai_release_index: { Args: { p_page_id: string }; Returns: undefined };
+      ai_reserve_credits: { Args: { p_credits: number; p_workspace_id: string }; Returns: number };
+      ai_settle_credits: {
+        Args: {
+          p_cache_read_tokens: number;
+          p_credits: number;
+          p_feature: Database["public"]["Enums"]["ai_feature"];
+          p_input_tokens: number;
+          p_model: string;
+          p_output_tokens: number;
+          p_reserved: number;
+          p_user_id: string;
+          p_workspace_id: string;
+        };
+        Returns: undefined;
+      };
+      ai_store_page_chunks: {
+        Args: {
+          p_chunks: Json;
+          p_content_hash: string;
+          p_model: string;
+          p_page_id: string;
+          p_tokens: number;
+        };
+        Returns: boolean;
+      };
       change_property_type: {
         Args: { p_property_id: string; p_type: Database["public"]["Enums"]["property_type"] };
         Returns: undefined;
@@ -1248,8 +1284,20 @@ export type Database = {
         Returns: {
           chunk_index: number;
           content: string;
+          icon: string;
           page_id: string;
           similarity: number;
+          title: string;
+        }[];
+      };
+      match_pages_by_text: {
+        Args: { p_match_count?: number; p_query: string; p_workspace_id: string };
+        Returns: {
+          content: string;
+          icon: string;
+          page_id: string;
+          similarity: number;
+          title: string;
         }[];
       };
       my_page_access: {

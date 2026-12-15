@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* BlockNote's shadcn skin uses Tailwind classes from its package. */
+@source "../../node_modules/@blocknote/shadcn";
+
 @custom-variant dark (&:is(.dark *));
 
 /* Design tokens. Own palette: warm neutrals + teal accent (AA contrast checked on text). */
@@ -100,5 +103,54 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* Block editor (BlockNote). Its UI uses the same tokens as the rest of the app. */
+.bn-shadcn * {
+  @apply border-border outline-ring/50;
+}
+.bn-root.orbi-editor,
+.bn-root.orbi-editor[data-color-scheme] {
+  --bn-text-color-primary: var(--foreground);
+  --bn-text-color-muted: var(--muted-foreground);
+  --bn-font-family-default: var(--font-sans);
+}
+.orbi-editor .bn-editor {
+  background-color: transparent;
+}
+/* Links use the text colour with a soft underline (the browser default blue fails contrast in dark mode). */
+.bn-root.orbi-editor .bn-editor a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-underline-offset: 0.2em;
+}
+.bn-root.orbi-editor [data-content-type="subpage"] a {
+  text-decoration: none;
+}
+/* Headings inside the page stay below the page title (text-4xl). */
+.orbi-editor [data-content-type="heading"] {
+  --level: 1.875em;
+}
+.orbi-editor [data-content-type="heading"][data-level="2"] {
+  --level: 1.5em;
+}
+.orbi-editor [data-content-type="heading"][data-level="3"] {
+  --level: 1.25em;
+}
+.orbi-editor [data-prev-level="1"] {
+  --prev-level: 1.875em;
+}
+.orbi-editor [data-prev-level="2"] {
+  --prev-level: 1.5em;
+}
+.orbi-editor [data-prev-level="3"] {
+  --prev-level: 1.25em;
+}
+@media (width < 48rem) {
+  /* No hover side menu on small screens: align the text with the title. */
+  .orbi-editor .bn-editor {
+    padding-inline: 0;
   }
 }

@@ -65,6 +65,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   transpilePackages: ["@repo/shared", "@repo/db", "@repo/editor-schema"],
+  experimental: {
+    // Page documents are saved through a Server Action (up to 1.5 MiB of JSON).
+    serverActions: { bodySizeLimit: "2mb" },
+  },
   turbopack: {
     rules: {
       "*.css": {

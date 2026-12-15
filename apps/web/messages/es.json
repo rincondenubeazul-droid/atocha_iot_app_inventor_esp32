@@ -165,12 +165,40 @@
   "page": {
     "titlePlaceholder": "Sin título",
     "titleLabel": "Título de la página",
-    "editorComingSoon": "El editor de bloques llega en la Fase 2. De momento puedes crear, renombrar, mover y organizar páginas.",
     "notFound": "Esta página no existe o no tienes acceso.",
     "archivedBanner": "Esta página está en la papelera.",
     "restore": "Restaurar",
     "breadcrumbs": "Ruta de la página",
     "privateBadge": "Privada"
+  },
+  "editor": {
+    "loading": "Cargando el editor…",
+    "unreadable": "No se ha podido abrir el contenido de esta página para editarlo. No se ha modificado nada; si el problema continúa, escríbenos.",
+    "status": {
+      "unsaved": "Cambios sin guardar",
+      "saving": "Guardando…",
+      "saved": "Guardado",
+      "retrying": "No se ha podido guardar. Reintentando…",
+      "error": "No se ha podido guardar",
+      "conflict": "Conflicto de versiones",
+      "retry": "Reintentar"
+    },
+    "conflict": {
+      "title": "Esta página ha cambiado en otra pestaña o la ha editado otra persona.",
+      "description": "Elige qué versión quieres conservar. Si cargas la más reciente, se perderán los cambios que no se han guardado aquí.",
+      "loadLatest": "Cargar la versión más reciente",
+      "keepMine": "Mantener mis cambios"
+    },
+    "slash": {
+      "group": "Páginas",
+      "subpage": "Subpágina",
+      "subpageHint": "Crea una página dentro de esta",
+      "subpageAliases": "pagina,página,subpagina,page,hija"
+    },
+    "subpage": {
+      "unavailable": "Página no disponible",
+      "archived": "En la papelera"
+    }
   },
   "search": {
     "title": "Buscar páginas",
@@ -597,6 +625,8 @@
     "id": "Identificador no válido.",
     "token": "Enlace no válido.",
     "position": "Posición no válida.",
-    "path": "Ruta no válida."
+    "path": "Ruta no válida.",
+    "icon": "Elige un emoji.",
+    "cover": "Portada no válida."
   }
 }

@@ -6,6 +6,10 @@ import { notFound } from "next/navigation";
 import { Fragment, Suspense } from "react";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { ContentSkeleton } from "@/components/feedback/content-skeleton";
+import { EditorSessionProvider } from "@/features/editor/components/editor-session";
+import { PageEditor } from "@/features/editor/components/page-editor";
+import { SaveStatus } from "@/features/editor/components/save-status";
+import { getPageContent, getSubpages } from "@/features/editor/queries";
 import { PageIcon } from "@/features/pages/components/page-icon";
 import { PageTitle } from "@/features/pages/components/page-title";
 import { RestoreBanner } from "@/features/pages/components/restore-banner";
@@ -55,12 +59,15 @@ async function PageContent({ params }: Pick<Props, "params">) {
   const data = await loadPage(slug, pageId);
   if (!data) notFound();
   const { workspace, page } = data;
-  const t = await getTranslations();
+  const [t, content] = await Promise.all([getTranslations(), getPageContent(page.id)]);
+  if (!content) notFound();
+  const subpages = await getSubpages(page.id, content.blocks ?? []);
   const untitled = t("common.untitled");
+  const archived = page.archivedAt !== null;
 
   return (
-    <>
-      <PageHeader>
+    <EditorSessionProvider>
+      <PageHeader actions={<SaveStatus />}>
         <nav aria-label={t("page.breadcrumbs")} className="min-w-0">
           <ol className="flex min-w-0 items-center gap-1 text-muted-foreground">
             {page.ancestors.map((ancestor) => (
@@ -93,13 +100,20 @@ async function PageContent({ params }: Pick<Props, "params">) {
           </span>
         ) : null}
       </PageHeader>
-      {page.archivedAt ? <RestoreBanner pageId={page.id} /> : null}
+      {archived ? <RestoreBanner pageId={page.id} /> : null}
       <article className="mx-auto grid w-full max-w-3xl gap-6 px-6 py-12">
-        <PageTitle pageId={page.id} title={page.title} readOnly={page.archivedAt !== null} />
-        <p className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">
-          {t("page.editorComingSoon")}
-        </p>
+        <PageTitle pageId={page.id} title={page.title} readOnly={archived} />
+        <PageEditor
+          key={page.id}
+          pageId={page.id}
+          workspaceId={workspace.id}
+          workspaceSlug={workspace.slug}
+          initialBlocks={content.blocks}
+          initialVersion={content.version}
+          subpages={subpages}
+          editable={!archived}
+        />
       </article>
-    </>
+    </EditorSessionProvider>
   );
 }

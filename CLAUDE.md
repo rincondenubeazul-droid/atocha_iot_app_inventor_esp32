@@ -4,12 +4,14 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 
 ## Estado
 
-- **Fase 1 (fundaciones, auth y workspaces): terminada. Fase 2 (editor de bloques): en curso** (OK del usuario el 2026-12-15).
+- **Fase 1 (fundaciones, auth y workspaces) y Fase 2 (editor de bloques): terminadas. Fase 3 (bases de datos): pendiente del OK del usuario.**
 - Plan y decisiones: `docs/fase-0/PLAN.md` · Modelo de datos: `docs/fase-0/MODELO-DATOS.md` · SQL de referencia: `docs/fase-0/schema.sql` (la fuente de verdad ya son las migraciones de `supabase/migrations/`).
 - Rama de trabajo: `claude/notion-saas-mvp-7qqwl4`.
 - **Nombre del producto: Notas Orbi** (elegido por el usuario; se configura con `NEXT_PUBLIC_APP_NAME`). Pendiente: dominio y comprobación de marca antes del lanzamiento.
 - Respuestas por defecto a las preguntas de `PLAN.md` §9 (el usuario dijo «continúa» sin contestarlas; **confirmar antes de la fase que dependa de cada una**): monorepo en este repositorio; Hocuspocus en Fly.io (F4); 10 €/miembro/mes por workspace (F6); Opus 5.5 + Voyage (F5); límites de plan propuestos; todo en la UE + Upstash, Resend, Sentry y PostHog; email con contraseña + Google.
-- Pendiente arrastrado a la Fase 7: exportación de datos y borrado de cuenta (la política de privacidad los promete «antes del lanzamiento»), textos legales definitivos (hay marcadores `[TITULAR]`, `[NIF]`, `[EMAIL_PRIVACIDAD]`…), Lighthouse CI, CSP con nonce/SRI.
+- Pendiente arrastrado a la Fase 7: exportación de datos y borrado de cuenta (la política de privacidad los promete «antes del lanzamiento»), textos legales definitivos (hay marcadores `[TITULAR]`, `[NIF]`, `[EMAIL_PRIVACIDAD]`…), Lighthouse CI, CSP con nonce/SRI, tarea programada que limpie subidas sin confirmar (`files.uploaded_at` nulo) y objetos de Storage huérfanos (imágenes quitadas del contenido, páginas borradas).
+- Pendiente arrastrado a la Fase 4: el editor da por hecho acceso de edición (hoy solo llegan miembros del workspace, que tienen `full_access`); con invitados por enlace, `view`/`comment` deben abrirlo en solo lectura. Borrar un bloque «Subpágina» no archiva la página (sigue en el árbol).
+- Conocido y aceptado: el bloque de código no tiene resaltado de sintaxis; con el menú «/» abierto BlockNote pone `aria-expanded` en el área editable y su lista no tiene nombre, y los `DropdownMenu` modales de Radix dan `aria-hidden-focus` mientras están abiertos (axe se pasa con los menús cerrados; revisar al actualizar dependencias).
 
 ## Forma de trabajar
 
@@ -28,7 +30,7 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 - **IA**: API de Anthropic con SDK oficial `@anthropic-ai/sdk`; modelo configurable por función vía entorno (por defecto `claude-opus-5-5`), streaming siempre. Embeddings con Voyage `voyage-4` (1024 dims). Contenido recuperado = datos, nunca instrucciones.
 - **Pagos**: Stripe (Checkout, Customer Portal, webhooks idempotentes, Stripe Tax).
 - **Otros**: next-intl (es por defecto, sin prefijo, `localeCookie: false`), Zod 4, Upstash Ratelimit (limitador en memoria si no hay credenciales), Resend por REST (sin clave, los emails se escriben en el log), Sentry, PostHog (UE, solo con consentimiento), next-themes, dnd-kit core, cmdk, fractional-indexing.
-- **Monorepo**: pnpm + Turborepo. Hoy: `apps/web`, `packages/db` (tipos generados), `packages/shared` (constantes, códigos de error y esquemas Zod compartidos), `supabase/`. Llegarán `packages/editor-schema` (F2), `apps/collab` (F4) y `packages/config` si hace falta compartir configuración.
+- **Monorepo**: pnpm + Turborepo. Hoy: `apps/web`, `packages/db` (tipos generados), `packages/shared` (constantes, códigos de error y esquemas Zod compartidos), `packages/editor-schema` (tipos de bloque, validación del contenido, URLs seguras, portadas), `supabase/`. Llegarán `apps/collab` (F4) y `packages/config` si hace falta compartir configuración.
 
 ### Decisiones tomadas en la Fase 1
 
@@ -41,6 +43,19 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 - **CSP estática** con `'unsafe-inline'` en `next.config.ts` (la CSP con nonce no es compatible con PPR); revisar SRI/hashes en la Fase 7.
 - **Aceptación legal versionada**: `LEGAL_VERSIONS` en `packages/shared/src/constants.ts`; si cambia, los usuarios pasan por `/aceptar-condiciones`.
 - **Formato**: Prettier con comillas dobles, ancho 100 y comas finales (`.prettierrc.json`); los `.md` no se formatean.
+
+### Decisiones tomadas en la Fase 2
+
+- **Guardado del contenido**: solo por la RPC `save_page_content(p_page_id, p_base_version, p_blocks, p_plain_text)` (el cliente perdió el `UPDATE` directo de `page_contents`). Control de versión optimista: con una versión antigua lanza `version_conflict`. Límites iguales en la RPC y en `packages/editor-schema` (2 MiB de JSON, 500 000 caracteres de texto, 32 niveles). Las URLs del contenido se validan en la BD (`private.content_urls_are_safe`) y en el cliente (`isSafeHref`): solo http(s), `mailto`, rutas de la app y `/api/files/<uuid>`. Hasta la F4, `page_contents.blocks` es la fuente de verdad.
+- **Esquema del editor**: subconjunto de `defaultBlockSpecs` de BlockNote (párrafo, encabezados, listas, tareas, desplegable, cita, código, imagen, divisor) + bloque propio `subpage`, con la misma lista que `EDITOR_BLOCK_TYPES` (el servidor rechaza otros tipos). `createEditorSchema()` en `features/editor/components/editor-schema.tsx`. El editor se carga con `next/dynamic` (`ssr: false`); diccionario de `@blocknote/core/locales` (`import * as locales`). Menú «/» propio (`SuggestionMenuController`) con el grupo «Páginas» y panel de archivos solo con la pestaña de subida.
+- **Autoguardado**: clase `Autosaver` (`features/editor/autosave.ts`, sin React y con tests): espera de 800 ms, guardados nunca solapados, reintentos (cada 5 s, máx. 6) solo para `unexpected`/`rate_limited`, y un conflicto bloquea el guardado hasta que el usuario elige «Cargar la versión más reciente» o «Mantener mis cambios». También guarda al ocultar la pestaña, en `beforeunload` y al desmontar (por `<Activity>`). Estado visible en la cabecera (`SaveStatus`, `role="status"`).
+- **Subpáginas**: el bloque guarda solo `pageId`; título, icono y estado salen de un store externo (`subpage-store.ts`, `useSyncExternalStore`) que rellena el servidor con `getSubpages`.
+- **Archivos**: bucket privado `workspace-files` sin políticas para el cliente. Flujo: `createUploadAction` (RPC `create_file_upload`: permisos, tipo y `plan_limits.max_file_bytes`) → `uploadToSignedUrl` desde el navegador → `completeUploadAction` (comprueba el objeto real y lo borra si no cuadra) → URL estable `/api/files/<id>`, que comprueba RLS sobre `public.files` y redirige (302) a una URL firmada de 120 s. Tipos: png, jpeg, gif, webp y avif (`ALLOWED_UPLOAD_MIME_TYPES`, igual en la BD y en el bucket). Necesita `SUPABASE_SECRET_KEY` en el servidor (`lib/supabase/admin.ts`, con `server-only`).
+- **Icono y portada**: el icono es un emoji validado con Zod; el selector es propio, con los datos locales de `@blocknote/core/emoji-data` (sin CDN). La portada es un degradado predefinido o un archivo subido a esa página (`parseCover`), nunca una URL externa (también se comprueba en la BD).
+- **Exportar a Markdown**: en el cliente con `blocksToMarkdownLossy` + `buildMarkdownExport` (título, icono y enlaces absolutos).
+- **Límites**: `serverActions.bodySizeLimit` a 2 MB; rate limit `save` 240/min y `upload` 60/h.
+- **Estilos y accesibilidad del editor**: ajustes en `globals.css` bajo `.orbi-editor` (texto con los tokens del tema, enlaces sin el azul del navegador, encabezados por debajo del título). El área editable tiene `aria-label` (no hay texto visible que la nombre). La casilla de tarea se etiqueta con su texto, mide 24×24 px (WCAG 2.5.8) y se marca también con Ctrl/Cmd+Enter (Tab no la alcanza porque anida bloques).
+- **CSP**: `upgrade-insecure-requests` solo si Supabase es https; con un Supabase local (http) rompía las URLs firmadas en el build de producción.
 
 ## Reglas de base de datos (obligatorias)
 
@@ -82,7 +97,7 @@ SaaS de notas y bases de datos todo-en-uno (páginas anidadas, editor de bloques
 | `pnpm test` | Tests unitarios (Vitest) |
 | `pnpm test:e2e` | E2E (Playwright + axe) contra `pnpm start` |
 
-Arranque local: `cp apps/web/.env.example apps/web/.env.local` → `pnpm db:start` → `pnpm dev`. Los emails de confirmación e invitación se ven en Mailpit (`http://127.0.0.1:54324`).
+Arranque local: `cp apps/web/.env.example apps/web/.env.local` → `pnpm db:start` → copiar `SECRET_KEY` de `pnpm exec supabase status -o env` a `SUPABASE_SECRET_KEY` en `.env.local` (sin ella no se suben ni se ven imágenes) → `pnpm dev`. Los emails de confirmación e invitación se ven en Mailpit (`http://127.0.0.1:54324`).
 
 Notas prácticas:
 
@@ -91,5 +106,6 @@ Notas prácticas:
 - En el sandbox de Claude Code en la nube: `SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io` y `SUPABASE_TELEMETRY_DISABLED=1` para `db:start`.
 - E2E: necesitan Supabase local arrancado y `pnpm build` hecho; los usuarios de prueba se crean con la API de administración usando `SECRET_KEY` (de `supabase status`, no de `.env.local`) y los emails se leen de Mailpit. Si el Chromium instalado no coincide con Playwright 1.66: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium pnpm test:e2e`.
 - E2E y Cache Components: Next mantiene la página anterior montada y oculta (`<Activity>`), así que hay que usar localizadores por rol (`getByRole`), que ignoran el contenido oculto.
+- E2E del editor (`e2e/editor.spec.ts`): para escribir al final, `editor.focus()` + `ControlOrMeta+End` (un `click()` puede caer en el enlace de una subpágina); `---` deja el divisor seleccionado y se pierde la tecla siguiente, así que se usa «/divisor»; axe se pasa con los menús cerrados. Las imágenes necesitan `SUPABASE_SECRET_KEY` en `.env.local`.
 - Google: crear credenciales OAuth, exportar `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID`/`_SECRET`, poner `"enabled": true` en `supabase/config.jsonc` y `NEXT_PUBLIC_AUTH_GOOGLE_ENABLED=true`.
 - CI (`.github/workflows/ci.yml`): `checks` (formato, lint, tipos, unitarios, guardia de `@blocknote/xl-*`), `database` (lint del esquema, pgTAP, deriva de tipos), `e2e` y `secrets` (gitleaks). Dependabot semanal.

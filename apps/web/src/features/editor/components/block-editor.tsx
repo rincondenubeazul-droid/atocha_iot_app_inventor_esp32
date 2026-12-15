@@ -8,7 +8,10 @@ import {
   type DefaultReactSuggestionItem,
   type FilePanelProps,
   FilePanelController,
+  FormattingToolbar,
+  FormattingToolbarController,
   getDefaultReactSlashMenuItems,
+  getFormattingToolbarItems,
   SuggestionMenuController,
   UploadTab,
   useComponentsContext,
@@ -17,12 +20,13 @@ import {
 } from "@blocknote/react";
 import { BlockNoteView } from "@blocknote/shadcn";
 import { isSafeHref } from "@repo/editor-schema";
-import { DatabaseIcon, FileTextIcon } from "lucide-react";
+import { DatabaseIcon, FileTextIcon, ListCollapseIcon, PenLineIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useMessage } from "@/components/forms/use-message";
+import { AiResultPanel, AiToolbarMenu, useEditorAi } from "@/features/ai/components/editor-ai";
 import type { CollabSession } from "@/features/collab/session";
 import { createDatabaseAction } from "@/features/databases/actions";
 import { EditorLoading } from "@/features/editor/components/editor-loading";
@@ -51,6 +55,10 @@ export type BlockEditorProps = {
   pageHrefPrefix: string;
   /** The user may edit (the server may still open the document read-only). */
   editable: boolean;
+  /** AI writing actions are available (configured, and the user is a workspace member). */
+  ai: boolean;
+  /** Page title when it opened, for "continue writing". */
+  title: string;
 };
 
 /**
@@ -91,6 +99,8 @@ function CollaborativeEditor({
   workspaceId,
   pageHrefPrefix,
   editable,
+  ai,
+  title,
   session,
 }: BlockEditorProps & { session: CollabSession }) {
   const t = useTranslations("editor");
@@ -190,10 +200,51 @@ function CollaborativeEditor({
     [t, insertSubpage],
   );
 
+  const assistant = useEditorAi(editor, pageId, title);
+  const runAi = assistant.run;
+  const tAi = useTranslations("ai.slash");
+  const aiItems = useMemo<DefaultReactSuggestionItem[]>(
+    () =>
+      ai
+        ? [
+            {
+              title: tAi("continue"),
+              subtext: tAi("continueHint"),
+              aliases: tAi("continueAliases").split(","),
+              group: tAi("group"),
+              icon: <PenLineIcon size={18} aria-hidden />,
+              onItemClick: () => void runAi({ action: "continue" }),
+            },
+            {
+              title: tAi("summarize"),
+              subtext: tAi("summarizeHint"),
+              aliases: tAi("summarizeAliases").split(","),
+              group: tAi("group"),
+              icon: <ListCollapseIcon size={18} aria-hidden />,
+              onItemClick: () => void runAi({ action: "summarize", scope: "page" }),
+            },
+          ]
+        : [],
+    [ai, tAi, runAi],
+  );
+
   const getSlashItems = useCallback(
     async (query: string) =>
-      filterSuggestionItems([...getDefaultReactSlashMenuItems(editor), ...pageItems], query),
-    [editor, pageItems],
+      filterSuggestionItems(
+        [...getDefaultReactSlashMenuItems(editor), ...pageItems, ...aiItems],
+        query,
+      ),
+    [editor, pageItems, aiItems],
+  );
+
+  const Toolbar = useCallback(
+    () => (
+      <FormattingToolbar>
+        {ai ? <AiToolbarMenu key="ai" onRun={(request) => void runAi(request)} /> : null}
+        {getFormattingToolbarItems()}
+      </FormattingToolbar>
+    ),
+    [ai, runAi],
   );
 
   return (
@@ -204,11 +255,22 @@ function CollaborativeEditor({
         theme={resolvedTheme === "dark" ? "dark" : "light"}
         slashMenu={false}
         filePanel={false}
+        formattingToolbar={false}
         className="orbi-editor md:-mx-[54px]"
       >
         <SuggestionMenuController triggerCharacter="/" getItems={getSlashItems} />
         <FilePanelController filePanel={ImageUploadPanel} />
+        <FormattingToolbarController formattingToolbar={Toolbar} />
       </BlockNoteView>
+      {assistant.state ? (
+        <AiResultPanel
+          state={assistant.state}
+          onApply={assistant.apply}
+          onStop={assistant.stop}
+          onDiscard={assistant.discard}
+          onRetry={assistant.retry}
+        />
+      ) : null}
     </div>
   );
 }

@@ -37,6 +37,16 @@ export async function PlanUsage({ usage }: { usage: WorkspaceUsage }) {
               : t("usagePages", { count: usage.pages, limit: usage.max_pages })
           }
         />
+        <UsageMeter
+          label={t("aiCreditsLabel")}
+          value={usage.ai_credits_used}
+          max={usage.ai_credits_limit}
+          text={t("usageAiCredits", {
+            count: usage.ai_credits_used,
+            limit: usage.ai_credits_limit,
+          })}
+          detail={t("aiCreditsDetail")}
+        />
       </dl>
       {usage.plan === "free" ? (
         <p className="text-xs text-muted-foreground">{t("upgradeSoon")}</p>

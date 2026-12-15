@@ -87,6 +87,7 @@ jobs:
             echo "SUPABASE_SECRET_KEY=$SECRET_KEY"
             echo "NEXT_PUBLIC_SITE_URL=http://localhost:3000"
             echo "NEXT_PUBLIC_COLLAB_URL=ws://localhost:1234"
+            echo "AI_FAKE=true"
           } > apps/web/.env.local
           {
             echo "SUPABASE_URL=$API_URL"

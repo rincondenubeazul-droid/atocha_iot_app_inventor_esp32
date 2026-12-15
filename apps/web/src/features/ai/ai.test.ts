@@ -6,6 +6,7 @@ import { creditsFor, reservationFor } from "@/features/ai/pricing";
 import { asData, chatUserTurn, summarizePrompt } from "@/features/ai/prompts";
 import { aiEventSchema } from "@/features/ai/schemas";
 import { groupSources } from "@/features/ai/sources";
+import { parseMarkdown } from "@/features/ai/markdown";
 
 const usage = (input: number, output: number) => ({
   inputTokens: input,
@@ -140,5 +141,35 @@ describe("aiEventSchema", () => {
       text: "Hola",
     });
     expect(aiEventSchema.safeParse({ type: "done", credits: -1 }).success).toBe(false);
+  });
+});
+
+describe("parseMarkdown", () => {
+  it("parses the AI's Markdown subset without any HTML", () => {
+    const blocks = parseMarkdown(
+      "## Plan\n\nEmpieza en **marzo** [1].\n\n- uno\n- *dos*\n1. a\n2. `b`\n<script>alert(1)</script>",
+    );
+    expect(blocks.map((b) => b.type)).toEqual([
+      "heading",
+      "paragraph",
+      "list",
+      "list",
+      "paragraph",
+    ]);
+    expect(blocks[1]).toEqual({
+      type: "paragraph",
+      content: [
+        { type: "text", text: "Empieza en " },
+        { type: "strong", text: "marzo" },
+        { type: "text", text: " " },
+        { type: "cite", n: 1 },
+        { type: "text", text: "." },
+      ],
+    });
+    // Raw HTML stays plain text (rendered escaped by React).
+    expect(blocks.at(-1)).toEqual({
+      type: "paragraph",
+      content: [{ type: "text", text: "<script>alert(1)</script>" }],
+    });
   });
 });

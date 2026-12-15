@@ -131,7 +131,8 @@
       "member": "Miembro"
     },
     "metaTitle": "Inicio",
-    "sharedWithMe": "Compartido conmigo"
+    "sharedWithMe": "Compartido conmigo",
+    "ai": "Preguntar a la IA"
   },
   "sidebar": {
     "label": "Barra lateral",
@@ -327,7 +328,10 @@
     "pendingCount": "{count, plural, one {# invitación pendiente} other {# invitaciones pendientes}}",
     "upgradeSoon": "Los planes de pago llegan en la Fase 6.",
     "metaTitle": "Ajustes",
-    "pagesLabel": "Páginas"
+    "pagesLabel": "Páginas",
+    "aiCreditsLabel": "Créditos de IA este mes",
+    "usageAiCredits": "{count} de {limit} créditos",
+    "aiCreditsDetail": "Se renuevan el día 1 de cada mes. Cada acción gasta según su longitud."
   },
   "invitation": {
     "title": "Invitación a {workspace}",
@@ -959,5 +963,68 @@
     "loadError": "No se pudieron cargar los comentarios.",
     "empty": "Todavía no hay comentarios en esta página.",
     "readOnly": "Puedes leer los comentarios, pero no añadir nuevos."
+  },
+  "ai": {
+    "toolbar": "IA",
+    "toolbarLabel": "Escribir con IA",
+    "styles": {
+      "improve": "Mejorar la redacción",
+      "fix": "Corregir ortografía y gramática",
+      "shorter": "Hacer más breve",
+      "formal": "Tono más formal",
+      "friendly": "Tono más cercano"
+    },
+    "summarizeSelection": "Resumir la selección",
+    "slash": {
+      "group": "IA",
+      "continue": "Continuar escribiendo",
+      "continueHint": "La IA sigue escribiendo desde aquí",
+      "continueAliases": "ia,ai,continuar,escribir,seguir",
+      "summarize": "Resumir la página",
+      "summarizeHint": "Añade un resumen de la página",
+      "summarizeAliases": "ia,ai,resumen,resumir,sumario"
+    },
+    "panel": {
+      "title": "Asistente de IA",
+      "actions": {
+        "rewrite": "Reescribir",
+        "summarize": "Resumen",
+        "continue": "Continuación"
+      },
+      "writing": "Escribiendo…",
+      "ready": "Respuesta lista. Elige qué hacer con ella.",
+      "replace": "Reemplazar",
+      "insertBelow": "Insertar debajo",
+      "discard": "Descartar",
+      "stop": "Detener",
+      "retry": "Reintentar",
+      "credits": "{credits, plural, one {# crédito} other {# créditos}}",
+      "disclaimer": "La IA puede equivocarse: revisa el texto antes de usarlo."
+    },
+    "emptySelection": "Selecciona algún texto para usar la IA.",
+    "tooLong": "El texto es demasiado largo para la IA (máximo 20 000 caracteres). Selecciona una parte.",
+    "limitHint": "Puedes ver el consumo en los ajustes del espacio de trabajo."
+  },
+  "aiChat": {
+    "title": "Preguntar a la IA",
+    "description": "Pregunta sobre el contenido de tus páginas. Las respuestas citan las páginas de las que salen y solo usan las que puedes leer.",
+    "history": "Conversaciones",
+    "newChat": "Nueva conversación",
+    "untitledChat": "Conversación sin título",
+    "deleteChat": "Borrar la conversación «{title}»",
+    "deleted": "Conversación borrada.",
+    "empty": "Aún no hay mensajes. Escribe tu pregunta abajo.",
+    "you": "Tú",
+    "assistant": "Asistente",
+    "thinking": "Buscando en tus páginas…",
+    "answered": "Respuesta lista.",
+    "questionLabel": "Tu pregunta",
+    "placeholder": "Por ejemplo: ¿qué decidimos sobre la campaña de marzo?",
+    "hint": "Intro para enviar · Mayús+Intro para una línea nueva. La IA puede equivocarse: comprueba las fuentes.",
+    "send": "Enviar",
+    "stop": "Detener",
+    "sources": "Fuentes",
+    "untitledPage": "Sin título",
+    "limitHint": "Puedes ver el consumo en los ajustes del espacio de trabajo."
   }
 }

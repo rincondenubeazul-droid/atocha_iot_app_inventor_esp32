@@ -1,6 +1,13 @@
 "use client";
 
-import { HomeIcon, PanelLeftCloseIcon, SettingsIcon, Trash2Icon, UsersIcon } from "lucide-react";
+import {
+  HomeIcon,
+  PanelLeftCloseIcon,
+  SettingsIcon,
+  SparklesIcon,
+  Trash2Icon,
+  UsersIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { useSidebar } from "@/components/app-shell/app-shell";
@@ -35,6 +42,7 @@ export function WorkspaceSidebar({
 
   const nav = [
     { href: routes.workspace(workspace.slug), label: t("workspace.home"), icon: HomeIcon },
+    { href: routes.ai(workspace.slug), label: t("workspace.ai"), icon: SparklesIcon },
     { href: routes.sharedWithMe, label: t("workspace.sharedWithMe"), icon: UsersIcon },
     { href: routes.settings(workspace.slug), label: t("workspace.settings"), icon: SettingsIcon },
     { href: routes.trash(workspace.slug), label: t("workspace.trash"), icon: Trash2Icon },

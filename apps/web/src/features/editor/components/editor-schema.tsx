@@ -130,3 +130,5 @@ export function createEditorSchema(labels: { task: string }) {
 
 export type EditorSchema = ReturnType<typeof createEditorSchema>;
 export type EditorPartialBlock = EditorSchema["PartialBlock"];
+export type EditorInstance = EditorSchema["BlockNoteEditor"];
+export type EditorBlock = EditorSchema["Block"];

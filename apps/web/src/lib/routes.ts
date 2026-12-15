@@ -14,6 +14,7 @@ export const routes = {
   page: (slug: string, pageId: string) => `/w/${slug}/p/${pageId}`,
   settings: (slug: string) => `/w/${slug}/ajustes`,
   trash: (slug: string) => `/w/${slug}/papelera`,
+  ai: (slug: string) => `/w/${slug}/ia`,
   invitation: (token: string) => `/invitacion/${token}`,
   /** A page opened by someone who is not a member of its workspace (a guest). */
   sharedPage: (pageId: string) => `/p/${pageId}`,

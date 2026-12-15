@@ -87,3 +87,28 @@ export async function linkFromEmail(to: string, pathPart: string): Promise<strin
   expect(href, `link with ${pathPart} in email to ${to}`).toBeTruthy();
   return href!;
 }
+
+/** Uses up the month's AI credits of a workspace (service role, PostgREST). */
+export async function exhaustAiCredits(workspaceSlug: string): Promise<void> {
+  const { apiUrl, secretKey } = supabaseStack();
+  const headers = { apikey: secretKey, "Content-Type": "application/json" };
+  const found = await fetch(
+    `${apiUrl}/rest/v1/workspaces?slug=eq.${encodeURIComponent(workspaceSlug)}&select=id`,
+    { headers },
+  );
+  const [workspace] = (await found.json()) as { id: string }[];
+  expect(workspace, "workspace by slug").toBeTruthy();
+  const now = new Date();
+  const periodStart = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}-01`;
+  const response = await fetch(`${apiUrl}/rest/v1/usage_counters`, {
+    method: "POST",
+    headers: { ...headers, Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify({
+      workspace_id: workspace!.id,
+      period_start: periodStart,
+      metric: "ai_credits",
+      value: 1_000_000,
+    }),
+  });
+  expect(response.ok, `usage_counters upsert: ${response.status}`).toBe(true);
+}

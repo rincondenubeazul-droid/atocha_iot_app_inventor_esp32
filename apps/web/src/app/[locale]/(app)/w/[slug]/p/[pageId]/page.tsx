@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { ContentSkeleton } from "@/components/feedback/content-skeleton";
 import { collabUser } from "@/features/collab/user";
+import { aiMode } from "@/features/ai/provider";
 import { PageScreen } from "@/features/pages/components/page-screen";
 import { getPage } from "@/features/pages/queries";
 import { getMyPageAccess } from "@/features/sharing/queries";
@@ -62,6 +63,7 @@ async function PageContent({ params }: Pick<Props, "params">) {
       access={access}
       user={collabUser(user, profile)}
       pageHrefPrefix={routes.page(workspace.slug, "")}
+      ai={aiMode() !== null}
     />
   );
 }

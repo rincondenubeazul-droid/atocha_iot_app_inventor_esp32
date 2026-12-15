@@ -109,6 +109,9 @@ const usageSchema = z.object({
   pending_invitations: z.number(),
   max_pages: z.number().nullable(),
   max_members: z.number().nullable(),
+  ai_credits_used: z.number(),
+  ai_credits_limit: z.number(),
+  ai_period_start: z.string(),
 });
 export type WorkspaceUsage = z.infer<typeof usageSchema>;
 

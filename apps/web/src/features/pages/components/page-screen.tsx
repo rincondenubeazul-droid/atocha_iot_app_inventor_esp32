@@ -30,6 +30,8 @@ type Props = {
    * (`/w/<slug>/p/`), the shared-page route for guests (`/p/`).
    */
   pageHrefPrefix: string;
+  /** AI writing actions in the editor (members only, when AI is configured). */
+  ai?: boolean;
 };
 
 /**
@@ -37,7 +39,7 @@ type Props = {
  * changed follows the user's access; the database and the collaboration server
  * enforce it anyway.
  */
-export async function PageScreen({ page, access, user, pageHrefPrefix }: Props) {
+export async function PageScreen({ page, access, user, pageHrefPrefix, ai = false }: Props) {
   const [t, content] = await Promise.all([getTranslations(), getPageContent(page.id)]);
   if (!content) notFound();
   const isDatabase = page.kind === "database";
@@ -124,6 +126,8 @@ export async function PageScreen({ page, access, user, pageHrefPrefix }: Props) 
               pageHrefPrefix={pageHrefPrefix}
               subpages={subpages}
               editable={editable}
+              ai={ai && editable}
+              title={page.title}
             />
           </div>
         )}

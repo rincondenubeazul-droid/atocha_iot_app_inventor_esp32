@@ -31,7 +31,8 @@ const upgradeInsecureRequests = !isDev && !supabaseOrigin?.startsWith("http:");
 /**
  * Static CSP (no nonce): Cache Components prerenders static shells, which cannot
  * carry a per-request nonce. Inline scripts are therefore allowed; everything else
- * is locked down. SRI-based hashes will be evaluated in Phase 7.
+ * is locked down. Reviewed in Phase 7: with `experimental.sri` and no 'unsafe-inline' the
+ * inline RSC payload scripts are blocked (they differ per page), so it stays.
  */
 const csp = [
   "default-src 'self'",
@@ -79,6 +80,9 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: "2mb" },
     // Tailwind output is small: inlining it removes the render-blocking stylesheet request.
     inlineCss: true,
+    // Integrity hashes on every chunk. They cannot replace 'unsafe-inline': the RSC payload
+    // goes in inline scripts that differ per page and prerendered shells cannot carry a nonce.
+    sri: { algorithm: "sha256" },
   },
   turbopack: {
     rules: {

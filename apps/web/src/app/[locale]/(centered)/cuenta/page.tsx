@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { SubmitButton } from "@/components/forms/submit-button";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { DeleteAccountForm } from "@/features/account/components/delete-account-form";
 import { PasswordEmailForm } from "@/features/account/components/password-email-form";
 import { ProfileForm } from "@/features/account/components/profile-form";
 import { signOutAction } from "@/features/auth/actions";
@@ -81,9 +83,25 @@ async function AccountContent() {
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">{t("privacyTitle")}</CardTitle>
-          <CardDescription>{t("privacyBody")}</CardDescription>
+          <CardTitle className="text-base">{t("exportTitle")}</CardTitle>
+          <CardDescription>{t("exportBody")}</CardDescription>
         </CardHeader>
+        <CardContent>
+          {/* A plain link: the browser streams the ZIP straight to disk. */}
+          <Button asChild variant="outline">
+            <a href={routes.accountExport} download>
+              {t("exportButton")}
+            </a>
+          </Button>
+        </CardContent>
+      </Card>
+      <Card className="border-destructive/40">
+        <CardHeader>
+          <CardTitle className="text-base text-destructive">{t("deleteTitle")}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <DeleteAccountForm email={profile.email} />
+        </CardContent>
       </Card>
     </>
   );

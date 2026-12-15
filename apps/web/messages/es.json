@@ -390,15 +390,22 @@
     "email": "Correo electrónico",
     "language": "Idioma",
     "saved": "Perfil actualizado.",
-    "privacyTitle": "Tus datos",
-    "privacyBody": "Pronto podrás exportar todos tus datos o eliminar tu cuenta desde aquí. Mientras tanto, escríbenos y lo haremos por ti.",
     "metaTitle": "Mi cuenta",
     "emailHint": "Para cambiar tu correo, escríbenos.",
     "backToApp": "Volver a mis espacios de trabajo",
     "security": "Seguridad",
     "changePassword": "Cambiar contraseña",
     "changePasswordBody": "Te enviaremos un enlace para elegir una contraseña nueva.",
-    "passwordEmailSent": "Te hemos enviado un enlace para cambiar la contraseña."
+    "passwordEmailSent": "Te hemos enviado un enlace para cambiar la contraseña.",
+    "exportTitle": "Descargar mis datos",
+    "exportBody": "Un archivo ZIP con tus páginas en Markdown, tus bases de datos en CSV, las imágenes, tu perfil, tus comentarios y tus conversaciones con la IA. Puede tardar un poco si tienes mucho contenido.",
+    "exportButton": "Descargar mis datos (ZIP)",
+    "deleteTitle": "Eliminar mi cuenta",
+    "deleteWhatGoes": "Se borran tu perfil, tus páginas privadas, tus conversaciones con la IA y los espacios de trabajo en los que eres la única persona.",
+    "deleteWhatStays": "Lo que escribiste en espacios compartidos se queda allí, sin tu nombre.",
+    "deleteOwned": "Si eres propietario de un espacio con más miembros, transfiere la propiedad o elimínalo antes. Si tiene una suscripción activa, cancélala primero.",
+    "deleteConfirmLabel": "Escribe tu correo ({email}) para confirmar",
+    "deleteAccount": "Eliminar mi cuenta para siempre"
   },
   "cookies": {
     "title": "Usamos cookies",
@@ -673,6 +680,7 @@
     "already_owner": "Ya eres el propietario.",
     "confirmation_mismatch": "El texto de confirmación no coincide.",
     "workspace_has_active_subscription": "Cancela la suscripción antes de eliminar el espacio de trabajo.",
+    "account_owns_shared_workspaces": "Eres propietario de un espacio de trabajo con más miembros. Transfiere la propiedad o elimínalo antes de borrar tu cuenta.",
     "page_not_found": "La página no existe o no tienes acceso.",
     "page_archived": "La página está en la papelera. Restáurala para editarla.",
     "version_conflict": "Esta página ha cambiado en otra pestaña o la ha editado otra persona.",
@@ -1060,5 +1068,20 @@
     "sources": "Fuentes",
     "untitledPage": "Sin título",
     "limitHint": "Puedes ver el consumo en los ajustes del espacio de trabajo."
+  },
+  "export": {
+    "readme": "Exportación de tus datos de {app} ({date})\n\nCuenta/\n  perfil.json — tu perfil, las condiciones aceptadas y los espacios de trabajo de los que eres miembro.\n  comentarios.json — los comentarios que has escrito.\n  conversaciones-ia.json — tus conversaciones con la IA.\n\nUna carpeta por espacio de trabajo con todo lo que puedes leer en él:\n  Espacio de trabajo/ y Privado/ — cada página es un archivo Markdown (.md); sus subpáginas están en la carpeta del mismo nombre.\n  Las bases de datos son archivos CSV (UTF-8) con una columna por propiedad; cada fila tiene además su página en la carpeta de la base de datos.\n  Archivos/ — las imágenes de las páginas.\n\nNo se incluyen las páginas de la papelera ni las que otras personas te han compartido como invitado.\n",
+    "accountFolder": "Cuenta",
+    "filesFolder": "Archivos",
+    "sharedFolder": "Espacio de trabajo",
+    "privateFolder": "Privado",
+    "untitled": "Sin título",
+    "yes": "Sí",
+    "no": "No"
+  },
+  "accountDeleted": {
+    "title": "Tu cuenta se ha eliminado",
+    "body": "Hemos borrado tu cuenta y tus datos. Las copias de seguridad se renuevan en un plazo máximo de 30 días. Gracias por haber usado el servicio.",
+    "home": "Ir a la página de inicio"
   }
 }

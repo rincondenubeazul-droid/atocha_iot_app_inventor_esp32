@@ -9,6 +9,8 @@ export const routes = {
   onboarding: "/onboarding",
   acceptLegal: "/aceptar-condiciones",
   account: "/cuenta",
+  accountExport: "/api/account/export",
+  accountDeleted: "/cuenta-eliminada",
   workspaces: "/w",
   workspace: (slug: string) => `/w/${slug}`,
   page: (slug: string, pageId: string) => `/w/${slug}/p/${pageId}`,

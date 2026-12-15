@@ -2,7 +2,12 @@ import { Throttle } from "@hocuspocus/extension-throttle";
 import { Server, type Extension } from "@hocuspocus/server";
 import { MAX_YDOC_BYTES, pageIdFromDocumentName } from "@repo/editor-schema";
 import * as Y from "yjs";
-import { contentFromYDoc, encodeState, initialStateFromBlocks } from "./document";
+import {
+  contentFromYDoc,
+  emptyDocumentState,
+  encodeState,
+  initialStateFromBlocks,
+} from "./document";
 import { errorMessage, log } from "./log";
 import { canEdit, type PageAccess, type PageStore } from "./store";
 
@@ -119,8 +124,24 @@ export function createCollabServer(options: CollabServerOptions) {
       if (!pageId) throw rejection("invalid-document");
       const stored = await store.load(pageId);
       if (!stored) throw rejection("page-not-found");
-      const state = stored.state ?? initialStateFromBlocks(stored.blocks);
-      if (state) Y.applyUpdate(document, state);
+      if (stored.state) {
+        Y.applyUpdate(document, stored.state);
+        return document;
+      }
+      // First collaborative load: build the state from the Phase 2 blocks (or an
+      // empty paragraph) and save it at once. Rebuilding it on a later load would
+      // create different Yjs items and duplicate the content of clients that
+      // still hold the earlier ones.
+      Y.applyUpdate(document, initialStateFromBlocks(stored.blocks) ?? emptyDocumentState());
+      const content = contentFromYDoc(document);
+      if (content.ok) {
+        await store.save(pageId, {
+          state: encodeState(document),
+          blocks: content.blocks,
+          plainText: content.plainText,
+          userId: null,
+        });
+      }
       return document;
     },
 

@@ -3,7 +3,6 @@ import { HocuspocusProvider } from "@hocuspocus/provider";
 import { COLLAB_FRAGMENT, collabDocumentName } from "@repo/editor-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import * as Y from "yjs";
-import { initialStateFromBlocks } from "./document";
 import { createCollabServer, type ServerNotice } from "./server";
 import type { PageAccess, PageStore, SaveInput, StoredDocument } from "./store";
 
@@ -100,11 +99,17 @@ function connect(port: number, token: string, pageId = PAGE) {
   return { provider, document, notices, state };
 }
 
-/** Writes blocks into a client's document, as the editor would. */
-function write(document: Y.Doc, blocks: unknown[]) {
-  const state = initialStateFromBlocks(blocks);
-  if (state) Y.applyUpdate(document, state);
+/** Types into the first paragraph of a client's document, as the editor would. */
+function type(document: Y.Doc, text: string) {
+  const group = document.getXmlFragment(COLLAB_FRAGMENT).get(0) as Y.XmlElement;
+  const container = group.get(0) as Y.XmlElement;
+  const paragraph = container.get(0) as Y.XmlElement;
+  const node = paragraph.get(0);
+  if (node instanceof Y.XmlText) node.insert(node.length, text);
+  else paragraph.insert(0, [new Y.XmlText(text)]);
 }
+
+const textOf = (document: Y.Doc) => document.getXmlFragment(COLLAB_FRAGMENT).toString();
 
 describe("collaboration server", () => {
   it("answers the health check and nothing else over HTTP", async () => {
@@ -123,14 +128,19 @@ describe("collaboration server", () => {
     await waitFor(() => alice.state.synced && bob.state.synced);
     expect(alice.provider.authorizedScope).toBe("read-write");
 
-    write(alice.document, [paragraph("p1", "Hola equipo")]);
+    // A new page starts with one empty paragraph, saved by the server itself.
+    expect(store.saves).toHaveLength(1);
+    expect(store.saves[0]).toMatchObject({ plainText: "", userId: null });
 
-    await waitFor(() => store.saves.length > 0 && alice.notices.some((n) => n.type === "saved"));
+    type(alice.document, "Hola equipo");
+
+    await waitFor(() => store.saves.length > 1 && alice.notices.some((n) => n.type === "saved"));
     const saved = store.saves.at(-1)!;
     expect(saved).toMatchObject({ pageId: PAGE, plainText: "Hola equipo", userId: EDITOR });
-    expect(saved.blocks[0]).toMatchObject({ id: "p1", type: "paragraph" });
+    expect(saved.blocks).toHaveLength(1);
+    expect(saved.blocks[0]).toMatchObject({ type: "paragraph" });
     // The viewer receives the change live.
-    await waitFor(() => bob.document.getXmlFragment(COLLAB_FRAGMENT).length > 0);
+    await waitFor(() => textOf(bob.document).includes("Hola equipo"));
   });
 
   it("ignores changes from read-only connections", async () => {
@@ -141,11 +151,11 @@ describe("collaboration server", () => {
     await waitFor(() => viewer.state.synced && editor.state.synced);
     expect(viewer.provider.authorizedScope).toBe("readonly");
 
-    write(viewer.document, [paragraph("v1", "No debería guardarse")]);
+    type(viewer.document, "No debería guardarse");
     await new Promise((resolve) => setTimeout(resolve, 300));
 
-    expect(store.saves).toHaveLength(0);
-    expect(editor.document.getXmlFragment(COLLAB_FRAGMENT).length).toBe(0);
+    expect(store.saves).toHaveLength(1);
+    expect(textOf(editor.document)).not.toContain("No debería guardarse");
   });
 
   it("migrates pages saved as blocks before collaboration", async () => {
@@ -154,9 +164,11 @@ describe("collaboration server", () => {
     const port = await startServer(store);
     const client = connect(port, VIEWER);
     await waitFor(() => client.state.synced);
-    expect(client.document.getXmlFragment(COLLAB_FRAGMENT).toString()).toContain(
-      "Contenido de antes",
-    );
+    expect(textOf(client.document)).toContain("Contenido de antes");
+    // The migrated state is saved right away, so it is never rebuilt.
+    expect(store.saves).toHaveLength(1);
+    expect(store.saves[0]?.state.byteLength).toBeGreaterThan(0);
+    expect(store.documents.get(PAGE)?.state).not.toBeNull();
   });
 
   it("rejects invalid tokens and users without access", async () => {

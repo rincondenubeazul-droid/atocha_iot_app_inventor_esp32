@@ -83,6 +83,20 @@ export function initialStateFromBlocks(blocks: unknown): Uint8Array | null {
   }
 }
 
+/**
+ * State of a page with no content: one empty paragraph. The server creates it
+ * (instead of each client) so two people opening a new page at the same time
+ * do not both insert the document structure.
+ */
+export function emptyDocumentState(): Uint8Array {
+  const doc = blocksToYDoc(getEditor(), [{ type: "paragraph" }], COLLAB_FRAGMENT);
+  try {
+    return Y.encodeStateAsUpdate(doc);
+  } finally {
+    doc.destroy();
+  }
+}
+
 /** Blocks and plain text derived from a page's Yjs state, validated and sanitized. */
 export function contentFromYDoc(doc: Y.Doc): PreparedContent {
   let blocks: unknown;

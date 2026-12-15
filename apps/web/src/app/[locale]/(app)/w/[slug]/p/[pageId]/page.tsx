@@ -9,6 +9,7 @@ import { ContentSkeleton } from "@/components/feedback/content-skeleton";
 import { EditorSessionProvider } from "@/features/editor/components/editor-session";
 import { PageCanvas } from "@/features/editor/components/page-canvas";
 import { PageEditor } from "@/features/editor/components/page-editor";
+import { PageMenu } from "@/features/editor/components/page-menu";
 import { SaveStatus } from "@/features/editor/components/save-status";
 import { getPageContent, getSubpages } from "@/features/editor/queries";
 import { PageIcon } from "@/features/pages/components/page-icon";
@@ -68,7 +69,14 @@ async function PageContent({ params }: Pick<Props, "params">) {
 
   return (
     <EditorSessionProvider>
-      <PageHeader actions={<SaveStatus />}>
+      <PageHeader
+        actions={
+          <>
+            <SaveStatus />
+            <PageMenu title={page.title} icon={page.icon} />
+          </>
+        }
+      >
         <nav aria-label={t("page.breadcrumbs")} className="min-w-0">
           <ol className="flex min-w-0 items-center gap-1 text-muted-foreground">
             {page.ancestors.map((ancestor) => (

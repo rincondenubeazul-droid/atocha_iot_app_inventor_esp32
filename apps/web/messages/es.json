@@ -225,6 +225,14 @@
         "sand": "Arena",
         "graphite": "Grafito"
       }
+    },
+    "menu": {
+      "label": "Más acciones de la página"
+    },
+    "export": {
+      "markdown": "Exportar a Markdown",
+      "notReady": "El editor aún se está cargando. Inténtalo en un momento.",
+      "fallbackName": "pagina"
     }
   },
   "search": {

@@ -1,5 +1,5 @@
 import { type Browser, expect, type Page, test } from "@playwright/test";
-import { expectNoA11yViolations, seedConsent } from "./support/browser";
+import { expectNoA11yViolations, prepareContext } from "./support/browser";
 import { signInWithNewWorkspace } from "./support/session";
 import { createConfirmedUser, PASSWORD, uniqueEmail } from "./support/supabase";
 
@@ -17,7 +17,7 @@ async function expectSaved(page: Page) {
 /** A separate browser (its own cookies) with the cookie choice already made. */
 async function newVisitor(browser: Browser): Promise<Page> {
   const context = await browser.newContext();
-  await seedConsent(context);
+  await prepareContext(context);
   return context.newPage();
 }
 
@@ -40,7 +40,7 @@ async function signInAsGuest(page: Page, url: string, label: string): Promise<st
 }
 
 test.beforeEach(async ({ context }) => {
-  await seedConsent(context);
+  await prepareContext(context);
 });
 
 /**

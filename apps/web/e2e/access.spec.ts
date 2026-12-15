@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { expectNoA11yViolations, seedConsent } from "./support/browser";
+import { expectNoA11yViolations, prepareContext } from "./support/browser";
 
 test.beforeEach(async ({ context }) => {
-  await seedConsent(context);
+  await prepareContext(context);
 });
 
 test("las rutas de la aplicación exigen sesión y conservan el destino", async ({ page }) => {

@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, type Page, test } from "@playwright/test";
-import { expectNoA11yViolations, seedConsent } from "./support/browser";
+import { expectNoA11yViolations, prepareContext } from "./support/browser";
 import { signInWithNewWorkspace } from "./support/session";
 
 /** 1×1 PNG, uploaded as the page's image. */
@@ -29,7 +29,7 @@ async function expectSaved(page: Page) {
 }
 
 test.beforeEach(async ({ context }) => {
-  await seedConsent(context);
+  await prepareContext(context);
 });
 
 /**

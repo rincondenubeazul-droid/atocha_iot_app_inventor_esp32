@@ -1,9 +1,9 @@
 import { expect, type Page, test } from "@playwright/test";
-import { expectNoA11yViolations, seedConsent } from "./support/browser";
+import { expectNoA11yViolations, prepareContext } from "./support/browser";
 import { signInWithNewWorkspace } from "./support/session";
 
 test.beforeEach(async ({ context }) => {
-  await seedConsent(context);
+  await prepareContext(context);
 });
 
 /** A date in the current month (the calendar opens on today's month). */

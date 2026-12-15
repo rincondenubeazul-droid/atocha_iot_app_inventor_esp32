@@ -1,8 +1,27 @@
 import AxeBuilder from "@axe-core/playwright";
 import { type BrowserContext, expect, type Page } from "@playwright/test";
 
-/** Stores a "necessary only" cookie choice so the banner does not cover the page. */
-export async function seedConsent(context: BrowserContext) {
+let contexts = 0;
+
+/**
+ * Gives a browser context its own client IP (`x-forwarded-for`, which the app
+ * reads behind the platform proxy), so the per-IP sign-in and sign-up limits
+ * apply to each visitor and not to the whole suite, which runs from one machine.
+ */
+export async function giveOwnClientIp(context: BrowserContext) {
+  contexts += 1;
+  await context.setExtraHTTPHeaders({
+    // A new address per context and per run (the server keeps counting between runs).
+    "x-forwarded-for": `10.${process.pid % 250}.${Math.floor(contexts / 250)}.${contexts % 250}`,
+  });
+}
+
+/**
+ * Prepares a browser context as a separate visitor that already chose
+ * "necessary only" cookies, so the banner does not cover the page.
+ */
+export async function prepareContext(context: BrowserContext) {
+  await giveOwnClientIp(context);
   await context.addInitScript(() => {
     window.localStorage.setItem(
       "consent.v1",

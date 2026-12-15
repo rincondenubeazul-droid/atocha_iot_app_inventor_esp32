@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectNoA11yViolations, seedConsent } from "./support/browser";
+import { expectNoA11yViolations, prepareContext, giveOwnClientIp } from "./support/browser";
 import { createConfirmedUser, linkFromEmail, PASSWORD, uniqueEmail } from "./support/supabase";
 
 /**
@@ -7,6 +7,10 @@ import { createConfirmedUser, linkFromEmail, PASSWORD, uniqueEmail } from "./sup
  * organise pages (create, nest, move, trash, search) and invite someone who
  * joins and only sees what is shared.
  */
+test.beforeEach(async ({ context }) => {
+  await giveOwnClientIp(context);
+});
+
 test("registro, espacio de trabajo, páginas e invitación", async ({ page, browser }) => {
   const ownerEmail = uniqueEmail("owner");
   const inviteeEmail = uniqueEmail("invitee");
@@ -160,7 +164,7 @@ test("registro, espacio de trabajo, páginas e invitación", async ({ page, brow
   await test.step("la persona invitada acepta y solo ve lo compartido", async () => {
     await createConfirmedUser(inviteeEmail, "Beto E2E");
     const context = await browser.newContext({ locale: "es-ES" });
-    await seedConsent(context);
+    await prepareContext(context);
     const guest = await context.newPage();
 
     await guest.goto(inviteLink);

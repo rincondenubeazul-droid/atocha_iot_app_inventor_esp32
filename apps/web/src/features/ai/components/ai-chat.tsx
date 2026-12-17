@@ -142,7 +142,7 @@ export function AiChat({ workspaceId, workspaceSlug, initialConversations, avail
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-5xl gap-6 px-6 py-8 md:grid-cols-[14rem_1fr]">
+    <div className="mx-auto grid w-full max-w-5xl gap-4 px-4 py-4 sm:px-6 md:grid-cols-[14rem_1fr] md:gap-6 md:py-8">
       <nav
         aria-label={t("history")}
         className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-2"
@@ -152,7 +152,8 @@ export function AiChat({ workspaceId, workspaceSlug, initialConversations, avail
           {t("newChat")}
         </Button>
         {conversations.length > 0 ? (
-          <ul className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
+          // On phones the history sits above the chat: keep it short and scrollable.
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-0.5 max-md:max-h-28 max-md:overflow-y-auto">
             {conversations.map((c) => (
               <li key={c.id} className="group flex items-center gap-1">
                 <button
@@ -243,11 +244,11 @@ export function AiChat({ workspaceId, workspaceSlug, initialConversations, avail
               }
             }}
             maxLength={CHAT_MAX_CHARS}
-            rows={3}
+            rows={2}
             disabled={!available}
             placeholder={t("placeholder")}
             aria-describedby={`${inputId}-hint`}
-            className="w-full resize-y rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
+            className="w-full resize-y rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs md:min-h-22 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
           />
           <div className="flex items-center justify-between gap-2">
             <p id={`${inputId}-hint`} className="text-xs text-muted-foreground">

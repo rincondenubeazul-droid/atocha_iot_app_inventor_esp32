@@ -150,19 +150,24 @@ export function BoardView({
         onDragCancel={() => setDragging(null)}
       >
         <div className="flex items-start gap-3 overflow-x-auto pb-2">
-          {columns.map((column) => (
-            <BoardColumn
-              key={column.key}
-              column={column}
-              columns={columns}
-              group={group}
-              cardProperties={cardProperties}
-              pageHrefPrefix={pageHrefPrefix}
-              mutations={mutations}
-              editable={editable}
-              onMove={moveTo}
-            />
-          ))}
+          {/* The "no value" column only shows when it has cards or as a drop target while
+              dragging, so on narrow screens the first visible column is a real one. The card
+              menu still offers it as a destination. */}
+          {columns
+            .filter((c) => c.key !== NONE || c.rows.length > 0 || dragging)
+            .map((column) => (
+              <BoardColumn
+                key={column.key}
+                column={column}
+                columns={columns}
+                group={group}
+                cardProperties={cardProperties}
+                pageHrefPrefix={pageHrefPrefix}
+                mutations={mutations}
+                editable={editable}
+                onMove={moveTo}
+              />
+            ))}
         </div>
         <DragOverlay dropAnimation={null}>
           {dragging ? (
@@ -203,7 +208,7 @@ function BoardColumn({
       ref={setNodeRef}
       aria-labelledby={headingId}
       className={cn(
-        "grid w-72 shrink-0 gap-2 rounded-lg bg-muted/40 p-2",
+        "grid w-[min(18rem,80vw)] shrink-0 gap-2 rounded-lg bg-muted/40 p-2",
         isOver && "ring-2 ring-primary/50",
       )}
     >

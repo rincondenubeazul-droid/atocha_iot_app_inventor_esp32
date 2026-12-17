@@ -19,3 +19,9 @@ next-env.d.ts
 *.pem
 supabase/.temp/
 supabase/.branches/
+
+# Android app: generated project and signing keys (never commit a keystore)
+build/android/
+apps/android/build/
+*.jks
+*.keystore

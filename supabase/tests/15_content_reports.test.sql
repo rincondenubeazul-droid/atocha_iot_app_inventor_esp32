@@ -105,7 +105,8 @@ reset role;
 
 select results_eq(
   $$ select kind, reason, page_id::text, workspace_id::text, reporter_id::text
-       from public.content_reports order by created_at, kind, reason $$,
+       from public.content_reports where workspace_id = tst.get('ws')::uuid
+      order by created_at, kind, reason $$,
   $$ values
        ('ai_response', 'harmful', tst.get('int'), tst.get('ws'), '00000000-0000-0000-0000-0000000000a1'),
        ('ai_response', 'offensive', null, tst.get('ws'), '00000000-0000-0000-0000-0000000000a1'),

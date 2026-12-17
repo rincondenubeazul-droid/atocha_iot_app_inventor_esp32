@@ -24,7 +24,8 @@ $$, 'security definer functions pin an empty search_path');
 select set_eq($$
   select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute')
-$$, array['get_shared_page'], 'anon can only execute get_shared_page');
+$$, array['get_shared_page', 'report_content'],
+  'anon can only execute get_shared_page and report_content (published pages)');
 
 select set_eq($$
   select distinct table_name::text from information_schema.role_table_grants

@@ -20,6 +20,8 @@ pnpm dev             # http://localhost:3000
 
 Los emails de confirmación, recuperación e invitación llegan a Mailpit: <http://127.0.0.1:54324>.
 
+¿Solo quieres probarla en Windows? Guía paso a paso: [`docs/PROBAR-EN-WINDOWS.md`](./docs/PROBAR-EN-WINDOWS.md).
+
 ## Comprobaciones
 
 ```bash

@@ -24,6 +24,11 @@ jobs:
     name: Formato, lint, tipos y tests unitarios
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # next.config.ts validates the public variables when it loads (also in `next typegen`).
+      # This job doesn't connect to anything: placeholder values, not secrets.
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder_value
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

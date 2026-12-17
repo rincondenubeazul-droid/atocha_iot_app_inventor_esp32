@@ -19,6 +19,7 @@ const POLICIES = {
   ai: { limit: 20, window: "1 m" },
   export: { limit: 5, window: "1 h" },
   deleteAccount: { limit: 5, window: "1 h" },
+  report: { limit: 10, window: "1 h" },
 } as const satisfies Record<string, { limit: number; window: Window }>;
 
 export type RateLimitPolicy = keyof typeof POLICIES;

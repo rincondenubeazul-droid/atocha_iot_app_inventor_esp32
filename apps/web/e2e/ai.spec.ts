@@ -77,6 +77,14 @@ test("ia: reescribir, resumir, chat con citas y límite de créditos", async ({ 
     await expect(page.getByRole("navigation", { name: "Conversaciones" })).toContainText(
       "¿Cuándo empieza la campaña de marzo?",
     );
+
+    // Reporting an answer stays inside the app (Google Play requirement for generative AI).
+    await answer.getByRole("button", { name: "Informar de esta respuesta" }).click();
+    const report = page.getByRole("dialog", { name: "Informar de una respuesta de la IA" });
+    await report.getByRole("radio", { name: "Peligroso, engañoso o inapropiado" }).check();
+    await report.getByRole("button", { name: "Enviar denuncia" }).click();
+    await expect(report).toBeHidden();
+    await expect(page.getByText("Gracias. Hemos recibido tu denuncia.")).toBeVisible();
     await answer.getByRole("link", { name: /^\[1\] ?: Plan de marketing$/ }).click();
     await expect(page.getByRole("textbox", { name: "Título de la página" })).toHaveValue(
       "Plan de marketing",

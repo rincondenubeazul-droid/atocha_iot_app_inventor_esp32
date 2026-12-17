@@ -281,6 +281,58 @@ export type Database = {
           },
         ];
       };
+      content_reports: {
+        Row: {
+          created_at: string;
+          details: string | null;
+          excerpt: string | null;
+          id: string;
+          kind: string;
+          page_id: string | null;
+          reason: string;
+          reporter_id: string | null;
+          workspace_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          details?: string | null;
+          excerpt?: string | null;
+          id?: string;
+          kind: string;
+          page_id?: string | null;
+          reason: string;
+          reporter_id?: string | null;
+          workspace_id?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          details?: string | null;
+          excerpt?: string | null;
+          id?: string;
+          kind?: string;
+          page_id?: string | null;
+          reason?: string;
+          reporter_id?: string | null;
+          workspace_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "content_reports_page_id_fkey";
+            columns: ["page_id"];
+            isOneToOne: false;
+            referencedRelation: "pages";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "content_reports_workspace_id_fkey";
+            columns: ["workspace_id"];
+            isOneToOne: false;
+            referencedRelation: "workspaces";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       data_requests: {
         Row: {
           completed_at: string | null;
@@ -1353,6 +1405,18 @@ export type Database = {
       };
       redeem_share_link: { Args: { p_token: string }; Returns: string };
       remove_member: { Args: { p_user_id: string; p_workspace_id: string }; Returns: undefined };
+      report_content: {
+        Args: {
+          p_details?: string;
+          p_excerpt?: string;
+          p_kind: string;
+          p_page_id?: string;
+          p_reason: string;
+          p_token?: string;
+          p_workspace_id?: string;
+        };
+        Returns: string;
+      };
       restore_page: { Args: { p_page_id: string }; Returns: undefined };
       save_page_content: {
         Args: { p_base_version: number; p_blocks: Json; p_page_id: string; p_plain_text: string };

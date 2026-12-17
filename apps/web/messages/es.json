@@ -1203,5 +1203,39 @@
     "mb": "{count} MB",
     "creditsTitle": "¿Qué es un crédito de IA?",
     "creditsBody": "Cada acción de IA gasta créditos según su longitud. Resumir una página típica gasta unos pocos créditos; los créditos se renuevan cada mes."
+  },
+  "report": {
+    "page": {
+      "trigger": "Denunciar esta página",
+      "title": "Denunciar esta página"
+    },
+    "ai": {
+      "trigger": "Informar de esta respuesta",
+      "title": "Informar de una respuesta de la IA"
+    },
+    "description": "Cuéntanos qué problema tiene. Revisamos todas las denuncias y retiramos el contenido que incumple los términos.",
+    "reasonLegend": "Motivo",
+    "reasons": {
+      "offensive": "Ofensivo o que incita al odio",
+      "harmful": "Peligroso, engañoso o inapropiado",
+      "illegal": "Ilegal o que infringe derechos de otros",
+      "spam": "Spam o fraude",
+      "other": "Otro motivo"
+    },
+    "reasonRequired": "Elige un motivo.",
+    "detailsLabel": "Detalles (opcional)",
+    "submit": "Enviar denuncia",
+    "cancel": "Cancelar",
+    "sent": "Gracias. Hemos recibido tu denuncia.",
+    "email": {
+      "subject": "[{appName}] Nueva denuncia: {kind}",
+      "heading": "Nueva denuncia de contenido",
+      "body": "Han denunciado {kind} (motivo: {reason}). Revísala en la tabla content_reports con el identificador {id}.",
+      "footer": "Aviso automático para el equipo de soporte.",
+      "kind": {
+        "published_page": "una página publicada",
+        "ai_response": "una respuesta de la IA"
+      }
+    }
   }
 }

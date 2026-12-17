@@ -197,6 +197,18 @@ test("compartir: invitado de solo lectura, enlace con comentarios y página publ
     await expect(anonymous.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await expectNoA11yViolations(anonymous);
 
+    // Anyone can report a published page (Google Play requirement).
+    await anonymous.getByRole("button", { name: "Denunciar esta página" }).click();
+    const report = anonymous.getByRole("dialog", { name: "Denunciar esta página" });
+    await report.getByRole("button", { name: "Enviar denuncia" }).click();
+    await expect(report.getByRole("alert")).toHaveText("Elige un motivo.");
+    await expectNoA11yViolations(anonymous);
+    await report.getByRole("radio", { name: "Spam o fraude" }).check();
+    await report.getByRole("textbox", { name: "Detalles (opcional)" }).fill("Prueba E2E");
+    await report.getByRole("button", { name: "Enviar denuncia" }).click();
+    await expect(report).toBeHidden();
+    await expect(anonymous.getByText("Gracias. Hemos recibido tu denuncia.")).toBeVisible();
+
     // Unpublishing takes the page down at once.
     await openShare();
     await shareDialog.getByRole("checkbox", { name: "Publicar esta página en la web" }).click();

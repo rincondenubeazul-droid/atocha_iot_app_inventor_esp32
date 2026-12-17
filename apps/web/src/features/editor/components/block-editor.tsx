@@ -264,6 +264,7 @@ function CollaborativeEditor({
       </BlockNoteView>
       {assistant.state ? (
         <AiResultPanel
+          pageId={pageId}
           state={assistant.state}
           onApply={assistant.apply}
           onStop={assistant.stop}

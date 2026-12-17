@@ -8,6 +8,7 @@ import { createPortal } from "react-dom";
 import { useMessage } from "@/components/forms/use-message";
 import { Button } from "@/components/ui/button";
 import { streamAi } from "@/features/ai/client";
+import { ReportDialog } from "@/features/reports/components/report-dialog";
 import { AiMarkdown } from "@/features/ai/components/markdown";
 import { INLINE_MAX_CHARS, REWRITE_STYLES, type RewriteStyle } from "@/features/ai/schemas";
 import type {
@@ -201,12 +202,14 @@ export function AiToolbarMenu({ onRun }: { onRun: (request: AiRequest) => void }
 
 /** Panel with the streamed answer and what to do with it. */
 export function AiResultPanel({
+  pageId,
   state,
   onApply,
   onStop,
   onDiscard,
   onRetry,
 }: {
+  pageId: string;
   state: Running;
   onApply: (mode: "replace" | "below") => void;
   onStop: () => void;
@@ -299,6 +302,9 @@ export function AiResultPanel({
         <Button size="sm" variant="ghost" onClick={onDiscard}>
           {t("discard")}
         </Button>
+        {!running && state.text.trim() ? (
+          <ReportDialog target={{ kind: "ai_response", pageId, excerpt: state.text }} />
+        ) : null}
         {state.credits !== null ? (
           <span className="ml-auto text-xs text-muted-foreground">
             {t("credits", { credits: state.credits })}

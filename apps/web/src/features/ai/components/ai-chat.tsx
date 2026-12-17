@@ -13,6 +13,7 @@ import {
 } from "@/features/ai/actions";
 import { streamAi } from "@/features/ai/client";
 import { AiMarkdown } from "@/features/ai/components/markdown";
+import { ReportDialog } from "@/features/reports/components/report-dialog";
 import type { ConversationSummary } from "@/features/ai/queries";
 import { CHAT_MAX_CHARS, type ChatSource } from "@/features/ai/schemas";
 import { PageIcon } from "@/features/pages/components/page-icon";
@@ -216,6 +217,7 @@ export function AiChat({ workspaceId, workspaceSlug, initialConversations, avail
               <AssistantMessage
                 key={m.id}
                 message={m}
+                workspaceId={workspaceId}
                 workspaceSlug={workspaceSlug}
                 pending={pending?.id === m.id ? pending : null}
               />
@@ -272,10 +274,12 @@ export function AiChat({ workspaceId, workspaceSlug, initialConversations, avail
 
 function AssistantMessage({
   message: m,
+  workspaceId,
   workspaceSlug,
   pending,
 }: {
   message: ChatMessage;
+  workspaceId: string;
   workspaceSlug: string;
   pending: Pending | null;
 }) {
@@ -310,6 +314,12 @@ function AssistantMessage({
       ) : null}
       {m.sources.length > 0 && m.content ? (
         <Sources sources={m.sources} slug={workspaceSlug} />
+      ) : null}
+      {m.content && pending?.status !== "streaming" ? (
+        <ReportDialog
+          className="justify-self-end"
+          target={{ kind: "ai_response", workspaceId, excerpt: m.content }}
+        />
       ) : null}
     </article>
   );

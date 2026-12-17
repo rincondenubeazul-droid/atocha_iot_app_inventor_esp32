@@ -12,6 +12,8 @@ const serverEnvSchema = z.object({
     (v) => (v === "" ? undefined : v),
     z.string().default("Notas Orbi <no-reply@example.com>"),
   ),
+  /** Team inbox that receives content reports (Google Play requirement). Optional. */
+  SUPPORT_EMAIL: optional(z.email()),
   UPSTASH_REDIS_REST_URL: optional(z.url()),
   UPSTASH_REDIS_REST_TOKEN: optional(z.string().min(1)),
   /** Anthropic API (AI actions and chat). Without it AI is off, unless AI_FAKE is on. */

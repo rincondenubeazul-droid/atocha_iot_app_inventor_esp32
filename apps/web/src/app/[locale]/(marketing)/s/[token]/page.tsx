@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { COVER_PRESET_CLASSES } from "@/features/editor/cover-presets";
 import { PageIcon } from "@/features/pages/components/page-icon";
 import { StaticBlocks } from "@/features/public-page/components/static-blocks";
+import { ReportDialog } from "@/features/reports/components/report-dialog";
 import { getPublishedPage, type PublishedPage } from "@/features/public-page/queries";
 import { shareTokenSchema } from "@/features/public-page/schemas";
 import { RedeemLinkForm } from "@/features/sharing/components/redeem-link-form";
@@ -173,7 +174,18 @@ async function PublishedView({ token, page }: { token: string; page: PublishedPa
           </section>
         ) : null}
         <aside className="mt-16 flex flex-wrap items-center justify-between gap-3 border-t pt-6 text-sm text-muted-foreground">
-          <p>{t("publicPage.madeWith", { appName: APP_NAME })}</p>
+          <div className="grid gap-1">
+            <p>{t("publicPage.madeWith", { appName: APP_NAME })}</p>
+            <ReportDialog
+              variant="link"
+              className="justify-self-start text-xs"
+              target={{
+                kind: "published_page",
+                token,
+                pageId: page.id === page.rootId ? undefined : page.id,
+              }}
+            />
+          </div>
           <Button asChild size="sm" variant="outline">
             <Link href={routes.signUp}>{t("publicPage.cta")}</Link>
           </Button>

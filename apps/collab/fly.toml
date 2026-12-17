@@ -1,0 +1,34 @@
+# Servidor de colaboración en Fly.io (Frankfurt, UE). Desde la raíz del repositorio:
+#   fly deploy . --config apps/collab/fly.toml --dockerfile apps/collab/Dockerfile
+# Secretos: fly secrets set SUPABASE_URL=… SUPABASE_SECRET_KEY=… COLLAB_ALLOWED_ORIGINS=https://…
+app = "notas-orbi-collab"
+primary_region = "fra"
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "1234"
+
+# Una sola máquina: los documentos viven en memoria. Para varias habría que
+# coordinarlas (extensión Redis de Hocuspocus).
+[http_service]
+  internal_port = 1234
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 1500
+    hard_limit = 2000
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "15s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

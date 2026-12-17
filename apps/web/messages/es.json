@@ -1,0 +1,1241 @@
+{
+  "common": {
+    "appName": "{name}",
+    "loading": "Cargando…",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "continue": "Continuar",
+    "back": "Volver",
+    "delete": "Eliminar",
+    "rename": "Renombrar",
+    "untitled": "Sin título",
+    "skipToContent": "Saltar al contenido",
+    "openMenu": "Abrir menú",
+    "you": "Tú"
+  },
+  "metadata": {
+    "description": "Notas, documentos y bases de datos en un único espacio de trabajo para ti y tu equipo."
+  },
+  "offline": {
+    "metaTitle": "Sin conexión",
+    "title": "No hay conexión",
+    "body": "No hemos podido cargar esta página porque tu dispositivo no tiene conexión a internet. Comprueba la conexión y vuelve a intentarlo.",
+    "retry": "Reintentar"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
+  },
+  "marketing": {
+    "eyebrow": "Notas, documentos y bases de datos",
+    "headline": "Todo lo que sabe tu equipo, en un solo sitio",
+    "subheadline": "Escribe con un editor de bloques, organiza con bases de datos, trabaja a la vez con tu equipo y pregunta a la IA por lo que ya habéis escrito.",
+    "ctaSignUp": "Empezar gratis",
+    "ctaSignIn": "Entrar",
+    "ctaOpenApp": "Abrir mi espacio",
+    "ctaPricing": "Ver precios",
+    "heroNote": "Gratis para siempre hasta {count} miembros. Sin tarjeta.",
+    "navLabel": "Principal",
+    "navPricing": "Precios",
+    "previewLabel": "Vista previa de la aplicación: una página con encabezado, una lista de tareas y una tabla de proyectos.",
+    "previewSidebar1": "Inicio",
+    "previewSidebar2": "Proyectos",
+    "previewSidebar3": "Reuniones",
+    "previewSidebar4": "Recetas",
+    "previewTitle": "Lanzamiento de primavera",
+    "previewTask1": "Cerrar el texto de la web",
+    "previewTask2": "Preparar el boletín",
+    "previewTask3": "Revisar precios con el equipo",
+    "previewColName": "Proyecto",
+    "previewColStatus": "Estado",
+    "previewRow1": "Web nueva",
+    "previewRow2": "Campaña",
+    "previewStatus1": "En curso",
+    "previewStatus2": "Hecho",
+    "featuresTitle": "Un espacio de trabajo que se adapta a ti",
+    "featuresIntro": "Empieza con una página en blanco y conviértela en lo que necesites: una wiki, un gestor de proyectos o tu diario.",
+    "featurePagesTitle": "Páginas dentro de páginas",
+    "featurePagesBody": "Organiza tu conocimiento en un árbol tan profundo como quieras y muévelo arrastrando o con el teclado.",
+    "featureEditorTitle": "Editor de bloques",
+    "featureEditorBody": "Escribe «/» para insertar listas, tareas, código, imágenes o subpáginas. Atajos de Markdown incluidos.",
+    "featureDatabasesTitle": "Bases de datos",
+    "featureDatabasesBody": "Tablas, tableros y calendarios con propiedades, filtros, orden y relaciones entre bases de datos.",
+    "featureTeamTitle": "En tiempo real",
+    "featureTeamBody": "Edita a la vez que tu equipo, mira quién está en la página y deja comentarios con respuestas.",
+    "featureShareTitle": "Compartir con permisos",
+    "featureShareBody": "Invita a personas de fuera a una sola página, crea enlaces con permisos o publica una página en la web.",
+    "featureAiTitle": "IA en tus documentos",
+    "featureAiBody": "Resume, reescribe o continúa un texto y pregunta al chat por tus páginas, con citas a las fuentes.",
+    "aiTitle": "Pregunta a tus propios documentos",
+    "aiBody": "El chat busca en las páginas que puedes leer y responde citando de dónde lo ha sacado. Si no está en tus documentos, te lo dice.",
+    "aiPoint1": "Solo usa páginas a las que tienes acceso.",
+    "aiPoint2": "Cada respuesta enlaza sus fuentes.",
+    "aiPoint3": "Tus páginas no se usan para entrenar modelos de IA.",
+    "aiExampleQuestion": "¿Cuándo empieza la campaña de primavera?",
+    "aiExampleAnswer": "Empieza el lunes 9 de marzo con anuncios en radio y el boletín del martes",
+    "aiExampleSource": "Fuente: Lanzamiento de primavera",
+    "privacyTitle": "Tus datos, en Europa y bajo tu control",
+    "privacyPoint1Title": "Alojado en la UE",
+    "privacyPoint1Body": "Base de datos, archivos y servidor de colaboración en centros de datos de la Unión Europea.",
+    "privacyPoint2Title": "Sin letra pequeña",
+    "privacyPoint2Body": "Descarga todos tus datos en Markdown y CSV cuando quieras, o elimina tu cuenta desde los ajustes.",
+    "privacyPoint3Title": "Seguro por defecto",
+    "privacyPoint3Body": "Permisos comprobados en la base de datos en cada petición, y analítica solo si la aceptas.",
+    "pricingTitle": "Precios sencillos",
+    "pricingIntro": "Empieza gratis. Pasa a Pro cuando tu equipo lo necesite.",
+    "faqTitle": "Preguntas frecuentes",
+    "faq1Q": "¿Es gratis de verdad?",
+    "faq1A": "Sí. El plan Gratis no caduca e incluye hasta 3 miembros, 300 páginas y créditos de IA cada mes. No pedimos tarjeta.",
+    "faq2Q": "¿Puedo llevarme mis datos?",
+    "faq2A": "Sí. Desde «Mi cuenta» descargas un ZIP con tus páginas en Markdown, tus bases de datos en CSV y tus imágenes.",
+    "faq3Q": "¿Quién puede ver mis páginas?",
+    "faq3A": "Las páginas del espacio de trabajo las ven sus miembros; las de tu sección privada, solo tú. Tú decides qué compartes fuera y con qué permiso.",
+    "faq4Q": "¿Qué pasa si dejo de pagar Pro?",
+    "faq4A": "Vuelves al plan Gratis al final del periodo pagado. No se borra nada: solo no podrás crear más de lo que permite el plan.",
+    "finalTitle": "Empieza a ordenar tus ideas hoy",
+    "finalBody": "Crea tu espacio de trabajo en menos de un minuto."
+  },
+  "footer": {
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "cookies": "Cookies",
+    "legalNotice": "Aviso legal",
+    "cookieSettings": "Configurar cookies",
+    "navLabel": "Enlaces legales"
+  },
+  "auth": {
+    "signInTitle": "Entrar",
+    "signInDescription": "Accede a tu espacio de trabajo.",
+    "signUpTitle": "Crea tu cuenta",
+    "signUpDescription": "Empieza gratis. No necesitas tarjeta.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "passwordHint": "Al menos 10 caracteres, con letras y números.",
+    "fullName": "Nombre",
+    "submitSignIn": "Entrar",
+    "submitSignUp": "Crear cuenta",
+    "continueWithGoogle": "Continuar con Google",
+    "or": "o",
+    "noAccount": "¿No tienes cuenta?",
+    "haveAccount": "¿Ya tienes cuenta?",
+    "goToSignUp": "Regístrate",
+    "goToSignIn": "Entra",
+    "forgotPassword": "¿Has olvidado tu contraseña?",
+    "acceptLegal": "Acepto los <terms>Términos del servicio</terms> y la <privacy>Política de privacidad</privacy>.",
+    "checkEmailTitle": "Revisa tu correo",
+    "checkEmailBody": "Te hemos enviado un enlace para confirmar tu correo. Ábrelo desde este dispositivo para activar tu cuenta.",
+    "checkEmailRecoveryBody": "Si existe una cuenta con ese correo, recibirás un enlace para restablecer tu contraseña.",
+    "forgotTitle": "Recupera tu contraseña",
+    "forgotDescription": "Te enviaremos un enlace para elegir una contraseña nueva.",
+    "submitForgot": "Enviar enlace",
+    "resetTitle": "Elige una contraseña nueva",
+    "newPassword": "Contraseña nueva",
+    "confirmPassword": "Repite la contraseña",
+    "submitReset": "Guardar contraseña",
+    "resetDone": "Contraseña actualizada.",
+    "signOut": "Cerrar sesión",
+    "invalidCredentials": "El correo o la contraseña no son correctos.",
+    "emailNotConfirmed": "Confirma tu correo antes de entrar. Revisa tu bandeja de entrada.",
+    "linkInvalid": "El enlace no es válido o ha caducado. Solicita uno nuevo.",
+    "oauthError": "No se ha podido iniciar sesión con Google. Inténtalo de nuevo.",
+    "weakPassword": "La contraseña es demasiado débil. Usa al menos 10 caracteres con letras y números.",
+    "samePassword": "La contraseña nueva debe ser distinta de la actual.",
+    "rateLimited": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
+    "checkEmailHint": "¿No lo encuentras? Revisa la carpeta de spam o espera unos minutos.",
+    "backToSignIn": "Volver a entrar",
+    "passwordUpdated": "Contraseña actualizada.",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "signInMetaTitle": "Entrar",
+    "signUpMetaTitle": "Crear cuenta",
+    "forgotMetaTitle": "Recuperar contraseña",
+    "resetMetaTitle": "Nueva contraseña",
+    "checkEmailMetaTitle": "Revisa tu correo"
+  },
+  "legalGate": {
+    "title": "Antes de continuar",
+    "description": "Hemos actualizado nuestros documentos legales o aún no los has aceptado.",
+    "submit": "Aceptar y continuar",
+    "accept": "He leído y acepto los <terms>Términos del servicio</terms> y la <privacy>Política de privacidad</privacy>.",
+    "metaTitle": "Condiciones"
+  },
+  "onboarding": {
+    "title": "Crea tu espacio de trabajo",
+    "description": "Un espacio de trabajo reúne las páginas de tu equipo. Podrás invitar a más personas después.",
+    "workspaceName": "Nombre del espacio de trabajo",
+    "workspaceNamePlaceholder": "Mi equipo",
+    "submit": "Crear espacio de trabajo",
+    "welcomePageTitle": "Bienvenida",
+    "metaTitle": "Crear espacio de trabajo",
+    "backToApp": "Volver"
+  },
+  "workspace": {
+    "switcherLabel": "Cambiar de espacio de trabajo",
+    "createNew": "Crear espacio de trabajo",
+    "settings": "Ajustes",
+    "trash": "Papelera",
+    "search": "Buscar",
+    "account": "Mi cuenta",
+    "home": "Inicio",
+    "homeTitle": "Te damos la bienvenida a {name}",
+    "homeDescription": "Crea una página desde la barra lateral o retoma lo último que editaste.",
+    "recentPages": "Editadas recientemente",
+    "noPagesYet": "Todavía no hay páginas.",
+    "createFirstPage": "Crear una página",
+    "roles": {
+      "owner": "Propietario",
+      "admin": "Administrador",
+      "member": "Miembro"
+    },
+    "metaTitle": "Inicio",
+    "sharedWithMe": "Compartido conmigo",
+    "ai": "Preguntar a la IA"
+  },
+  "sidebar": {
+    "label": "Barra lateral",
+    "workspaceSection": "Espacio de trabajo",
+    "privateSection": "Privado",
+    "newPage": "Nueva página",
+    "addPageIn": "Añadir página en {section}",
+    "moveToTrash": "Mover a la papelera",
+    "movedToTrash": "«{title}» se ha movido a la papelera.",
+    "undo": "Deshacer",
+    "emptySection": "No hay páginas",
+    "moveToPrivate": "Mover a Privado",
+    "moveToWorkspace": "Mover al espacio de trabajo",
+    "collapseSidebar": "Ocultar barra lateral",
+    "expandSidebar": "Mostrar barra lateral",
+    "expandPage": "Expandir «{title}»",
+    "collapsePage": "Contraer «{title}»",
+    "addSubpageIn": "Añadir subpágina en «{title}»",
+    "actionsFor": "Acciones de «{title}»",
+    "rename": "Renombrar",
+    "renameLabel": "Título de «{title}»",
+    "moveTo": "Mover a…",
+    "moveToTitle": "Mover «{title}» a…",
+    "moveToSearch": "Busca una página o sección…",
+    "moveToEmpty": "No hay destinos que coincidan.",
+    "moved": "Página movida.",
+    "sections": "Secciones",
+    "pages": "Páginas",
+    "restored": "Página restaurada.",
+    "openPage": "Abrir",
+    "newDatabase": "Nueva base de datos",
+    "addDatabaseIn": "Añadir base de datos en {section}",
+    "newDatabaseInside": "Nueva base de datos dentro"
+  },
+  "page": {
+    "titlePlaceholder": "Sin título",
+    "titleLabel": "Título de la página",
+    "notFound": "Esta página no existe o no tienes acceso.",
+    "archivedBanner": "Esta página está en la papelera.",
+    "restore": "Restaurar",
+    "breadcrumbs": "Ruta de la página",
+    "privateBadge": "Privada"
+  },
+  "editor": {
+    "loading": "Cargando el editor…",
+    "unreadable": "No se ha podido abrir el contenido de esta página para editarlo. No se ha modificado nada; si el problema continúa, escríbenos.",
+    "contentLabel": "Contenido de la página",
+    "task": "Tarea",
+    "status": {
+      "connecting": "Conectando…",
+      "saving": "Guardando…",
+      "saved": "Guardado",
+      "offline": "Sin conexión. Los cambios se guardarán al reconectar",
+      "error": "No se ha podido guardar",
+      "denied": "Sin acceso",
+      "readOnly": "Solo lectura",
+      "retry": "Reintentar"
+    },
+    "slash": {
+      "group": "Páginas",
+      "subpage": "Subpágina",
+      "subpageHint": "Crea una página dentro de esta",
+      "subpageAliases": "pagina,página,subpagina,page,hija",
+      "database": "Base de datos",
+      "databaseHint": "Crea una base de datos dentro de esta página",
+      "databaseAliases": "base de datos,tabla,tablero,kanban,calendario,database,bd"
+    },
+    "subpage": {
+      "unavailable": "Página no disponible",
+      "archived": "En la papelera"
+    },
+    "icon": {
+      "add": "Añadir icono",
+      "change": "Cambiar icono",
+      "remove": "Quitar icono",
+      "title": "Icono de la página",
+      "description": "Busca un emoji o elige uno por categoría. Usa las flechas para moverte por la cuadrícula.",
+      "close": "Cerrar",
+      "search": "Buscar emoji",
+      "categories": "Categorías",
+      "emojis": "Emojis",
+      "noResults": "No hay emojis que coincidan."
+    },
+    "cover": {
+      "add": "Añadir portada",
+      "change": "Cambiar portada",
+      "remove": "Quitar portada",
+      "presets": "Degradados",
+      "upload": "Subir imagen…",
+      "preset": {
+        "aurora": "Aurora",
+        "dusk": "Atardecer",
+        "ocean": "Océano",
+        "meadow": "Pradera",
+        "sand": "Arena",
+        "graphite": "Grafito"
+      }
+    },
+    "menu": {
+      "label": "Más acciones de la página"
+    },
+    "export": {
+      "markdown": "Exportar a Markdown",
+      "notReady": "El editor aún se está cargando. Inténtalo en un momento.",
+      "fallbackName": "pagina"
+    },
+    "collab": {
+      "denied": "No tienes acceso a esta página o tu sesión ha caducado. Recarga la página para volver a intentarlo."
+    },
+    "presence": {
+      "label": "Personas en esta página",
+      "more": "+{count}"
+    }
+  },
+  "search": {
+    "title": "Buscar páginas",
+    "placeholder": "Busca por título…",
+    "empty": "No hay resultados.",
+    "recent": "Recientes",
+    "results": "Resultados",
+    "shortcutHint": "Ctrl K",
+    "open": "Buscar páginas (Ctrl K)",
+    "label": "Buscar páginas por título",
+    "loading": "Buscando…"
+  },
+  "trash": {
+    "title": "Papelera",
+    "description": "Las páginas de la papelera se eliminan definitivamente a los {days} días.",
+    "empty": "La papelera está vacía.",
+    "restore": "Restaurar",
+    "deleteForever": "Eliminar definitivamente",
+    "deleteConfirmTitle": "¿Eliminar definitivamente?",
+    "deleteConfirmBody": "Se eliminará «{title}» y todas sus subpáginas. Esta acción no se puede deshacer.",
+    "restored": "Página restaurada.",
+    "deleted": "Página eliminada definitivamente.",
+    "archivedOn": "Movida a la papelera {date}"
+  },
+  "settings": {
+    "title": "Ajustes del espacio de trabajo",
+    "general": "General",
+    "name": "Nombre",
+    "slug": "Dirección (URL)",
+    "slugDescription": "Solo minúsculas, números y guiones.",
+    "saved": "Cambios guardados.",
+    "members": "Miembros",
+    "membersDescription": "Personas con acceso a todas las páginas del espacio de trabajo (salvo las privadas de cada uno).",
+    "invite": "Invitar",
+    "inviteTitle": "Invitar al espacio de trabajo",
+    "inviteEmail": "Correo electrónico",
+    "inviteRole": "Rol",
+    "inviteSent": "Invitación enviada a {email}.",
+    "inviteSentDev": "Invitación creada. En desarrollo, el enlace se muestra en el registro del servidor.",
+    "pendingInvitations": "Invitaciones pendientes",
+    "noPendingInvitations": "No hay invitaciones pendientes.",
+    "revoke": "Revocar",
+    "revoked": "Invitación revocada.",
+    "expires": "Caduca {date}",
+    "changeRole": "Cambiar rol",
+    "roleChanged": "Rol actualizado.",
+    "remove": "Quitar del espacio de trabajo",
+    "removeConfirmTitle": "¿Quitar a {name}?",
+    "removeConfirmBody": "Perderá el acceso a este espacio de trabajo y a sus páginas.",
+    "removed": "Miembro eliminado.",
+    "transfer": "Transferir la propiedad",
+    "transferConfirmTitle": "¿Transferir la propiedad a {name}?",
+    "transferConfirmBody": "Pasarás a ser administrador. Solo el nuevo propietario podrá deshacerlo.",
+    "transferred": "Propiedad transferida.",
+    "leave": "Salir del espacio de trabajo",
+    "leaveConfirmTitle": "¿Salir de {name}?",
+    "leaveConfirmBody": "Perderás el acceso a sus páginas, incluidas tus páginas privadas en este espacio.",
+    "dangerZone": "Zona de peligro",
+    "deleteWorkspace": "Eliminar espacio de trabajo",
+    "deleteWorkspaceBody": "Se eliminarán todas sus páginas, miembros e invitaciones. No se puede deshacer.",
+    "deleteConfirmLabel": "Escribe «{slug}» para confirmar",
+    "deleted": "Espacio de trabajo eliminado.",
+    "plan": "Plan",
+    "planFree": "Gratis",
+    "planPro": "Pro",
+    "usageMembers": "{count} de {limit} miembros",
+    "usageMembersUnlimited": "{count} miembros",
+    "usagePages": "{count} de {limit} páginas",
+    "usagePagesUnlimited": "{count} páginas",
+    "onlyAdmins": "Solo los administradores pueden cambiar estos ajustes.",
+    "left": "Has salido del espacio de trabajo.",
+    "inviteLinkLabel": "Enlace de invitación",
+    "inviteLinkHint": "También puedes compartir este enlace. Solo funciona para {email} y caduca en 7 días.",
+    "copyLink": "Copiar enlace",
+    "copied": "Enlace copiado.",
+    "inviteNotEmailed": "Invitación creada, pero el correo no se ha podido enviar. Comparte el enlace manualmente.",
+    "memberYou": "{name} (tú)",
+    "memberActions": "Acciones para {name}",
+    "planUsage": "Uso del plan",
+    "pendingCount": "{count, plural, one {# invitación pendiente} other {# invitaciones pendientes}}",
+    "billing": "Facturación",
+    "billingDescription": "El plan Pro se paga por miembro. Los cambios de miembros se reflejan en la factura con prorrateo.",
+    "metaTitle": "Ajustes",
+    "pagesLabel": "Páginas",
+    "aiCreditsLabel": "Créditos de IA este mes",
+    "usageAiCredits": "{count} de {limit} créditos",
+    "aiCreditsDetail": "Se renuevan el día 1 de cada mes. Cada acción gasta según su longitud."
+  },
+  "billing": {
+    "onlyAdmins": "Solo el propietario y los administradores pueden ver y gestionar la facturación.",
+    "proTitle": "Plan Pro",
+    "proPitch": "Para equipos que usan el espacio de trabajo a diario.",
+    "featurePages": "Páginas ilimitadas",
+    "featureGuests": "Hasta 100 invitados externos",
+    "featureAi": "6000 créditos de IA al mes",
+    "featureFiles": "Archivos de hasta 100 MB",
+    "monthly": "Mensual",
+    "yearly": "Anual",
+    "perSeatMonth": "{price} por miembro al mes",
+    "perSeatYear": "{price} por miembro al mes ({yearly} al año)",
+    "estimateMonth": "{count, plural, one {Con # miembro} other {Con # miembros}}: {total} al mes",
+    "estimateYear": "{count, plural, one {Con # miembro} other {Con # miembros}}: {total} al año",
+    "payMonthly": "Pasar a Pro (mensual)",
+    "payYearly": "Pasar a Pro (anual)",
+    "finePrint": "Pago seguro con Stripe. Los impuestos se calculan al pagar según tu país. Puedes cancelar cuando quieras: mantienes Pro hasta el final del periodo pagado y después vuelves al plan Gratis sin perder contenido.",
+    "notConfigured": "Los pagos no están configurados en este servidor.",
+    "redirecting": "redirigiendo al pago",
+    "processing": "¡Gracias! Estamos confirmando el pago; el plan se actualizará en unos segundos.",
+    "proActive": "Plan Pro activo",
+    "seats": "{count, plural, one {# miembro facturado} other {# miembros facturados}}",
+    "renewsOn": "se renueva el {date}",
+    "endsOn": "se cancelará el {date}",
+    "trialEndsOn": "la prueba termina el {date}",
+    "pastDue": "El último pago ha fallado. Actualiza el método de pago para no perder el plan Pro.",
+    "incomplete": "El primer pago aún no se ha completado.",
+    "manage": "Gestionar suscripción",
+    "manageHint": "Método de pago, facturas, cambio a anual o cancelación.",
+    "inApp": "La suscripción no se puede contratar ni gestionar desde la app de Android."
+  },
+  "invitation": {
+    "title": "Invitación a {workspace}",
+    "description": "{inviter} te ha invitado a unirte como {role}.",
+    "descriptionNoInviter": "Te han invitado a unirte como {role}.",
+    "accept": "Unirme",
+    "wrongAccount": "Esta invitación es para {email}. Has entrado como {current}.",
+    "switchAccount": "Entrar con otra cuenta",
+    "expired": "Esta invitación ha caducado. Pide una nueva a quien te invitó.",
+    "accepted": "Esta invitación ya se ha usado.",
+    "notFound": "La invitación no existe.",
+    "emailSubject": "{inviter} te ha invitado a {workspace}",
+    "emailHeading": "Te han invitado a {workspace}",
+    "emailBody": "{inviter} te ha invitado a colaborar en el espacio de trabajo «{workspace}». El enlace caduca en 7 días.",
+    "emailCta": "Aceptar invitación",
+    "emailFooter": "Si no esperabas esta invitación, puedes ignorar este correo.",
+    "someone": "Alguien",
+    "metaTitle": "Invitación",
+    "goToApp": "Ir a mis espacios de trabajo"
+  },
+  "account": {
+    "title": "Mi cuenta",
+    "profile": "Perfil",
+    "displayName": "Nombre visible",
+    "email": "Correo electrónico",
+    "language": "Idioma",
+    "saved": "Perfil actualizado.",
+    "metaTitle": "Mi cuenta",
+    "emailHint": "Para cambiar tu correo, escríbenos.",
+    "backToApp": "Volver a mis espacios de trabajo",
+    "security": "Seguridad",
+    "changePassword": "Cambiar contraseña",
+    "changePasswordBody": "Te enviaremos un enlace para elegir una contraseña nueva.",
+    "passwordEmailSent": "Te hemos enviado un enlace para cambiar la contraseña.",
+    "exportTitle": "Descargar mis datos",
+    "exportBody": "Un archivo ZIP con tus páginas en Markdown, tus bases de datos en CSV, las imágenes, tu perfil, tus comentarios y tus conversaciones con la IA. Puede tardar un poco si tienes mucho contenido.",
+    "exportButton": "Descargar mis datos (ZIP)",
+    "deleteTitle": "Eliminar mi cuenta",
+    "deleteWhatGoes": "Se borran tu perfil, tus páginas privadas, tus conversaciones con la IA y los espacios de trabajo en los que eres la única persona.",
+    "deleteWhatStays": "Lo que escribiste en espacios compartidos se queda allí, sin tu nombre.",
+    "deleteOwned": "Si eres propietario de un espacio con más miembros, transfiere la propiedad o elimínalo antes. Si tiene una suscripción activa, cancélala primero.",
+    "deleteConfirmLabel": "Escribe tu correo ({email}) para confirmar",
+    "deleteAccount": "Eliminar mi cuenta para siempre"
+  },
+  "cookies": {
+    "title": "Usamos cookies",
+    "body": "Usamos cookies técnicas imprescindibles para que el servicio funcione. Con tu permiso, también usaremos cookies de analítica para mejorar el producto. Más detalles en la <link>política de cookies</link>.",
+    "acceptAll": "Aceptar analítica",
+    "rejectAll": "Solo imprescindibles",
+    "customize": "Configurar",
+    "settingsTitle": "Configuración de cookies",
+    "necessary": "Imprescindibles",
+    "necessaryBody": "Sesión, seguridad y preferencias. Siempre activas.",
+    "analytics": "Analítica",
+    "analyticsBody": "Nos ayudan a entender cómo se usa el producto (PostHog, servidores en la UE). Nunca incluyen el contenido de tus páginas.",
+    "save": "Guardar preferencias"
+  },
+  "legal": {
+    "draftNotice": "Borrador provisional pendiente de revisión legal. Los datos entre corchetes se completarán antes del lanzamiento.",
+    "lastUpdated": "Última actualización: {date}",
+    "otherDocuments": "Otros documentos legales",
+    "docs": {
+      "privacidad": {
+        "title": "Política de privacidad",
+        "description": "Qué datos tratamos, para qué, con qué base jurídica, quién los trata y cómo ejercer tus derechos.",
+        "sections": [
+          {
+            "heading": "1. Responsable del tratamiento",
+            "paragraphs": [
+              "El responsable de tus datos es [TITULAR], con NIF [NIF] y domicilio en [DOMICILIO]. Puedes escribirnos a [EMAIL_PRIVACIDAD] para cualquier cuestión sobre privacidad."
+            ]
+          },
+          {
+            "heading": "2. Qué datos tratamos",
+            "items": [
+              "Datos de cuenta: nombre, correo electrónico y contraseña (guardada cifrada por nuestro proveedor de autenticación; nunca la vemos). Si entras con Google, recibimos tu nombre, correo y foto de perfil.",
+              "Contenido que creas: espacios de trabajo, páginas y su contenido, y las invitaciones que envías (incluido el correo de la persona invitada).",
+              "Inteligencia artificial: lo que pides a la IA, el texto de las páginas que se le envía para responder, las conversaciones del chat y fragmentos indexados de tus páginas para poder buscar en ellas.",
+              "Facturación: los datos de pago, dirección fiscal y NIF o IVA los recoge y guarda Stripe; nosotros solo guardamos el identificador de cliente, el plan, el número de miembros facturados y el estado de la suscripción.",
+              "Datos técnicos y de seguridad: registros del servidor, dirección IP para limitar abusos y fecha de aceptación de estos documentos.",
+              "Analítica de producto, solo si la aceptas: uso agregado de funciones, sin el contenido de tus páginas.",
+              "Errores de la aplicación: información técnica del fallo, sin cookies, cabeceras de sesión, cuerpos de peticiones ni enlaces con tokens."
+            ]
+          },
+          {
+            "heading": "3. Finalidades y bases jurídicas",
+            "items": [
+              "Prestar el servicio (cuenta, espacios, páginas, colaboración e invitaciones): ejecución del contrato (art. 6.1.b RGPD).",
+              "Seguridad, prevención de abusos y diagnóstico de errores: interés legítimo en mantener el servicio seguro y funcionando (art. 6.1.f RGPD).",
+              "Analítica de producto: tu consentimiento (art. 6.1.a RGPD), que puedes retirar en cualquier momento desde «Configurar cookies».",
+              "Correos transaccionales (confirmación de cuenta, recuperación de contraseña, invitaciones): ejecución del contrato.",
+              "Funciones de inteligencia artificial (resumir, reescribir, continuar y el chat sobre tus páginas): ejecución del contrato. Solo se envía a los proveedores el texto necesario para cada petición.",
+              "Cobro de las suscripciones y facturación: ejecución del contrato y cumplimiento de obligaciones fiscales (art. 6.1.b y 6.1.c RGPD)."
+            ]
+          },
+          {
+            "heading": "4. Quién trata tus datos por nuestra cuenta",
+            "paragraphs": [
+              "Usamos proveedores que actúan como encargados del tratamiento, con contrato conforme al art. 28 RGPD. Siempre que el proveedor lo permite, elegimos centros de datos en la Unión Europea."
+            ],
+            "items": [
+              "Supabase: base de datos, autenticación y almacenamiento (región UE).",
+              "Vercel: alojamiento de la aplicación (funciones en Fráncfort).",
+              "Fly.io: servidor de colaboración en tiempo real (Fráncfort).",
+              "Resend: envío de correos transaccionales.",
+              "Sentry: monitorización de errores.",
+              "PostHog: analítica de producto (servidores en la UE), solo con tu consentimiento.",
+              "Upstash: limitación de peticiones para prevenir abusos.",
+              "Anthropic: modelos de inteligencia artificial que procesan el texto de cada petición de IA. [Revisar las condiciones comerciales y de conservación de datos del contrato].",
+              "Voyage AI: cálculo de representaciones numéricas (embeddings) del texto de tus páginas para la búsqueda del chat.",
+              "Stripe: pagos, facturas e impuestos de las suscripciones."
+            ]
+          },
+          {
+            "heading": "5. Transferencias internacionales",
+            "paragraphs": [
+              "Algunos proveedores (por ejemplo, Anthropic, Voyage AI y Stripe) pueden tratar datos fuera del Espacio Económico Europeo. En esos casos la transferencia se ampara en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo aprobadas por la Comisión Europea. [Revisar con el contrato de cada proveedor]."
+            ]
+          },
+          {
+            "heading": "6. Cuánto tiempo conservamos los datos",
+            "items": [
+              "Los datos de tu cuenta y tu contenido, mientras la cuenta exista.",
+              "Las páginas de la papelera se eliminan definitivamente a los 30 días.",
+              "Las imágenes que ya no aparecen en ninguna página se borran automáticamente a los 7 días, y las subidas que no llegaron a completarse, al día siguiente.",
+              "Las conversaciones con la IA se conservan hasta que las borres o elimines tu cuenta.",
+              "Los datos de facturación se conservan el tiempo que exige la normativa fiscal y mercantil ([N] años).",
+              "Al eliminar tu cuenta borramos tus datos, salvo los que debamos conservar por obligación legal. Las copias de seguridad se sobrescriben en un máximo de [N] días.",
+              "Los registros técnicos y de errores se conservan un máximo de [N] días."
+            ]
+          },
+          {
+            "heading": "7. Tus derechos",
+            "paragraphs": [
+              "Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento, escribiendo a [EMAIL_PRIVACIDAD]. Además, desde «Tu cuenta» puedes descargar todos tus datos en un archivo ZIP (páginas en Markdown, bases de datos en CSV, imágenes, comentarios y conversaciones con la IA) y eliminar tu cuenta.",
+              "Si consideras que no hemos atendido correctamente tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es)."
+            ]
+          },
+          {
+            "heading": "8. Seguridad",
+            "paragraphs": [
+              "Ciframos las comunicaciones, aplicamos control de acceso por fila en la base de datos para que cada persona solo vea los espacios y páginas a los que pertenece, y limitamos los intentos de acceso."
+            ]
+          },
+          {
+            "heading": "9. Menores",
+            "paragraphs": ["El servicio no está dirigido a menores de 14 años."]
+          },
+          {
+            "heading": "10. Cambios",
+            "paragraphs": [
+              "Si cambiamos esta política de forma relevante te avisaremos y, cuando sea necesario, te pediremos que la aceptes de nuevo."
+            ]
+          }
+        ]
+      },
+      "terminos": {
+        "title": "Términos del servicio",
+        "description": "Condiciones de uso del servicio: cuenta, contenido, espacios de trabajo, planes y responsabilidades.",
+        "sections": [
+          {
+            "heading": "1. Objeto",
+            "paragraphs": [
+              "Estos términos regulan el uso de {appName}, un espacio de trabajo en línea para crear páginas, organizarlas y colaborar con otras personas, prestado por [TITULAR] (en adelante, «nosotros»). Al crear una cuenta los aceptas."
+            ]
+          },
+          {
+            "heading": "2. Cuenta",
+            "paragraphs": [
+              "Debes tener al menos 14 años, dar datos veraces y custodiar tu contraseña. Eres responsable de la actividad de tu cuenta. Puedes dejar de usar el servicio y eliminar tu cuenta cuando quieras."
+            ]
+          },
+          {
+            "heading": "3. Tu contenido",
+            "paragraphs": [
+              "El contenido que creas es tuyo. Nos concedes solo la licencia necesaria para alojarlo, mostrarlo a las personas con las que lo compartes y prestar el servicio. No lo usamos para otros fines ni lo vendemos."
+            ]
+          },
+          {
+            "heading": "4. Espacios de trabajo",
+            "paragraphs": [
+              "Quien crea un espacio de trabajo es su propietario y decide quién entra y con qué rol. Las páginas de un espacio son visibles para todos sus miembros, salvo las de la sección Privado de cada persona. El propietario puede eliminar el espacio y su contenido."
+            ]
+          },
+          {
+            "heading": "5. Uso aceptable",
+            "items": [
+              "No uses el servicio para actividades ilegales ni para alojar contenido que vulnere derechos de terceros.",
+              "No intentes acceder a datos de otras personas, eludir los límites técnicos o sobrecargar el servicio.",
+              "No envíes invitaciones no solicitadas de forma masiva."
+            ]
+          },
+          {
+            "heading": "6. Planes",
+            "paragraphs": [
+              "El plan gratuito tiene límites de páginas, miembros, invitados, créditos de IA y tamaño de archivo, publicados en la página de precios.",
+              "El plan Pro se paga por adelantado, por cada miembro del espacio de trabajo y por mes o por año, y se renueva automáticamente. Si cambia el número de miembros, el importe se ajusta de forma proporcional. Puedes cancelarlo en cualquier momento desde «Facturación»; seguirá activo hasta el final del periodo pagado. Los precios vigentes son los de la página de precios, con los impuestos que correspondan según tu país.",
+              "Si vuelves al plan gratuito no se borra nada, pero no podrás crear más de lo que permiten sus límites.",
+              "[Revisar: derecho de desistimiento de consumidores en servicios digitales y política de reembolsos]."
+            ]
+          },
+          {
+            "heading": "7. Inteligencia artificial",
+            "paragraphs": [
+              "Las funciones de IA generan texto automáticamente y pueden equivocarse. Revisa sus respuestas antes de usarlas. El texto generado es tuyo en la misma medida que el resto de tu contenido."
+            ]
+          },
+          {
+            "heading": "8. Disponibilidad y cambios del servicio",
+            "paragraphs": [
+              "Trabajamos para que el servicio esté disponible y tus datos protegidos, pero no podemos garantizar un funcionamiento ininterrumpido. Podemos modificar funciones; si un cambio te afecta de forma relevante, te avisaremos con antelación."
+            ]
+          },
+          {
+            "heading": "9. Suspensión",
+            "paragraphs": [
+              "Podemos suspender cuentas que incumplan estos términos de forma grave o reiterada, avisándote cuando sea posible."
+            ]
+          },
+          {
+            "heading": "10. Responsabilidad",
+            "paragraphs": [
+              "Respondemos de los daños causados por dolo o negligencia grave. En lo demás, y en la medida permitida por la ley, nuestra responsabilidad se limita al importe que hayas pagado en los últimos 12 meses. Nada de lo anterior limita los derechos que te reconoce la normativa de consumidores."
+            ]
+          },
+          {
+            "heading": "11. Ley aplicable",
+            "paragraphs": [
+              "Estos términos se rigen por la ley española. Si eres consumidor, puedes acudir a los tribunales de tu domicilio."
+            ]
+          }
+        ]
+      },
+      "cookies": {
+        "title": "Política de cookies",
+        "description": "Qué cookies y almacenamiento local usamos, para qué y cómo cambiar tu elección.",
+        "sections": [
+          {
+            "heading": "1. Qué son",
+            "paragraphs": [
+              "Las cookies y el almacenamiento local son pequeños datos que el navegador guarda para que una web funcione o para recordar tus preferencias."
+            ]
+          },
+          {
+            "heading": "2. Imprescindibles (siempre activas)",
+            "paragraphs": [
+              "Son necesarias para prestar el servicio que pides y no requieren consentimiento."
+            ],
+            "items": [
+              "Sesión: cookies «sb-…-auth-token» de nuestro proveedor de autenticación, mientras mantengas la sesión iniciada.",
+              "Inicio con Google: cookie temporal «sb-…-code-verifier» que protege el proceso de acceso y se elimina al terminarlo.",
+              "Tu elección de cookies: almacenamiento local «consent.v1».",
+              "Preferencias de interfaz: tema claro u oscuro («theme»), barra lateral plegada y páginas desplegadas, en almacenamiento local."
+            ]
+          },
+          {
+            "heading": "3. Analítica (solo con tu consentimiento)",
+            "paragraphs": [
+              "Si la aceptas, PostHog (servidores en la UE) guarda un identificador aleatorio (cookie o almacenamiento local «ph_…») para medir de forma agregada qué funciones se usan. No grabamos sesiones y los textos se enmascaran."
+            ]
+          },
+          {
+            "heading": "4. Monitorización de errores",
+            "paragraphs": [
+              "Sentry recibe información técnica de los errores a través de nuestro propio dominio y no guarda cookies en tu navegador."
+            ]
+          },
+          {
+            "heading": "5. Cómo cambiar tu elección",
+            "paragraphs": [
+              "Puedes aceptar o rechazar la analítica en cualquier momento desde «Configurar cookies», en el pie de página. También puedes borrar las cookies desde tu navegador; si borras las de sesión, tendrás que volver a entrar."
+            ]
+          }
+        ]
+      },
+      "aviso-legal": {
+        "title": "Aviso legal",
+        "description": "Datos del titular del sitio web y condiciones generales de uso.",
+        "sections": [
+          {
+            "heading": "1. Titular",
+            "paragraphs": [
+              "En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), te informamos de que este sitio web pertenece a [TITULAR], con NIF [NIF], domicilio en [DOMICILIO] y correo de contacto [EMAIL_CONTACTO]. [Datos registrales, si los hay]."
+            ]
+          },
+          {
+            "heading": "2. Uso del sitio",
+            "paragraphs": [
+              "El acceso al sitio es gratuito. El uso de la aplicación se rige por los Términos del servicio y la Política de privacidad."
+            ]
+          },
+          {
+            "heading": "3. Propiedad intelectual",
+            "paragraphs": [
+              "La marca, el diseño y el código del sitio pertenecen a [TITULAR] o a sus licenciantes. El contenido que publican los usuarios pertenece a sus autores."
+            ]
+          },
+          {
+            "heading": "4. Enlaces",
+            "paragraphs": [
+              "No nos hacemos responsables del contenido de sitios de terceros a los que enlacemos."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "errors": {
+    "notFoundTitle": "No encontramos esta página",
+    "notFoundBody": "Puede que el enlace esté mal o que la página ya no exista.",
+    "genericTitle": "Algo ha ido mal",
+    "genericBody": "Ya estamos avisados. Vuelve a intentarlo en unos segundos.",
+    "retry": "Reintentar",
+    "goHome": "Ir al inicio",
+    "plan_limit_pages": "Has alcanzado el límite de páginas de tu plan.",
+    "plan_limit_members": "Has alcanzado el límite de miembros de tu plan.",
+    "plan_limit_ai": "Has agotado los créditos de IA de este mes.",
+    "ai_not_configured": "La IA no está disponible en este servidor.",
+    "ai_unavailable": "El servicio de IA no responde ahora mismo. Inténtalo de nuevo en unos minutos.",
+    "ai_refused": "La IA no ha podido responder a esta petición.",
+    "plan_limit_file_size": "El archivo supera el tamaño máximo de tu plan.",
+    "invalid_workspace_name": "El nombre no es válido.",
+    "invalid_email": "El correo electrónico no es válido.",
+    "invalid_role": "Ese rol no está permitido.",
+    "already_member": "Esa persona ya es miembro.",
+    "invitation_invalid": "La invitación no es válida o ha caducado.",
+    "invitation_email_mismatch": "La invitación es para otro correo electrónico.",
+    "cannot_change_own_role": "No puedes cambiar tu propio rol.",
+    "insufficient_role": "No tienes permiso para gestionar a esta persona.",
+    "member_not_found": "Esa persona no es miembro del espacio de trabajo.",
+    "use_leave_workspace": "Para salir del espacio de trabajo usa «Salir».",
+    "owner_cannot_leave": "Transfiere la propiedad antes de salir.",
+    "already_owner": "Ya eres el propietario.",
+    "confirmation_mismatch": "El texto de confirmación no coincide.",
+    "workspace_has_active_subscription": "Cancela la suscripción antes de eliminar el espacio de trabajo.",
+    "account_owns_shared_workspaces": "Eres propietario de un espacio de trabajo con más miembros. Transfiere la propiedad o elimínalo antes de borrar tu cuenta.",
+    "page_not_found": "La página no existe o no tienes acceso.",
+    "page_archived": "La página está en la papelera. Restáurala para editarla.",
+    "version_conflict": "Esta página ha cambiado en otra pestaña o la ha editado otra persona.",
+    "invalid_content": "El contenido incluye enlaces o archivos no permitidos.",
+    "content_too_large": "La página es demasiado grande para guardarla.",
+    "file_type_not_allowed": "Solo se admiten imágenes PNG, JPG, GIF, WebP o AVIF.",
+    "invalid_file": "El archivo no es válido o está vacío.",
+    "upload_failed": "No se ha podido subir el archivo. Inténtalo de nuevo.",
+    "restore_parent_first": "Restaura antes la base de datos que contiene esta fila.",
+    "slug_taken": "Esa dirección ya está en uso.",
+    "billing_not_configured": "Los pagos aún no están configurados en este servidor.",
+    "billing_unavailable": "No hemos podido conectar con el servicio de pagos. Inténtalo de nuevo en unos minutos.",
+    "billing_no_customer": "Este espacio de trabajo todavía no tiene datos de facturación.",
+    "forbidden": "No tienes permiso para hacer esto.",
+    "not_authenticated": "Tu sesión ha caducado. Vuelve a entrar.",
+    "rate_limited": "Demasiados intentos. Espera un momento y vuelve a probar.",
+    "validation": "Revisa los campos marcados.",
+    "unexpected": "Ha ocurrido un error inesperado. Inténtalo de nuevo.",
+    "invalid_property_config": "La configuración de la propiedad no es válida.",
+    "invalid_property_value": "Ese valor no es válido para esta propiedad.",
+    "invalid_property_type": "No se puede convertir esta propiedad a ese tipo.",
+    "property_not_found": "La propiedad ya no existe.",
+    "invalid_view_config": "La configuración de la vista no es válida.",
+    "invalid_relation": "Solo puedes relacionar filas de la base de datos configurada.",
+    "invalid_database": "No se pudo crear la base de datos.",
+    "invalid_parent": "No se puede crear una base de datos dentro de otra.",
+    "invalid_query": "La consulta no es válida.",
+    "plan_limit_guests": "Has alcanzado el límite de invitados de tu plan.",
+    "user_not_found": "No hay ninguna cuenta con ese correo. Pídele que se registre o comparte un enlace.",
+    "cannot_share_with_self": "Ya tienes acceso a esta página.",
+    "invalid_access": "Ese nivel de acceso no está permitido para invitados.",
+    "invalid_share_link": "El enlace no es válido, ha caducado o se ha desactivado.",
+    "invalid_comment": "El comentario está vacío o es demasiado largo.",
+    "invalid_reaction": "Esa reacción no está disponible.",
+    "comment_not_allowed": "Solo puedes leer los comentarios de esta página.",
+    "collab_unavailable": "No se puede conectar con el servidor de edición. Reintentando…"
+  },
+  "validation": {
+    "email": "Introduce un correo electrónico válido.",
+    "passwordRequired": "Introduce tu contraseña.",
+    "passwordLength": "La contraseña debe tener al menos 10 caracteres.",
+    "passwordTooLong": "La contraseña es demasiado larga.",
+    "passwordLetters": "La contraseña debe incluir letras.",
+    "passwordDigits": "La contraseña debe incluir números.",
+    "passwordMismatch": "Las contraseñas no coinciden.",
+    "nameRequired": "Introduce tu nombre.",
+    "nameTooLong": "El nombre es demasiado largo.",
+    "acceptLegal": "Debes aceptar los términos y la política de privacidad.",
+    "workspaceNameRequired": "Introduce un nombre.",
+    "workspaceNameTooLong": "El nombre es demasiado largo (máximo 100 caracteres).",
+    "slug": "Usa entre 3 y 48 caracteres: minúsculas, números y guiones (sin guion al principio ni al final).",
+    "role": "Elige un rol.",
+    "confirmation": "Escribe el texto de confirmación.",
+    "titleTooLong": "El título es demasiado largo.",
+    "id": "Identificador no válido.",
+    "token": "Enlace no válido.",
+    "position": "Posición no válida.",
+    "path": "Ruta no válida.",
+    "icon": "Elige un emoji.",
+    "cover": "Portada no válida.",
+    "commentRequired": "Escribe un comentario.",
+    "commentTooLong": "El comentario es demasiado largo (máximo 10 000 caracteres y 50 líneas)."
+  },
+  "database": {
+    "defaultTitleProperty": "Nombre",
+    "loadError": "No se pudo cargar la base de datos.",
+    "viewTypes": {
+      "table": "Tabla",
+      "board": "Tablero",
+      "calendar": "Calendario"
+    },
+    "views": "Vistas",
+    "addView": "Añadir vista",
+    "viewMenu": "Opciones de la vista «{name}»",
+    "renameView": "Renombrar vista",
+    "viewName": "Nombre de la vista",
+    "deleteView": "Eliminar vista",
+    "changeLayout": "Diseño",
+    "propertyTypes": {
+      "title": "Título",
+      "text": "Texto",
+      "number": "Número",
+      "select": "Selección",
+      "date": "Fecha",
+      "checkbox": "Casilla",
+      "relation": "Relación"
+    },
+    "properties": "Propiedades",
+    "propertiesHint": "Elige qué propiedades se ven en esta vista.",
+    "addProperty": "Añadir propiedad",
+    "newProperty": "Nueva propiedad",
+    "propertyName": "Nombre",
+    "propertyType": "Tipo",
+    "propertyMenu": "Opciones de la propiedad «{name}»",
+    "renameProperty": "Renombrar",
+    "editOptions": "Editar opciones",
+    "changeType": "Cambiar tipo",
+    "changeTypeHint": "Los valores se convierten cuando es posible; los que no encajan se vacían.",
+    "deleteProperty": "Eliminar propiedad",
+    "deletePropertyTitle": "¿Eliminar «{name}»?",
+    "deletePropertyBody": "Se borrará su valor en todas las filas. No se puede deshacer.",
+    "hideProperty": "Ocultar en esta vista",
+    "showProperty": "Mostrar «{name}»",
+    "hideNamed": "Ocultar «{name}»",
+    "moveLeft": "Mover a la izquierda",
+    "moveRight": "Mover a la derecha",
+    "options": "Opciones",
+    "addOption": "Añadir opción",
+    "optionName": "Nombre de la opción",
+    "optionColor": "Color de «{name}»",
+    "removeOption": "Quitar «{name}»",
+    "noOptions": "Todavía no hay opciones.",
+    "colors": {
+      "default": "Por defecto",
+      "gray": "Gris",
+      "brown": "Marrón",
+      "orange": "Naranja",
+      "yellow": "Amarillo",
+      "green": "Verde",
+      "blue": "Azul",
+      "purple": "Morado",
+      "pink": "Rosa",
+      "red": "Rojo"
+    },
+    "numberFormat": "Formato",
+    "numberFormats": {
+      "number": "Número",
+      "percent": "Porcentaje",
+      "eur": "Euro",
+      "usd": "Dólar estadounidense"
+    },
+    "relationTarget": "Base de datos relacionada",
+    "chooseDatabase": "Elige una base de datos",
+    "create": "Crear",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "filter": "Filtrar",
+    "filterCount": "{count, plural, one {# filtro} other {# filtros}}",
+    "filterTitle": "Filtros de la vista",
+    "addFilter": "Añadir filtro",
+    "removeFilter": "Quitar filtro",
+    "filterMatch": "Mostrar filas que cumplan",
+    "matchAll": "todas las condiciones",
+    "matchAny": "alguna condición",
+    "noFilters": "No hay filtros en esta vista.",
+    "filterProperty": "Propiedad",
+    "filterOperator": "Condición",
+    "filterValue": "Valor",
+    "operators": {
+      "contains": "contiene",
+      "not_contains": "no contiene",
+      "eq": "es igual a",
+      "neq": "no es igual a",
+      "starts_with": "empieza por",
+      "ends_with": "termina en",
+      "is_empty": "está vacío",
+      "is_not_empty": "no está vacío",
+      "lt": "es menor que",
+      "lte": "es menor o igual que",
+      "gt": "es mayor que",
+      "gte": "es mayor o igual que",
+      "before": "es antes de",
+      "after": "es después de",
+      "on_or_before": "es el o antes de",
+      "on_or_after": "es el o después de"
+    },
+    "today": "Hoy",
+    "checked": "Marcada",
+    "unchecked": "Sin marcar",
+    "sort": "Ordenar",
+    "sortCount": "{count, plural, one {# orden} other {# órdenes}}",
+    "sortTitle": "Orden de la vista",
+    "addSort": "Añadir orden",
+    "removeSort": "Quitar orden",
+    "noSorts": "Las filas siguen el orden manual.",
+    "ascending": "Ascendente",
+    "descending": "Descendente",
+    "sortDirection": "Dirección",
+    "search": "Buscar",
+    "searchLabel": "Buscar por título en esta base de datos",
+    "newRow": "Nueva",
+    "newRowLabel": "Nueva fila",
+    "rowCount": "{count, plural, one {# fila} other {# filas}}",
+    "loadMore": "Cargar más",
+    "empty": "Todavía no hay filas.",
+    "emptyFiltered": "Ninguna fila coincide con la búsqueda o los filtros.",
+    "openRow": "Abrir",
+    "rowMenu": "Acciones de «{title}»",
+    "rowTitle": "Título de la fila",
+    "deleteRow": "Mover a la papelera",
+    "emptyValue": "Vacío",
+    "editCell": "{property} de «{row}»",
+    "groupBy": "Agrupar por",
+    "noGroup": "Sin {property}",
+    "needSelect": "El tablero agrupa por una propiedad de selección. Añade una para empezar.",
+    "addSelectProperty": "Añadir propiedad de selección",
+    "moveCard": "Mover «{title}» a",
+    "dateProperty": "Propiedad de fecha",
+    "needDate": "El calendario usa una propiedad de fecha. Añade una para empezar.",
+    "addDateProperty": "Añadir propiedad de fecha",
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "moreInDay": "{count, plural, one {# más} other {# más}}",
+    "moreInDayLabel": "Ver todas las filas del {date}",
+    "newRowOn": "Nueva fila el {date}",
+    "startDate": "Inicio",
+    "endDate": "Fin",
+    "addEndDate": "Añadir fecha de fin",
+    "removeEndDate": "Quitar fecha de fin",
+    "clear": "Vaciar",
+    "relationSearch": "Buscar filas…",
+    "relationEmpty": "No hay filas que coincidan.",
+    "removeRelation": "Quitar «{title}»",
+    "relationMissing": "La base de datos relacionada ya no está disponible.",
+    "panelLabel": "Propiedades de la fila",
+    "inlineMissing": "Esta base de datos ya no existe o no tienes acceso.",
+    "openFullPage": "Abrir como página"
+  },
+  "shared": {
+    "title": "Compartido conmigo",
+    "description": "Páginas que otras personas han compartido contigo. Cada una conserva los permisos que te dieron.",
+    "empty": "Todavía nadie ha compartido una página contigo.",
+    "emptyShort": "Nada por ahora.",
+    "pages": "Páginas compartidas",
+    "inWorkspace": "En {workspace}",
+    "myWorkspaces": "Mis espacios de trabajo",
+    "createWorkspace": "Crear un espacio de trabajo",
+    "access": {
+      "view": "Puede ver",
+      "comment": "Puede comentar",
+      "edit": "Puede editar",
+      "full_access": "Acceso total"
+    }
+  },
+  "share": {
+    "button": "Compartir",
+    "title": "Compartir la página",
+    "description": "Da acceso a esta página y a sus subpáginas a personas de fuera de tu espacio de trabajo, o publícala en la web.",
+    "close": "Cerrar",
+    "loading": "Cargando…",
+    "emailLabel": "Invitar por correo electrónico",
+    "emailHint": "La persona necesita una cuenta con ese correo.",
+    "accessLabel": "Nivel de acceso de la invitación",
+    "invite": "Invitar",
+    "invited": "Se ha compartido la página con {email}.",
+    "people": "Personas con acceso",
+    "membersNote": "Los miembros del espacio de trabajo tienen acceso total.",
+    "noGuests": "Nadie de fuera del espacio de trabajo tiene acceso todavía.",
+    "viaLink": "por enlace",
+    "accessOf": "Acceso de {name}",
+    "remove": "Quitar",
+    "removed": "{name} ya no tiene acceso.",
+    "links": "Enlaces para invitar",
+    "linksHint": "Quien abra el enlace e inicie sesión obtiene este acceso. Si revocas el enlace, también lo pierde.",
+    "linkLabel": "Enlace con acceso «{access}»",
+    "linkAccessLabel": "Nivel de acceso del nuevo enlace",
+    "createLink": "Crear enlace",
+    "linkCreated": "Enlace creado.",
+    "revoke": "Revocar",
+    "revoked": "Enlace revocado.",
+    "web": "Publicar en la web",
+    "publish": "Publicar esta página en la web",
+    "publishHint": "Cualquiera con el enlace podrá leerla, con sus subpáginas, sin iniciar sesión. Los buscadores no la indexan.",
+    "published": "La página está publicada.",
+    "unpublished": "La página ya no está publicada.",
+    "publicLink": "Enlace público",
+    "copy": "Copiar",
+    "copied": "Enlace copiado.",
+    "access": {
+      "view": "Puede ver",
+      "comment": "Puede comentar",
+      "edit": "Puede editar"
+    },
+    "someone": "Alguien",
+    "untitledPage": "una página sin título",
+    "emailSubject": "{sharer} ha compartido «{title}» contigo",
+    "emailHeading": "Te han compartido «{title}»",
+    "emailBody": "{sharer} ha compartido contigo la página «{title}» en {appName} ({access}).",
+    "emailCta": "Abrir la página",
+    "emailFooter": "Si no esperabas este correo, puedes ignorarlo."
+  },
+  "publicPage": {
+    "updated": "Actualizada el {date}",
+    "unreadable": "No se puede mostrar el contenido de esta página.",
+    "rows": "Elementos",
+    "done": "Hecha",
+    "pending": "Pendiente",
+    "madeWith": "Publicada con {appName}.",
+    "cta": "Crea tu espacio gratis",
+    "invite": {
+      "metaTitle": "Página compartida",
+      "title": "Te han invitado a una página",
+      "description": "Al abrirla obtendrás el acceso que te han dado. Quien la compartió podrá ver tu nombre y tu correo.",
+      "open": "Abrir la página"
+    }
+  },
+  "comments": {
+    "button": "Comentarios",
+    "title": "Comentarios de la página",
+    "close": "Cerrar comentarios",
+    "newLabel": "Escribe un comentario",
+    "submit": "Comentar",
+    "replyLabel": "Escribe una respuesta",
+    "reply": "Responder",
+    "editLabel": "Edita tu comentario",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "edited": "(editado)",
+    "resolve": "Resolver",
+    "reopen": "Reabrir",
+    "resolvedBy": "Resuelto por {name}",
+    "someone": "Alguien",
+    "threadLabel": "Conversación iniciada por {author}",
+    "addReaction": "Añadir reacción",
+    "reactWith": "Reaccionar con {emoji}",
+    "reactionCount": "personas reaccionaron con {emoji}",
+    "showResolved": "{count, plural, one {Mostrar # resuelto} other {Mostrar # resueltos}}",
+    "loading": "Cargando comentarios…",
+    "loadError": "No se pudieron cargar los comentarios.",
+    "empty": "Todavía no hay comentarios en esta página.",
+    "readOnly": "Puedes leer los comentarios, pero no añadir nuevos."
+  },
+  "ai": {
+    "toolbar": "IA",
+    "toolbarLabel": "Escribir con IA",
+    "styles": {
+      "improve": "Mejorar la redacción",
+      "fix": "Corregir ortografía y gramática",
+      "shorter": "Hacer más breve",
+      "formal": "Tono más formal",
+      "friendly": "Tono más cercano"
+    },
+    "summarizeSelection": "Resumir la selección",
+    "slash": {
+      "group": "IA",
+      "continue": "Continuar escribiendo",
+      "continueHint": "La IA sigue escribiendo desde aquí",
+      "continueAliases": "ia,ai,continuar,escribir,seguir",
+      "summarize": "Resumir la página",
+      "summarizeHint": "Añade un resumen de la página",
+      "summarizeAliases": "ia,ai,resumen,resumir,sumario"
+    },
+    "panel": {
+      "title": "Asistente de IA",
+      "actions": {
+        "rewrite": "Reescribir",
+        "summarize": "Resumen",
+        "continue": "Continuación"
+      },
+      "writing": "Escribiendo…",
+      "ready": "Respuesta lista. Elige qué hacer con ella.",
+      "replace": "Reemplazar",
+      "insertBelow": "Insertar debajo",
+      "discard": "Descartar",
+      "stop": "Detener",
+      "retry": "Reintentar",
+      "credits": "{credits, plural, one {# crédito} other {# créditos}}",
+      "disclaimer": "La IA puede equivocarse: revisa el texto antes de usarlo."
+    },
+    "emptySelection": "Selecciona algún texto para usar la IA.",
+    "tooLong": "El texto es demasiado largo para la IA (máximo 20 000 caracteres). Selecciona una parte.",
+    "limitHint": "Puedes ver el consumo en los ajustes del espacio de trabajo."
+  },
+  "aiChat": {
+    "title": "Preguntar a la IA",
+    "description": "Pregunta sobre el contenido de tus páginas. Las respuestas citan las páginas de las que salen y solo usan las que puedes leer.",
+    "history": "Conversaciones",
+    "newChat": "Nueva conversación",
+    "untitledChat": "Conversación sin título",
+    "deleteChat": "Borrar la conversación «{title}»",
+    "deleted": "Conversación borrada.",
+    "empty": "Aún no hay mensajes. Escribe tu pregunta abajo.",
+    "you": "Tú",
+    "assistant": "Asistente",
+    "thinking": "Buscando en tus páginas…",
+    "answered": "Respuesta lista.",
+    "questionLabel": "Tu pregunta",
+    "placeholder": "Por ejemplo: ¿qué decidimos sobre la campaña de marzo?",
+    "hint": "Intro para enviar · Mayús+Intro para una línea nueva. La IA puede equivocarse: comprueba las fuentes.",
+    "send": "Enviar",
+    "stop": "Detener",
+    "sources": "Fuentes",
+    "untitledPage": "Sin título",
+    "limitHint": "Puedes ver el consumo en los ajustes del espacio de trabajo."
+  },
+  "export": {
+    "readme": "Exportación de tus datos de {app} ({date})\n\nCuenta/\n  perfil.json — tu perfil, las condiciones aceptadas y los espacios de trabajo de los que eres miembro.\n  comentarios.json — los comentarios que has escrito.\n  conversaciones-ia.json — tus conversaciones con la IA.\n\nUna carpeta por espacio de trabajo con todo lo que puedes leer en él:\n  Espacio de trabajo/ y Privado/ — cada página es un archivo Markdown (.md); sus subpáginas están en la carpeta del mismo nombre.\n  Las bases de datos son archivos CSV (UTF-8) con una columna por propiedad; cada fila tiene además su página en la carpeta de la base de datos.\n  Archivos/ — las imágenes de las páginas.\n\nNo se incluyen las páginas de la papelera ni las que otras personas te han compartido como invitado.\n",
+    "accountFolder": "Cuenta",
+    "filesFolder": "Archivos",
+    "sharedFolder": "Espacio de trabajo",
+    "privateFolder": "Privado",
+    "untitled": "Sin título",
+    "yes": "Sí",
+    "no": "No"
+  },
+  "accountDeleted": {
+    "title": "Tu cuenta se ha eliminado",
+    "body": "Hemos borrado tu cuenta y tus datos. Las copias de seguridad se renuevan en un plazo máximo de 30 días. Gracias por haber usado el servicio.",
+    "home": "Ir a la página de inicio"
+  },
+  "pricing": {
+    "metaTitle": "Precios",
+    "metaDescription": "Plan Gratis para siempre y plan Pro por 10 € por miembro al mes. Páginas ilimitadas, más invitados y más créditos de IA.",
+    "title": "Precios",
+    "intro": "Un plan gratuito generoso y un plan Pro que pagas por miembro. Sin permanencia.",
+    "free": "Gratis",
+    "freeTagline": "Para ti y equipos pequeños.",
+    "freePrice": "0 €",
+    "forever": "para siempre",
+    "pro": "Pro",
+    "proTagline": "Para equipos que trabajan a diario.",
+    "perMember": "por miembro al mes",
+    "yearlyNote": "o {price} al mes con pago anual ({yearly} por miembro al año)",
+    "popular": "Recomendado",
+    "ctaFree": "Empezar gratis",
+    "ctaPro": "Probar Pro",
+    "pages": "{count, plural, one {# página} other {# páginas}}",
+    "unlimitedPages": "Páginas ilimitadas",
+    "members": "Hasta {count} miembros",
+    "unlimitedMembers": "Miembros sin límite",
+    "guests": "{count} invitados externos",
+    "aiCredits": "{count} créditos de IA al mes",
+    "fileSize": "Archivos de hasta {count} MB",
+    "common": "Siempre incluido: editor de bloques, bases de datos, colaboración en tiempo real, comentarios, publicar en la web y exportación.",
+    "taxNote": "Los impuestos se calculan al pagar según tu país. Pagos seguros con Stripe.",
+    "compareTitle": "Comparación de planes",
+    "feature": "Función",
+    "rowPages": "Páginas",
+    "rowMembers": "Miembros",
+    "rowGuests": "Invitados externos",
+    "rowAi": "Créditos de IA al mes",
+    "rowFiles": "Tamaño máximo de archivo",
+    "rowRealtime": "Colaboración en tiempo real",
+    "rowExport": "Exportación de datos",
+    "unlimited": "Ilimitado",
+    "included": "Incluido",
+    "mb": "{count} MB",
+    "creditsTitle": "¿Qué es un crédito de IA?",
+    "creditsBody": "Cada acción de IA gasta créditos según su longitud. Resumir una página típica gasta unos pocos créditos; los créditos se renuevan cada mes."
+  },
+  "report": {
+    "page": {
+      "trigger": "Denunciar esta página",
+      "title": "Denunciar esta página"
+    },
+    "ai": {
+      "trigger": "Informar de esta respuesta",
+      "title": "Informar de una respuesta de la IA"
+    },
+    "description": "Cuéntanos qué problema tiene. Revisamos todas las denuncias y retiramos el contenido que incumple los términos.",
+    "reasonLegend": "Motivo",
+    "reasons": {
+      "offensive": "Ofensivo o que incita al odio",
+      "harmful": "Peligroso, engañoso o inapropiado",
+      "illegal": "Ilegal o que infringe derechos de otros",
+      "spam": "Spam o fraude",
+      "other": "Otro motivo"
+    },
+    "reasonRequired": "Elige un motivo.",
+    "detailsLabel": "Detalles (opcional)",
+    "submit": "Enviar denuncia",
+    "cancel": "Cancelar",
+    "sent": "Gracias. Hemos recibido tu denuncia.",
+    "email": {
+      "subject": "[{appName}] Nueva denuncia: {kind}",
+      "heading": "Nueva denuncia de contenido",
+      "body": "Han denunciado {kind} (motivo: {reason}). Revísala en la tabla content_reports con el identificador {id}.",
+      "footer": "Aviso automático para el equipo de soporte.",
+      "kind": {
+        "published_page": "una página publicada",
+        "ai_response": "una respuesta de la IA"
+      }
+    }
+  }
+}

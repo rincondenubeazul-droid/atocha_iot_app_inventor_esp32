@@ -1,0 +1,27 @@
+node_modules/
+.pnpm-store/
+.turbo/
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+.lighthouseci/
+test-results/
+blob-report/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.*
+!.env.example
+.vercel
+.DS_Store
+*.pem
+supabase/.temp/
+supabase/.branches/
+
+# Android app: generated project and signing keys (never commit a keystore)
+build/android/
+apps/android/build/
+*.jks
+*.keystore

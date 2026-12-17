@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  TURBO_TELEMETRY_DISABLED: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+  SUPABASE_TELEMETRY_DISABLED: "1"
+  # Services the app does not use yet (storage arrives with images in Phase 2).
+  SUPABASE_EXCLUDE: studio,imgproxy,edge-runtime,logflare,vector,supavisor
+
+jobs:
+  checks:
+    name: Formato, lint, tipos y tests unitarios
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # next.config.ts validates the public variables when it loads (also in `next typegen`).
+      # This job doesn't connect to anything: placeholder values, not secrets.
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder_value
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Licencias prohibidas (@blocknote/xl-* es GPL-3.0)
+        run: |
+          if grep -n "@blocknote/xl-" pnpm-lock.yaml apps/*/package.json packages/*/package.json; then
+            echo "::error::@blocknote/xl-* está prohibido (GPL-3.0). Ver CLAUDE.md."
+            exit 1
+          fi
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  database:
+    name: Base de datos (migraciones, lint y RLS con pgTAP)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Arrancar Supabase local (aplica migraciones y seed)
+        run: pnpm exec supabase start -x "$SUPABASE_EXCLUDE"
+      - run: pnpm exec supabase db lint --level warning --fail-on warning
+      - run: pnpm exec supabase test db
+      - name: Los tipos generados están al día
+        run: |
+          pnpm db:types
+          git diff --exit-code packages/db/src/database.types.ts
+
+  e2e:
+    name: E2E (Playwright + axe)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [checks]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec supabase start -x "$SUPABASE_EXCLUDE"
+      - name: Variables de entorno de la app (Supabase local)
+        run: |
+          eval "$(pnpm exec supabase status -o env)"
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
+            echo "SUPABASE_SECRET_KEY=$SECRET_KEY"
+            echo "NEXT_PUBLIC_SITE_URL=http://localhost:3000"
+            echo "NEXT_PUBLIC_COLLAB_URL=ws://localhost:1234"
+            echo "AI_FAKE=true"
+            echo "STRIPE_SECRET_KEY=sk_test_e2e_dummy"
+            echo "STRIPE_WEBHOOK_SECRET=whsec_e2e_local_secret"
+            echo "STRIPE_PRICE_PRO_MONTHLY=price_e2e_month"
+            echo "STRIPE_PRICE_PRO_YEARLY=price_e2e_year"
+          } > apps/web/.env.local
+          {
+            echo "SUPABASE_URL=$API_URL"
+            echo "SUPABASE_SECRET_KEY=$SECRET_KEY"
+            echo "COLLAB_ALLOWED_ORIGINS=http://localhost:3000"
+          } > apps/collab/.env
+      - run: pnpm --filter web build
+      - run: pnpm --filter collab build
+      - run: pnpm --filter web exec playwright install --with-deps chromium
+      # The script already passes --trace off (CLAUDE.md).
+      - run: pnpm test:e2e
+      # Landing and pricing: performance >= 0.9 (median of 3), accessibility and SEO 1.
+      - name: Lighthouse CI
+        working-directory: apps/web
+        run: npx --yes @lhci/cli@0.15.1 autorun
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+            apps/web/.lighthouseci
+          retention-days: 7
+
+  secrets:
+    name: Secretos (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

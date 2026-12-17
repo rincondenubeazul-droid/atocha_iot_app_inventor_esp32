@@ -1,0 +1,107 @@
+name: App Android
+
+# Builds the Android app (Trusted Web Activity) that opens the deployed web in full screen.
+# It is started by hand from the Actions tab: Actions → App Android → Run workflow.
+# The output (.aab for Google Play and .apk to try on a phone) is attached to the run.
+# Setup, secrets and publishing: docs/GOOGLE-PLAY.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: "Dominio de la web ya desplegada, sin https:// (p. ej. notasorbi.com)"
+        required: true
+      version_name:
+        description: "Versión que ven los usuarios (p. ej. 1.0.0)"
+        required: true
+        default: "1.0.0"
+      version_code:
+        description: "Número de versión: un entero mayor que el de la última subida a Play"
+        required: true
+        default: "1"
+      package_id:
+        description: "Identificador del paquete (no se puede cambiar una vez publicado)"
+        required: true
+        default: "com.notasorbi.app"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compilar y firmar (.aab y .apk)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BUBBLEWRAP_VERSION: 1.28.1
+      # Android command line tools; Bubblewrap 1.28 builds with build-tools 36.1.0 and API 36.
+      ANDROID_CMDLINE_TOOLS: commandlinetools-linux-13114758_latest.zip
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Preparar el SDK de Android y Bubblewrap
+        run: |
+          SDK="$RUNNER_TEMP/android-sdk"
+          mkdir -p "$SDK"
+          curl -sSfL -o "$RUNNER_TEMP/tools.zip" "https://dl.google.com/android/repository/$ANDROID_CMDLINE_TOOLS"
+          unzip -q "$RUNNER_TEMP/tools.zip" -d "$RUNNER_TEMP"
+          mv "$RUNNER_TEMP/cmdline-tools/"* "$SDK/"
+          yes | "$SDK/bin/sdkmanager" --sdk_root="$SDK" --licenses > /dev/null
+          # Gradle downloads the Android platform itself; installing it here too leaves two copies.
+          "$SDK/bin/sdkmanager" --sdk_root="$SDK" "build-tools;36.1.0" > /dev/null
+          mkdir -p ~/.bubblewrap
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
+          npm install -g "@bubblewrap/cli@$BUBBLEWRAP_VERSION"
+
+      - name: Recuperar la clave de subida
+        env:
+          ANDROID_UPLOAD_KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$ANDROID_UPLOAD_KEYSTORE_BASE64" ]; then
+            echo "::error::Falta el secreto ANDROID_UPLOAD_KEYSTORE_BASE64 (ver docs/GOOGLE-PLAY.md)."
+            exit 1
+          fi
+          echo "$ANDROID_UPLOAD_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload-key.jks"
+
+      - name: Generar el proyecto Android
+        env:
+          ANDROID_HOST: ${{ inputs.host }}
+          ANDROID_PACKAGE_ID: ${{ inputs.package_id }}
+          APP_VERSION_NAME: ${{ inputs.version_name }}
+          APP_VERSION_CODE: ${{ inputs.version_code }}
+          KEYSTORE_PATH: ${{ runner.temp }}/upload-key.jks
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'upload' }}
+        run: |
+          node apps/android/configure.mjs "$RUNNER_TEMP/android"
+          cd "$RUNNER_TEMP/android"
+          bubblewrap update --skipVersionUpgrade
+          node "$GITHUB_WORKSPACE/apps/android/patch-gradle.mjs" .
+
+      - name: Compilar y firmar
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cd "$RUNNER_TEMP/android"
+          bubblewrap build --skipPwaValidation
+          mkdir -p "$RUNNER_TEMP/out"
+          cp app-release-bundle.aab app-release-signed.apk twa-manifest.json "$RUNNER_TEMP/out/"
+
+      - name: Borrar la clave del disco
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload-key.jks"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notas-orbi-android-${{ inputs.version_name }}-${{ inputs.version_code }}
+          path: ${{ runner.temp }}/out/
+          retention-days: 30

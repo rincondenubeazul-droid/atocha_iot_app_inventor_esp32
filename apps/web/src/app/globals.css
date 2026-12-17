@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* BlockNote's shadcn skin uses Tailwind classes from its package. */
+@source "../../node_modules/@blocknote/shadcn";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Design tokens. Own palette: warm neutrals + teal accent (AA contrast checked on text). */
+:root {
+  --radius: 0.6rem;
+  --background: oklch(0.99 0.003 90);
+  --foreground: oklch(0.22 0.01 90);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.01 90);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.01 90);
+  --primary: oklch(0.47 0.09 195);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.004 90);
+  --secondary-foreground: oklch(0.25 0.01 90);
+  --muted: oklch(0.96 0.004 90);
+  --muted-foreground: oklch(0.48 0.01 90);
+  --accent: oklch(0.94 0.008 90);
+  --accent-foreground: oklch(0.22 0.01 90);
+  --destructive: oklch(0.53 0.2 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.006 90);
+  --input: oklch(0.86 0.008 90);
+  --ring: oklch(0.55 0.1 195);
+  --sidebar: oklch(0.975 0.004 90);
+  --sidebar-foreground: oklch(0.3 0.01 90);
+  --sidebar-accent: oklch(0.93 0.008 90);
+}
+
+.dark {
+  --background: oklch(0.19 0.006 90);
+  --foreground: oklch(0.93 0.005 90);
+  --card: oklch(0.22 0.006 90);
+  --card-foreground: oklch(0.93 0.005 90);
+  --popover: oklch(0.24 0.006 90);
+  --popover-foreground: oklch(0.93 0.005 90);
+  --primary: oklch(0.72 0.1 195);
+  --primary-foreground: oklch(0.18 0.02 195);
+  --secondary: oklch(0.27 0.006 90);
+  --secondary-foreground: oklch(0.93 0.005 90);
+  --muted: oklch(0.27 0.006 90);
+  --muted-foreground: oklch(0.72 0.008 90);
+  --accent: oklch(0.29 0.008 90);
+  --accent-foreground: oklch(0.95 0.005 90);
+  --destructive: oklch(0.65 0.19 25);
+  --destructive-foreground: oklch(0.15 0.02 25);
+  --border: oklch(0.32 0.006 90);
+  --input: oklch(0.38 0.008 90);
+  --ring: oklch(0.72 0.1 195);
+  --sidebar: oklch(0.21 0.006 90);
+  --sidebar-foreground: oklch(0.85 0.005 90);
+  --sidebar-accent: oklch(0.28 0.008 90);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  /* The cookie banner is server-rendered; hide it before hydration once a choice is stored. */
+  html[data-consent] [data-cookie-banner] {
+    display: none;
+  }
+}
+
+/* Block editor (BlockNote). Its UI uses the same tokens as the rest of the app. */
+.bn-shadcn * {
+  @apply border-border outline-ring/50;
+}
+.bn-root.orbi-editor,
+.bn-root.orbi-editor[data-color-scheme] {
+  --bn-text-color-primary: var(--foreground);
+  --bn-text-color-muted: var(--muted-foreground);
+  --bn-font-family-default: var(--font-sans);
+}
+.orbi-editor .bn-editor {
+  background-color: transparent;
+}
+/* Links use the text colour with a soft underline (the browser default blue fails contrast in dark mode). */
+.bn-root.orbi-editor .bn-editor a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-underline-offset: 0.2em;
+}
+.bn-root.orbi-editor [data-content-type="subpage"] a {
+  text-decoration: none;
+}
+/* Headings inside the page stay below the page title (text-4xl). */
+.orbi-editor [data-content-type="heading"] {
+  --level: 1.875em;
+}
+.orbi-editor [data-content-type="heading"][data-level="2"] {
+  --level: 1.5em;
+}
+.orbi-editor [data-content-type="heading"][data-level="3"] {
+  --level: 1.25em;
+}
+.orbi-editor [data-prev-level="1"] {
+  --prev-level: 1.875em;
+}
+.orbi-editor [data-prev-level="2"] {
+  --prev-level: 1.5em;
+}
+.orbi-editor [data-prev-level="3"] {
+  --prev-level: 1.25em;
+}
+/*
+ * Task checkbox. BlockNote draws a 12×24 px native input inside the editable area, which fails the
+ * 24×24 px minimum target size (WCAG 2.5.8). The input becomes a 24×24 px target and the visible
+ * 16 px box is painted inside it (the transparent border is the extra hit area).
+ */
+.orbi-editor [data-content-type="checkListItem"] > div > input[type="checkbox"] {
+  appearance: none;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin-inline: 0 6px;
+  border: 4px solid transparent;
+  border-radius: 8px;
+  background: transparent padding-box;
+  box-shadow: inset 0 0 0 1.5px var(--muted-foreground);
+  cursor: pointer;
+}
+.orbi-editor [data-content-type="checkListItem"] > div > input[type="checkbox"]:checked {
+  background: var(--primary)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fcfcfc' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center / 12px no-repeat padding-box;
+  box-shadow: none;
+}
+.orbi-editor[data-color-scheme="dark"]
+  [data-content-type="checkListItem"]
+  > div
+  > input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23061414' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+.orbi-editor [data-content-type="checkListItem"] > div > input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  /* Painted backgrounds disappear in forced colours: fall back to the native control. */
+  .orbi-editor [data-content-type="checkListItem"] > div > input[type="checkbox"] {
+    appearance: auto;
+  }
+}
+@media (width < 48rem) {
+  /* No hover side menu on small screens: align the text with the title. */
+  .orbi-editor .bn-editor {
+    padding-inline: 0;
+  }
+}

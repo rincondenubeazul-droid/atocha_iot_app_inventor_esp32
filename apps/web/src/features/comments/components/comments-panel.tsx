@@ -352,7 +352,7 @@ export function CommentsPanel({ pageId, canComment }: { pageId: string; canComme
         onClick={() => (open ? close() : setOpen(true))}
       >
         <MessageSquareIcon aria-hidden />
-        {t("button")}
+        <span className="max-sm:sr-only">{t("button")}</span>
       </Button>
       {open
         ? createPortal(

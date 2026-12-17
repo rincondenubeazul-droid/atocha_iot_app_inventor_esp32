@@ -149,7 +149,7 @@ export function ShareDialog({ pageId }: { pageId: string }) {
       <DialogTrigger asChild>
         <Button variant="ghost" size="sm">
           <Share2Icon aria-hidden />
-          {t("button")}
+          <span className="max-sm:sr-only">{t("button")}</span>
         </Button>
       </DialogTrigger>
       <DialogContent closeLabel={t("close")} className="max-h-[90dvh] overflow-y-auto sm:max-w-xl">

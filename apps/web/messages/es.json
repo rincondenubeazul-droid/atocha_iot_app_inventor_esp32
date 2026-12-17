@@ -18,6 +18,12 @@
   "metadata": {
     "description": "Notas, documentos y bases de datos en un único espacio de trabajo para ti y tu equipo."
   },
+  "offline": {
+    "metaTitle": "Sin conexión",
+    "title": "No hay conexión",
+    "body": "No hemos podido cargar esta página porque tu dispositivo no tiene conexión a internet. Comprueba la conexión y vuelve a intentarlo.",
+    "retry": "Reintentar"
+  },
   "theme": {
     "label": "Tema",
     "light": "Claro",
@@ -417,7 +423,8 @@
     "pastDue": "El último pago ha fallado. Actualiza el método de pago para no perder el plan Pro.",
     "incomplete": "El primer pago aún no se ha completado.",
     "manage": "Gestionar suscripción",
-    "manageHint": "Método de pago, facturas, cambio a anual o cancelación."
+    "manageHint": "Método de pago, facturas, cambio a anual o cancelación.",
+    "inApp": "La suscripción no se puede contratar ni gestionar desde la app de Android."
   },
   "invitation": {
     "title": "Invitación a {workspace}",

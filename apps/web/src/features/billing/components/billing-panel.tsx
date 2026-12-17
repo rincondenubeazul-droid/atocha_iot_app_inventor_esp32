@@ -1,6 +1,7 @@
 import { PRO_PRICE_EUR } from "@repo/shared";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { BillingStatus } from "../queries";
+import { WebOnly } from "@/features/pwa/components/web-only";
 import { AwaitPlanChange, BillingButton } from "./billing-buttons";
 
 type Props = {
@@ -14,6 +15,10 @@ type Props = {
 const PAYING = new Set(["active", "trialing", "past_due", "unpaid", "paused", "incomplete"]);
 
 /** Plan and billing for owners and admins. Stripe is the source of truth; this mirrors it. */
+/**
+ * Inside the Android app the buy and manage buttons are replaced by a note (`WebOnly`):
+ * Google Play does not allow selling the subscription with another payment system.
+ */
 export async function BillingPanel({ workspaceId, status, enabled, justPaid }: Props) {
   const t = await getTranslations("billing");
   const format = await getFormatter();
@@ -50,12 +55,14 @@ export async function BillingPanel({ workspaceId, status, enabled, justPaid }: P
         {subscription.status === "incomplete" ? (
           <p className="text-sm text-muted-foreground">{t("incomplete")}</p>
         ) : null}
-        <div className="flex flex-wrap items-center gap-3">
-          {enabled ? (
-            <BillingButton workspaceId={workspaceId} kind="portal" label={t("manage")} />
-          ) : null}
-          <p className="text-xs text-muted-foreground">{t("manageHint")}</p>
-        </div>
+        <WebOnly inApp={<p className="text-xs text-muted-foreground">{t("inApp")}</p>}>
+          <div className="flex flex-wrap items-center gap-3">
+            {enabled ? (
+              <BillingButton workspaceId={workspaceId} kind="portal" label={t("manage")} />
+            ) : null}
+            <p className="text-xs text-muted-foreground">{t("manageHint")}</p>
+          </div>
+        </WebOnly>
       </div>
     );
   }
@@ -80,7 +87,7 @@ export async function BillingPanel({ workspaceId, status, enabled, justPaid }: P
         <li>{t("featureFiles")}</li>
       </ul>
       {enabled ? (
-        <>
+        <WebOnly inApp={<p className="text-sm text-muted-foreground">{t("inApp")}</p>}>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-2 rounded-md border p-3">
               <p className="text-sm">
@@ -120,7 +127,7 @@ export async function BillingPanel({ workspaceId, status, enabled, justPaid }: P
             </div>
           </div>
           <p className="text-xs text-muted-foreground">{t("finePrint")}</p>
-        </>
+        </WebOnly>
       ) : (
         <p className="text-sm text-muted-foreground">{t("notConfigured")}</p>
       )}

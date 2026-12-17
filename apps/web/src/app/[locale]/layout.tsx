@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Providers } from "@/components/providers/providers";
 import { CONSENT_DECIDED_SCRIPT } from "@/features/consent/consent";
+import { ANDROID_APP_SCRIPT } from "@/features/pwa/android-app";
 import { routing } from "@/i18n/routing";
 import { APP_NAME, env } from "@/lib/env";
 import "../globals.css";
@@ -22,6 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
     description: t("description"),
     applicationName: APP_NAME,
+    icons: { apple: "/icons/apple-touch-icon.png" },
+    appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "default" },
   };
 }
 
@@ -44,6 +47,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: CONSENT_DECIDED_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: ANDROID_APP_SCRIPT }} />
       </head>
       <body className="min-h-dvh">
         <NextIntlClientProvider>

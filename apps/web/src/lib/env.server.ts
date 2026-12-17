@@ -55,6 +55,15 @@ const serverEnvSchema = z.object({
   STRIPE_PRICE_PRO_YEARLY: optional(z.string().startsWith("price_")),
   /** Shared secret of the scheduled jobs (Vercel sends it as a Bearer token). */
   CRON_SECRET: optional(z.string().min(16)),
+  /** Android app (TWA): package name and SHA-256 certificate fingerprints, comma-separated. */
+  ANDROID_PACKAGE_NAME: optional(z.string().regex(/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/)),
+  ANDROID_SHA256_CERT_FINGERPRINTS: z
+    .preprocess(
+      (v) => (typeof v === "string" && v.trim() !== "" ? v : undefined),
+      z.string().optional(),
+    )
+    .transform((v) => (v ? v.split(",").map((item) => item.trim().toUpperCase()) : []))
+    .pipe(z.array(z.string().regex(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/))),
 });
 
 export const serverEnv = serverEnvSchema.parse(process.env);

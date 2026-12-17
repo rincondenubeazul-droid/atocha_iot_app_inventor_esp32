@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "@/i18n/routing";
+import { ANDROID_APP_PARAM, ANDROID_APP_VALUE } from "@/features/pwa/android-app";
 import { GUEST_ONLY_PREFIXES, matchesPrefix, PROTECTED_PREFIXES, routes } from "@/lib/routes";
 
 const handleI18nRouting = createIntlMiddleware(routing);
@@ -49,6 +50,10 @@ export async function proxy(request: NextRequest) {
     url.pathname = routes.signIn;
     url.search = "";
     url.searchParams.set("next", `${pathname}${request.nextUrl.search}`);
+    // The Android app is detected on the first page it loads (see `features/pwa`).
+    if (request.nextUrl.searchParams.get(ANDROID_APP_PARAM) === ANDROID_APP_VALUE) {
+      url.searchParams.set(ANDROID_APP_PARAM, ANDROID_APP_VALUE);
+    }
     return copyCookies(response, NextResponse.redirect(url));
   }
   if (signedIn && matchesPrefix(pathname, GUEST_ONLY_PREFIXES)) {

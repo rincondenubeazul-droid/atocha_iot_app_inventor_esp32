@@ -9,6 +9,7 @@ import { Analytics } from "@/features/analytics/analytics";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { CookieBanner } from "@/features/consent/components/cookie-banner";
 import { ConsentProvider } from "@/features/consent/consent-provider";
+import { ServiceWorkerRegistration } from "@/features/pwa/components/service-worker-registration";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
@@ -22,6 +23,7 @@ export function Providers({ children }: { children: ReactNode }) {
           </Suspense>
           <CookieBanner />
           <Analytics />
+          <ServiceWorkerRegistration />
         </TooltipProvider>
       </ConsentProvider>
     </ThemeProvider>

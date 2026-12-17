@@ -143,13 +143,16 @@ export function AiChat({ workspaceId, workspaceSlug, initialConversations, avail
 
   return (
     <div className="mx-auto grid w-full max-w-5xl gap-6 px-6 py-8 md:grid-cols-[14rem_1fr]">
-      <nav aria-label={t("history")} className="grid content-start gap-2">
+      <nav
+        aria-label={t("history")}
+        className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-2"
+      >
         <Button variant="outline" className="justify-start" onClick={() => openConversation(null)}>
           <MessageSquarePlusIcon aria-hidden />
           {t("newChat")}
         </Button>
         {conversations.length > 0 ? (
-          <ul className="grid gap-0.5">
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
             {conversations.map((c) => (
               <li key={c.id} className="group flex items-center gap-1">
                 <button

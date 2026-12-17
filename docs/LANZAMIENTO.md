@@ -91,7 +91,20 @@ Lo que falta para abrir el producto al público, en orden. Cada punto dice **qu�
 - [ ] Revisar las cabeceras con securityheaders.com y la CSP en la consola del navegador en producción.
 - [ ] Rotar las claves que se hayan usado en pruebas y guardar las de producción solo en Vercel, Fly.io y el gestor de contraseñas del equipo.
 
-## 11. Día del lanzamiento
+## 11. App de Android (Google Play)
+
+Guía completa: `docs/GOOGLE-PLAY.md`. Textos e imágenes de la ficha: `docs/google-play/`.
+
+- [ ] Cuenta de desarrollador de Google Play (25 USD) verificada.
+- [ ] Identificador del paquete decidido (por defecto `com.notasorbi.app`; no se puede cambiar después).
+- [ ] Clave de subida creada y guardada fuera del repositorio; secretos `ANDROID_*` en GitHub.
+- [ ] Workflow «App Android» ejecutado con el dominio de producción; `.aab` subido a prueba interna.
+- [ ] `ANDROID_PACKAGE_NAME` y `ANDROID_SHA256_CERT_FINGERPRINTS` en Vercel; `/.well-known/assetlinks.json` responde y la app se abre sin barra de direcciones.
+- [ ] `SUPPORT_EMAIL` configurado y alguien revisa la tabla `content_reports`.
+- [ ] Ficha, seguridad de los datos, clasificación de contenido, público objetivo y cuenta de prueba para la revisión.
+- [ ] Prueba cerrada con 12 testers durante 14 días (cuentas personales) y solicitud de acceso a producción.
+
+## 12. Día del lanzamiento
 
 - [ ] Despliegue de producción desde `main` con la CI en verde.
 - [ ] Prueba de humo en producción con una cuenta nueva: registro, crear página, escribir, subir imagen, base de datos, invitar, comentar, IA, pasar a Pro y cancelar, exportar y borrar la cuenta.

@@ -1,4 +1,4 @@
-// Renders the app icons (PWA, Android and Play Store) from assets/*.svg.
+// Renders the app icons (PWA, Android and Play Store) and the Play feature graphic from assets/*.svg.
 // Usage: node scripts/generate-icons.mjs  — commit the files it writes to public/icons/.
 import { createRequire } from "node:module";
 import { mkdir } from "node:fs/promises";
@@ -34,3 +34,13 @@ for (const job of jobs) {
   await image.png({ compressionLevel: 9 }).toFile(path.join(out, job.file));
   console.log(`icons/${job.file}`);
 }
+
+// Google Play feature graphic: 1024×500, no transparency. Lives with the rest of the listing.
+const listing = path.join(root, "..", "..", "docs", "google-play");
+await mkdir(listing, { recursive: true });
+await sharp(path.join(root, "assets", "feature-graphic.svg"), { density: 144 })
+  .resize(1024, 500)
+  .flatten({ background: "#1f7a7a" })
+  .png({ compressionLevel: 9 })
+  .toFile(path.join(listing, "grafico-destacado.png"));
+console.log("docs/google-play/grafico-destacado.png");

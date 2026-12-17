@@ -22,6 +22,8 @@ Los emails de confirmación, recuperación e invitación llegan a Mailpit: <http
 
 ¿Solo quieres probarla en Windows? Guía paso a paso: [`docs/PROBAR-EN-WINDOWS.md`](./docs/PROBAR-EN-WINDOWS.md).
 
+App de Android para Google Play: [`docs/GOOGLE-PLAY.md`](./docs/GOOGLE-PLAY.md).
+
 ## Comprobaciones
 
 ```bash
